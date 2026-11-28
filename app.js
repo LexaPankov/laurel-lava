@@ -72,7 +72,7 @@ const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   //
 
 // Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
 const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
-const storyLayout = trail => ['pr-15', 'pr-22'].includes(trail.id);
+const storyLayout = trail => ['pr-15', 'pr-22', 'larano'].includes(trail.id);
 // Off-trail chapters (a village, a cave far from the path) live in the Places tab, not in the trail's own album.
 const isPlace = s => !!s.info?.offTrail;
 const everyStop = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
@@ -82,8 +82,8 @@ const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots >
 const STOPS = new Map();
 TRAILS.forEach(trail => everyStop(trail).forEach(s => STOPS.set(s.id, { s, trail })));
 // Keep previously collected PR 22 stop stickers and their points accessible in the album.
-TRAILS.filter(trail => trail.id === 'pr-22').forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
-const TOTAL = [...STOPS.keys()].filter(id => id !== 'pr-22-01').length;
+TRAILS.filter(trail => ['pr-22', 'larano'].includes(trail.id)).forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
+const TOTAL = TRAILS.reduce((sum, trail) => sum + allStops(trail).length, 0);
 const trailById = id => TRAILS.find(x => x.id === id);
 
 /* ---------- Album (saved on this device) ---------- */
@@ -169,7 +169,7 @@ function sketchSVG(trail, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g
     const r = i * Math.max(w, h) / 11;
     contours += `<path d="M${cx - r} ${cy}C${cx - r} ${cy - r * .8} ${cx + r * .7} ${cy - r * .9} ${cx + r} ${cy - r * .1}S${cx + r * .2} ${cy + r * .9} ${cx - r * .3} ${cy + r * .7}S${cx - r} ${cy + r * .3} ${cx - r} ${cy}Z" fill="none" stroke="${C.ink}" stroke-opacity=".09" stroke-width="1.2"/>`;
   }
-  const stops = allStops(trail).filter(s => !s.info?.offTrail && (s.unlock !== 'qr' || storyLayout(trail)));
+  const stops = allStops(trail).filter(s => !s.info?.offTrail && !s.info?.outsideMappedSection && (s.unlock !== 'qr' || storyLayout(trail)));
   const marks = stops.map(s => {
     const [x, y] = X([s.lon, s.lat]);
     const on = got(s.id);
@@ -231,7 +231,7 @@ function geoStops() {
   const f = [];
   TRAILS.forEach(trail => everyStop(trail).forEach(s => {
     if (s.unlock === 'qr' && !storyLayout(trail)) return;
-    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
+    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id, place: isPlace(s) }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
   return { type: 'FeatureCollection', features: f };
 }
@@ -501,7 +501,7 @@ function initTrailDetailMap(trail) {
       detailMap.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: trail.lines } } });
       detailMap.addLayer({ id: 'route-outline', type: 'line', source: 'route', paint: { 'line-color': '#fff', 'line-width': 7 } });
       detailMap.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': '#164e3e', 'line-width': 4 } });
-      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).filter(s => !s.info?.offTrail).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
+      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).filter(s => !s.info?.offTrail && !s.info?.outsideMappedSection).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
       detailMap.addLayer({ id: 'sticker-points', type: 'circle', source: 'sticker-points', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#164e3e', 'circle-stroke-width': 3 } });
       detailMap.fitBounds(trailBounds(trail), { padding: 45, maxZoom: 15, duration: 0 });
     });
@@ -523,7 +523,7 @@ function renderTrail(id) {
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
-        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>${trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
+        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div>${trail.id === 'larano' ? '' : `<div><span>${t('quick.duration')}</span><strong>${trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div>`}</div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
         ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
