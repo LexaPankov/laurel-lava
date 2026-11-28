@@ -26,7 +26,7 @@
    * transparent background) replaces the procedural headpiece and is placed on
    * the tracked face. Files live in camera/assets/ (Blender renders). */
   const assets = {};
-  MTT.filterAssets = MTT.filterAssets || ['laurel-lamp', 'lamp', 'firecrest', 'beef', 'valley.jpg', 'witches-forest.jpg', 'vine-crown', 'wine-glass', 'gold-cloth.jpg'];
+  MTT.filterAssets = MTT.filterAssets || ['laurel-lamp', 'lamp', 'firecrest', 'beef', 'valley.jpg', 'witches-forest.jpg', 'vine-crown', 'wine-glass'];
   MTT.loadFilterAssets = function () {
     for (const file of MTT.filterAssets || []) {
       const id = file.replace(/\.(png|jpe?g|webp)$/, ''), im = new Image();
@@ -741,13 +741,13 @@
   }
   F['bacchus'] = {
     id: 'bacchus', tracked: true, name: 'Toast of Bacchus', chapter: 'pr-15-h2', draggable: true, lamp: true,
-    hint: 'A crown of vines for everyone in the frame. Drag the glass up to your mouth to make a toast: Saúde!',
+    hint: 'A crown of vines and grapes for everyone in the frame. Drag the glass up to your mouth to make a toast: Saúde!',
     draw(ctx, W, H, t, s) {
       // warm tasca light
       ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,175,80,.45)'; ctx.fillRect(0, 0, W, H); ctx.restore();
       vignette(ctx, W, H, 'rgba(45,10,25,.65)');
       const faces = s.faces && s.faces.length ? s.faces : [];
-      for (const f of faces) goldenDrape(ctx, f, W, H, t);
+      // (the gold drape was removed: it looked fake on real bodies)
       if (faces.length) for (const f of faces) { if (!drawAsset(ctx, 'vine-crown', f, { width: 1.72 * s.scale, anchorY: 0.62, dy: -0.01 })) vineCrown(ctx, f, s.scale, t); }
       else { const h = headAnchor(s, W, H, null); vineCrown(ctx, { cx: h.x, cy: h.y, w: h.rx / 0.62, angle: 0 }, 1, t); }
       // the glass lives in s.lamp (the draggable object slot shared with the Laurel lamp)
