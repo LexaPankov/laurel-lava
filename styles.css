@@ -476,8 +476,9 @@ dialog::backdrop { background: rgba(13, 60, 53, .55); }
 .pr15-sticker-section + .story-section { padding-top: 18px; padding-bottom: 0; }
 .pr15-sticker-section + .story-section + .section { padding-top: 18px; }
 .pr15-sticker-section + .story-section .story-card li b { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
-.pr15-stickers { max-width: 720px; margin: 0; gap: 24px; }
-@media (max-width: 720px) { .pr15-stickers { gap: 12px; } }
+.pr15-sticker-section + .story-section .story-grid .story-card:first-child li span { text-align: right; }
+.pr15-stickers { width: 100%; margin: 0; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+@media (max-width: 600px) { .pr15-stickers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 
 .trail-detail-map { position: absolute; inset: 0; }
 .route-sketch .sketch-caption { z-index: 2; text-decoration: none; }
