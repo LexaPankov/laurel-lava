@@ -418,7 +418,7 @@ function photoCredit(photo) {
 function trailCard(trail) {
   const stops = allStops(trail), n = gotCount(trail);
   return `<a class="trail-card" href="#/trail/${trail.id}">
-    <span class="trail-card-art">${sketchSVG(trail, { w: 320, h: 128, pad: 20, numbers: false, bg: trail.island === 'Porto Santo' ? C.g3 : trail.icon ? C.paper : C.g2 })}${photoOf(trail) ? photoImg(trail, photoOf(trail)) : ''}${badge(trail)}</span>
+    <span class="trail-card-art">${sketchSVG(trail, { w: 320, h: 128, pad: 20, numbers: false, bg: trail.island === 'Porto Santo' ? C.g3 : trail.icon ? C.paper : C.g2 })}${trail.id === 'pr-15' ? `<a class="sketch route-sketch" href="#/map/${trail.id}" aria-label="${esc(t('onMap'))}">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')} ? ${t('onMap')} ?</span></a>` : photoOf(trail) ? photoImg(trail, photoOf(trail)) : ''}${badge(trail)}</span>
     <span class="trail-card-body">
       <h3>${esc(trail.name)}</h3>
       <span class="meta">${esc(trail.island)} · ${fmtKm(trail.km)}${trail.unclassified ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</span>
@@ -492,13 +492,15 @@ function renderTrail(id) {
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
+        ${trail.id === 'pr-15' ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>1 h 30 min</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t('quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
         ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
         ${trail.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(trail))}<span>${esc(t('tierDesc.' + bestTier(trail)))}</span></div>`}
         ${trail.accessNo ? `<div class="notice">${t('trail.closed')}</div>` : ''}
         <div class="album-actions">
-          <button class="btn" type="button" data-action="collect">${t('collect')}</button>
+          ${trail.id === 'pr-15' ? `<a class="btn" href="${mapsLink(head)}" target="_blank" rel="noopener">${t('directionsStart')}</a>` : ''}
+          <button class="btn ${trail.id === 'pr-15' ? 'btn-ghost' : ''}" type="button" data-action="collect">${t('collect')}</button>
           <a class="btn btn-ghost" href="#/map/${trail.id}">${t('onMap')}</a>
         </div>
       </div>
