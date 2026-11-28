@@ -52,7 +52,7 @@
     for (let i = 0; i < 10; i++) {
       const u = -0.95 + (i / 9) * 1.9;
       const x = rx * u, y = -ry * Math.sqrt(1 - u * u);
-      leaf(ctx, x, y, len * (0.6 + 0.15 * Math.sin(i * 2.3)), -Math.PI / 2 + u * 1.4 + sway(i), greens[i % 4], 1);
+      leaf(ctx, x, y, len * (0.45 + 0.12 * Math.sin(i * 2.3)), -Math.PI / 2 + u * 1.5 + sway(i), greens[i % 4], 1);
     }
     // twig band across the forehead
     ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = Math.max(2, rx * 0.04);
@@ -81,7 +81,7 @@
   /* Where the headpiece goes: tracked face if any, otherwise the dragged anchor. */
   function headAnchor(s, W, H) {
     if (s.face) {
-      const f = s.face, up = f.h * 0.05;
+      const f = s.face, up = f.h * 0.0;
       return { x: f.cx + Math.sin(f.angle) * up, y: f.cy - Math.cos(f.angle) * up, rx: f.w * 0.62 * s.scale, angle: f.angle };
     }
     return { x: s.anchor.x * W, y: s.anchor.y * H, rx: W * 0.24 * s.scale, angle: 0 };
@@ -215,11 +215,15 @@
   F['valley'] = {
     id: 'valley', name: 'Valley line', chapter: 'ch3',
     hint: 'Schematic valley outline, not a map.',
-    draw(ctx, W, H, t) {
+    draw(ctx, W, H, t, s) {
       const base = H * 0.72;
+      // squeeze the landscape into the lower part of the frame, below the chin if a face is tracked
+      // ridge tops sit at about half of the squeezed height: solve top + 0.5 (H - top) = below-chin line
+      const target = s && s.face ? s.face.chin.y + s.face.h * 0.12 : 0;
+      const top = s && s.face ? Math.min(H * 0.62, Math.max(H * 0.3, 2 * target - H)) : H * 0.3;
+      const sc = (H - top) / H;
       ctx.save();
-      // squeeze the landscape into the lower part of the frame so faces stay clear
-      ctx.translate(0, H * 0.3); ctx.scale(1, 0.7);
+      ctx.translate(0, top); ctx.scale(1, sc);
       ctx.fillStyle = 'rgba(15,42,22,.55)';
       ctx.beginPath(); ctx.moveTo(0, base - H * 0.12);
       ctx.bezierCurveTo(W * 0.2, base - H * 0.2, W * 0.35, base - H * 0.05, W * 0.5, base + H * 0.06);
@@ -237,7 +241,7 @@
       ctx.fillStyle = '#f0a43a'; ctx.beginPath(); ctx.arc(W * 0.14, base - H * 0.14, W * 0.016, 0, TAU); ctx.fill();
       ctx.beginPath(); ctx.arc(W * 0.5, H * 0.86, W * 0.016, 0, TAU); ctx.fill();
       ctx.restore();
-      const Y = (y) => H * 0.3 + y * 0.7;
+      const Y = (y) => top + y * sc;
       ctx.fillStyle = '#fff6e0'; ctx.font = `600 ${Math.round(W * 0.03)}px Inter, sans-serif`; ctx.textAlign = 'left';
       ctx.fillText('Chão dos Louros', W * 0.06, Y(base - H * 0.18));
       ctx.textAlign = 'center'; ctx.fillText('São Vicente · Atlantic', W * 0.5, Y(H * 0.84) - W * 0.03);

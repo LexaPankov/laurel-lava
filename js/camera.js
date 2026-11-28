@@ -40,8 +40,10 @@
     canvas.addEventListener('pointerup', () => (drag = false));
   }
   function move(e) {
-    const r = canvas.getBoundingClientRect();
-    s.anchor = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+    // canvas is letterboxed with object-fit: contain
+    const r = canvas.getBoundingClientRect(), k = Math.min(r.width / W, r.height / H);
+    const ox = (r.width - W * k) / 2, oy = (r.height - H * k) / 2;
+    s.anchor = { x: (e.clientX - r.left - ox) / (W * k), y: (e.clientY - r.top - oy) / (H * k) };
   }
 
   function onClick(e) {
