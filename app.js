@@ -472,13 +472,12 @@ function storyHTML(trail) {
     <div class="info-card story-card"><span class="eyebrow">${t('story.eyebrow')} · ${esc(EN(st.character))}</span>
       <h2>${esc(EN(st.title))}</h2>${p(st.summary)}${p(st.intro)}${p(st.connection)}${p(st.evidence, 'class="muted" style="font-size:13px"')}</div>
     <div class="story-grid">
-      ${st.facts?.length ? card(t('sv.facts'), list(trail.id === 'pr-15' ? [...st.facts, { value: { en: 'Accessibility', pt: 'Acessibilidade' }, label: { en: 'Not wheelchair accessible; the trail descends about 400 m.', pt: 'N\u00e3o acess\u00edvel a cadeiras de rodas; o percurso desce cerca de 400 m.' } }] : st.facts, f => `<li><b>${esc(EN(f.value))}</b><span>${esc(EN(f.label))}</span></li>`)) : ''}
+      ${st.facts?.length ? card(t('sv.facts'), list(trail.id === 'pr-15' ? [...st.facts, { value: { en: 'Accessibility', pt: 'Acessibilidade' }, label: { en: 'Not wheelchair accessible; the trail descends about 400 m.', pt: 'N\u00e3o acess\u00edvel a cadeiras de rodas; o percurso desce cerca de 400 m.' } }] : st.facts, f => `<li><b>${esc(EN(f.value))}</b><span>${esc(EN(f.label))}</span></li>`) + (trail.id === 'pr-22' ? `<p class="muted" style="font-size:13px"><a href="https://yowjourney.com/places/chao-dos-louros-trail-pr22" target="_blank" rel="noopener">${esc(EN({ en: 'Accessibility source', pt: 'Fonte sobre acessibilidade' }))}</a></p>` : '')) : ''}
       ${!storyLayout(trail) && st.whyAlternative ? card(t('sv.why'), p(st.whyAlternative)) : ''}
       ${st.safety?.length ? card(t('sv.safety'), list(st.safety, x => `<li><span>${esc(EN(x))}</span></li>`)) : ''}
       ${!storyLayout(trail) && st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
     </div>
-    ${trail.id !== 'pr-15' ? p(st.pointsNote, 'class="muted" style="font-size:13px"') : ''}
-    ${trail.id === 'pr-22' ? p(st.durationText) : ''}
+    ${!storyLayout(trail) ? p(st.pointsNote, 'class="muted" style="font-size:13px"') : ''}
     ${!storyLayout(trail) ? `<h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2><div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div><div class="story-grid">${ch.map(chapter).join('')}</div>` : ''}
   </section>`;
 }

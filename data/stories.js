@@ -82,22 +82,21 @@ window.STORIES = {
       pt: 'Os três primeiros pontos são posições provisórias no traçado do OpenStreetMap, não locais de paragem verificados. Só a posição das Grutas de São Vicente está confirmada; os outros pontos na vila são estimativas.'
     },
     facts: [
-      { value: { en: '1.9 km', pt: '1,9 km' }, label: { en: 'PR 22 forest loop', pt: 'percurso circular do PR 22 na floresta' } },
-      { value: { en: '45 min', pt: '45 min' }, label: { en: 'walking time', pt: 'a pé' } },
-      { value: { en: '830–890 m', pt: '830–890 m' }, label: { en: 'altitude', pt: 'altitude' } },
-      { value: { en: 'Easy', pt: 'Fácil' }, label: { en: 'difficulty', pt: 'dificuldade' } }
+      { value: { en: 'Route', pt: 'Percurso' }, label: { en: '1.9 km circular route through the forest park', pt: 'Percurso circular de 1,9 km pelo parque florestal' } },
+      { value: { en: 'Duration', pt: 'Duração' }, label: { en: 'About 45 minutes on foot', pt: 'Cerca de 45 minutos a pé' } },
+      { value: { en: 'Difficulty', pt: 'Dificuldade' }, label: { en: 'Easy, according to Visit Madeira', pt: 'Fácil, segundo o Visit Madeira' } },
+      { value: { en: 'Altitude', pt: 'Altitude' }, label: { en: '830–890 m above sea level', pt: '830–890 m acima do nível do mar' } },
+      { value: { en: 'Accessibility', pt: 'Acessibilidade' }, label: { en: 'Not wheelchair accessible: forest track with short steep sections, which can become muddy.', pt: 'Não acessível a cadeiras de rodas: caminho florestal com troços íngremes curtos, que pode ficar lamacento.' } }
     ],
     safety: [
       { en: 'Protected forest (Natura 2000, UNESCO Laurissilva): never pick or cut laurel, never disturb wildlife.',
         pt: 'Floresta protegida (Natura 2000, Laurissilva da UNESCO): nunca apanhe nem corte louro e nunca perturbe os animais.' },
       { en: 'Fog and wet ground make roots and mud slippery on the loop.',
         pt: 'O nevoeiro e o chão molhado tornam as raízes e a lama escorregadias no percurso.' },
-      { en: 'São Vicente caves have been closed since March 2020: check the status before you go. Chapter 4 also unlocks at the chapel.',
-        pt: 'As Grutas de São Vicente estão fechadas desde março de 2020: confirme o estado antes de ir. O capítulo 4 também se desbloqueia na capela.' },
-      { en: 'PR trails have a per-person fee and booking: check the current rules with IFCN.',
-        pt: 'Os percursos PR têm uma taxa por pessoa e reserva: confirme as regras em vigor junto do IFCN.' },
-      { en: 'Every tasting has an alcohol-free option. Poncha is for passengers only, never the driver.',
-        pt: 'Todas as provas têm uma opção sem álcool. A poncha é só para os passageiros, nunca para quem conduz.' }
+      { en: 'Check the São Vicente caves opening status before you go. Chapter 4 also unlocks at the chapel.',
+        pt: 'Confirme o estado de abertura das Grutas de São Vicente antes de ir. O capítulo 4 também se desbloqueia na capela.' },
+      { en: 'Check current trail access and payment requirements with IFCN before visiting.',
+        pt: 'Confirme as condições de acesso e pagamento do percurso junto do IFCN antes da visita.' }
     ],
     sources: [
       { label: { en: 'Chão dos Louros — Trail Briefing (mentor’s briefing; source for all Laurel & Lava content)', pt: 'Chão dos Louros — Trail Briefing (briefing do mentor; fonte de todo o conteúdo de Louro & Lava)' }, url: null },
@@ -189,8 +188,8 @@ window.STORIES = {
         },
         source: { en: 'Visit Madeira, Wikipedia, Elucidário — Capela', pt: 'Visit Madeira, Wikipédia, Elucidário — Capela' },
         notice: {
-          en: 'Caves closed since March 2020. This chapter also unlocks at the chapel.',
-          pt: 'Grutas fechadas desde março de 2020. Este capítulo também se desbloqueia na capela.'
+          en: 'Check the caves opening status before visiting. This chapter also unlocks at the chapel.',
+          pt: 'Confirme o estado de abertura das grutas antes da visita. Este capítulo também se desbloqueia na capela.'
         },
         artifact: {
           name: { en: 'Basalt block, 1692', pt: 'Bloco de basalto, 1692' },
