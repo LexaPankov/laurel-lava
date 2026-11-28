@@ -475,7 +475,7 @@ dialog::backdrop { background: rgba(13, 60, 53, .55); }
 .pr15-stickers { max-width: 720px; margin: 0; gap: 24px; }
 @media (max-width: 720px) { .pr15-stickers { gap: 12px; } }
 
-.trail-satellite { position: absolute; inset: 0; }
+.trail-detail-map { position: absolute; inset: 0; }
 .route-sketch .sketch-caption { z-index: 2; text-decoration: none; }
 
 /* Give sticker details room to read on desktop and phones. */
