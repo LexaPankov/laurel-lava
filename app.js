@@ -73,10 +73,14 @@ const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   //
 // Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
 const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
 const storyLayout = trail => ['pr-15', 'pr-22'].includes(trail.id);
-const allStops = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
+// Off-trail chapters (a village, a cave far from the path) live in the Places tab, not in the trail's own album.
+const isPlace = s => !!s.info?.offTrail;
+const everyStop = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
+const allStops = trail => storyLayout(trail) ? (trail.story || []).filter(s => !isPlace(s)) : everyStop(trail);
+const placesOf = trail => (trail.story || []).filter(isPlace);
 const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots > TIERS[a].dots ? s.tier : a), allStops(trail)[0].tier);
 const STOPS = new Map();
-TRAILS.forEach(trail => allStops(trail).forEach(s => STOPS.set(s.id, { s, trail })));
+TRAILS.forEach(trail => everyStop(trail).forEach(s => STOPS.set(s.id, { s, trail })));
 // Keep previously collected PR 22 stop stickers and their points accessible in the album.
 TRAILS.filter(trail => trail.id === 'pr-22').forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
 const TOTAL = [...STOPS.keys()].filter(id => id !== 'pr-22-01').length;
@@ -225,7 +229,7 @@ function geoTrails() {
 }
 function geoStops() {
   const f = [];
-  TRAILS.forEach(trail => allStops(trail).forEach(s => {
+  TRAILS.forEach(trail => everyStop(trail).forEach(s => {
     if (s.unlock === 'qr' && !storyLayout(trail)) return;
     f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
@@ -353,7 +357,7 @@ function restNotice() {
 }
 
 /* ---------- Views ---------- */
-const views = ['map', 'trails', 'trail', 'album', 'how', 'social', 'points'];
+const views = ['map', 'trails', 'trail', 'places', 'album', 'how', 'social', 'points'];
 let filter = 'recommended', query = '';
 const hashParts = () => location.hash.replace(/^#\/?/, '').split('/');
 
@@ -377,6 +381,7 @@ function route() {
     window.scrollTo(0, 0);
     if (view === 'trails') renderTrails();
     if (view === 'trail') renderTrail(arg);
+    if (view === 'places') renderPlaces();
     if (view === 'album') renderAlbum();
     if (view === 'how') renderHow();
     if (view === 'social' && typeof renderSocial === 'function') renderSocial();   // community.js
@@ -511,7 +516,7 @@ function renderTrail(id) {
   const stops = allStops(trail), n = gotCount(trail), done = complete(trail);
   const head = trail.stops[0], last = trail.stops[trail.stops.length - 1];
   const fromTo = trail.stops.length > 1 ? t('trail.fromTo', { a: esc(stopName(head)), b: esc(stopName(last)) }) : t('trail.loop', { a: esc(stopName(head)) });
-  const regular = storyLayout(trail) ? [] : trail.stops, story = trail.story || [];
+  const regular = storyLayout(trail) ? [] : trail.stops, story = storyLayout(trail) ? allStops(trail) : (trail.story || []), places = placesOf(trail);
   el.innerHTML = `
   <div class="album-hero"><div class="wrap">
     <div class="crumbs"><a href="#/trails">${t('trail.crumbs')}</a> / ${esc(trail.island)} / ${esc(trail.ref)}</div>
@@ -537,7 +542,7 @@ function renderTrail(id) {
   </div></div>
 
   <div class="wrap">
-    ${storyLayout(trail) ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
+    ${storyLayout(trail) ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div>${places.length ? `<div class="notice"><span>${t('places.onTrail', { n: places.length })} <a href="#/places">${t('places.open')}</a></span></div>` : ''}</section>` : ''}
     ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
@@ -577,10 +582,40 @@ function renderTrail(id) {
   if (storyLayout(trail)) initTrailDetailMap(trail);
 }
 
+/* ---------- Places: off-trail sites worth a visit, each with its own sticker ---------- */
+function renderPlaces() {
+  const items = TRAILS.flatMap(trail => placesOf(trail).map(s => ({ s, trail })));
+  const card = ({ s, trail }) => {
+    const c = s.info, owned = got(s.id);
+    const start = trail.stops[0];
+    const near = start ? fmtM(dist([s.lon, s.lat], [start.lon, start.lat])) : '';
+    const spots = s.pts.map(x => `<li><span>${esc(EN(x.label))}</span><a href="${mapsLink(x)}" target="_blank" rel="noopener">${t('places.directions')}</a></li>`).join('');
+    return `<article class="place">
+      <div class="place-sticker">${cromoHTML(s, trail)}</div>
+      <div class="info-card place-card">
+        <span class="eyebrow">${t('places.near', { ref: esc(trail.ref), name: esc(EN(trail.storyInfo.title)) })}${near ? ' · ' + t('places.away', { d: near }) : ''}</span>
+        <h3>${esc(EN(c.title))}</h3>
+        ${c.place ? `<p class="muted" style="margin-top:0">${esc(EN(c.place))}</p>` : ''}
+        <p>${esc(EN(c.story))}</p>
+        ${c.notice ? `<div class="notice">${esc(EN(c.notice))}</div>` : ''}
+        ${c.source ? `<p class="muted" style="font-size:13px">${t('sv.source')}: ${esc(EN(c.source))}</p>` : ''}
+        <ul>${spots}</ul>
+        <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:0"><b>${owned ? t('yoursTick') : t('sv.unlockGps', { r: s.radius })}</b>
+          <a class="btn btn-ghost btn-sm" href="#/trail/${trail.id}">${t('places.seeTrail')}</a></p>
+      </div>
+    </article>`;
+  };
+  $('#view-places').innerHTML = `<div class="wrap">
+    <div class="page-head"><span class="eyebrow">${t('places.eyebrow')}</span><h1>${t('places.title')}</h1>
+      <p class="lead">${t('places.lead')}</p></div>
+    <section class="section" style="padding-top:0">${items.length ? items.map(card).join('') : `<p>${t('places.empty')}</p>`}</section>
+  </div>`;
+}
+
 function renderAlbum() {
   const ids = Object.keys(album.stops).filter(id => STOPS.has(id));
   const secret = ids.filter(id => STOPS.get(id).s.tier === 'secret').length;
-  const groups = TRAILS.filter(x => gotCount(x) || (x.id === 'pr-22' && x.stops.some(s => got(s.id))));
+  const groups = TRAILS.filter(x => everyStop(x).some(s => got(s.id)) || (x.id === 'pr-22' && x.stops.some(s => got(s.id))));
   const recs = TRAILS.filter(x => !x.icon && x.island === 'Madeira').slice(0, 3);
   const goal = 500, pts = points();
   $('#view-album').innerHTML = `<div class="wrap">
@@ -598,7 +633,7 @@ function renderAlbum() {
       <div class="bar"><span style="width:${Math.min(100, (pts / goal) * 100)}%"></span></div>
       <small>${t('goal.small', { score: `<b>${pts} / ${goal}</b>` })}</small></div>
     ${groups.length ? groups.map(trail => `<div class="me-group"><h3>${badge(trail)} ${esc(trail.name)} <a href="#/trail/${trail.id}">${t('album.see', { n: gotCount(trail), m: allStops(trail).length })}</a></h3>
-      <div class="cromo-grid">${[...allStops(trail), ...(trail.id === 'pr-22' ? trail.stops : [])].filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
+      <div class="cromo-grid">${[...everyStop(trail), ...(trail.id === 'pr-22' ? trail.stops : [])].filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
       : `<div class="empty-state"><h2 style="font-size:26px;margin-bottom:8px">${t('album.empty')}</h2>
         <p>${t('album.start', { links: recs.map(x => `<a href="#/trail/${x.id}">${esc(x.ref)} ${esc(x.name)}</a>`).join(' · ') })}</p>
         <p class="muted">${t('album.try')}</p></div>`}
@@ -704,7 +739,7 @@ function locate() {
   });
 }
 function demoBox() {
-  const opts = TRAILS.map(trail => `<optgroup label="${esc(trail.ref)} · ${esc(trail.name)}">${allStops(trail).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(stopName(s))} (${tierLabel(s.tier)})</option>`).join('')}</optgroup>`).join('');
+  const opts = TRAILS.map(trail => `<optgroup label="${esc(trail.ref)} · ${esc(trail.name)}">${everyStop(trail).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(stopName(s))} (${tierLabel(s.tier)})</option>`).join('')}</optgroup>`).join('');
   return `<div class="demo-box"><b>${t('demo.title')}</b><p>${t('demo.text')}</p>
     <label class="sr-only" for="demo-stop">${t('demo.label')}</label><select id="demo-stop">${opts}</select>
     <button class="btn btn-sm" type="button" data-demo-select>${t('demo.btn')}</button></div>`;
@@ -946,6 +981,7 @@ function saveCromo() {
 function rerenderCurrent() {
   const [name, arg] = hashParts();
   if (name === 'trail') renderTrail(arg);
+  if (name === 'places') renderPlaces();
   if (name === 'album') renderAlbum();
   if (name === 'trails') renderTrails();
   if (name === 'how') renderHow();
