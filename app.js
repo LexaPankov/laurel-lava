@@ -8,19 +8,23 @@ const C = { g1: '#9abea5', g2: '#799b84', g3: '#6b927d', cream: '#e7e0d2', ink: 
 
 // Rareza = lo tranquilo que es el sitio. Clasificación provisional para la demo.
 const TIERS = {
-  concurrido: { label: 'Concurrido', dots: 1, pts: 1, desc: 'Icono muy visitado: vale poco y descansa en hora punta.' },
-  tranquilo: { label: 'Tranquilo', dots: 2, pts: 3, desc: 'Inicio o final de un sendero con menos presión.' },
-  escondido: { label: 'Escondido', dots: 3, pts: 5, desc: 'Un rincón del camino que poca gente conoce.' },
-  secreto: { label: 'Secreto', dots: 4, pts: 8, desc: 'Porto Santo: fuera del mapa mental del visitante.' },
+  busy: { label: 'Concurrido', dots: 1, pts: 1, desc: 'Icono muy visitado: vale poco y descansa en hora punta.' },
+  quiet: { label: 'Tranquilo', dots: 2, pts: 3, desc: 'Inicio o final de un sendero con menos presión.' },
+  hidden: { label: 'Escondido', dots: 3, pts: 5, desc: 'Un rincón del camino que poca gente conoce.' },
+  secret: { label: 'Secreto', dots: 4, pts: 8, desc: 'Porto Santo: fuera del mapa mental del visitante.' },
 };
 const BONUS = 10;           // puntos por completar un álbum (cromo bordado)
 const RADIUS = 150;         // metros alrededor de cada parada
 const REST = { from: 10, to: 16 }; // horas en que descansan los cromos de los iconos (provisional)
 const KIND = {
-  inicio: 'Inicio', final: 'Final', pico: 'Pico', mirador: 'Mirador', cascada: 'Cascada', lago: 'Lago',
-  fuente: 'Fuente', cueva: 'Cueva', tunel: 'Túnel de levada', picnic: 'Zona de picnic', refugio: 'Refugio',
-  historia: 'Patrimonio', molino: 'Molino', cabo: 'Cabo', capitulo: 'Capítulo de la historia',
+  start: 'Inicio', end: 'Final', peak: 'Pico', viewpoint: 'Mirador', waterfall: 'Cascada', lake: 'Lago',
+  spring: 'Fuente', cave: 'Cueva', tunnel: 'Túnel de levada', picnic: 'Zona de picnic', shelter: 'Refugio',
+  heritage: 'Patrimonio', watermill: 'Molino', cape: 'Cabo', chapter: 'Capítulo de la historia',
 };
+const BIZ = { restaurant: 'Restaurante', cafe: 'Café', bar: 'Bar', shop: 'Tienda', bakery: 'Panadería', wine: 'Vinos', farm: 'Productos locales', craft: 'Artesanía' };
+// Paradas sin nombre real: trails.js trae auto = [clave, argumento]
+const AUTO = { access: a => 'Acceso por la ' + a, end: () => 'Final del sendero', junction: a => 'Cruce con el ' + a };
+const stopName = s => s.name || (AUTO[s.auto?.[0]] || (() => ''))(s.auto?.[1]);
 const BOUNDS = {
   all: [[-17.29, 32.61], [-16.26, 33.12]],
   madeira: [[-17.28, 32.62], [-16.64, 32.88]],
@@ -58,12 +62,12 @@ const mapsLink = s => `https://www.google.com/maps/dir/?api=1&destination=${s.la
   const mid = line[Math.floor(line.length * 0.45)];
   const end = t.stops[t.stops.length - 1];
   t.story = [
-    { id: 'pr-15-h1', n: 'PR15-H1', name: 'El cruce de las brujas', kind: 'capitulo', role: 'capitulo', unlock: 'gps',
-      lat: mid[1], lon: mid[0], km: Math.round(t.km * 4.5) / 10, tier: 'escondido', img: 'img/brujas.jpg',
+    { id: 'pr-15-h1', n: 'PR15-H1', name: 'El cruce de las brujas', kind: 'chapter', role: 'chapter', unlock: 'gps',
+      lat: mid[1], lon: mid[0], km: Math.round(t.km * 4.5) / 10, tier: 'hidden', img: 'img/brujas.jpg',
       text: 'Niebla violeta, una bruja a tu espalda y la sombra de un lobisomem. Inspirado en las historias que se contaban en los cruces de caminos de Ribeira da Janela.',
       note: 'Ubicación provisional: falta elegir un punto seguro del sendero. La experiencia se hace de día.' },
-    { id: 'pr-15-h2', n: 'PR15-H2', name: 'El brindis de Baco', kind: 'capitulo', role: 'capitulo', unlock: 'qr',
-      lat: end.lat, lon: end.lon, km: end.km, tier: 'escondido', img: 'img/baco.jpg',
+    { id: 'pr-15-h2', n: 'PR15-H2', name: 'El brindis de Baco', kind: 'chapter', role: 'chapter', unlock: 'qr',
+      lat: end.lat, lon: end.lon, km: end.km, tier: 'hidden', img: 'img/baco.jpg',
       text: 'Corona de uvas y hojas de parra para celebrar el final del camino en una tasca del pueblo. Baco es un recurso creativo, no una leyenda local.',
       note: 'Se desbloquea con el QR de una tasca participante (por confirmar). Habrá una opción sin alcohol con la misma experiencia.' },
   ];
@@ -80,6 +84,21 @@ const trailById = id => TRAILS.find(t => t.id === id);
 const KEY = 'mtt2-album';
 let album = { stops: {}, bonus: {} };
 try { album = Object.assign(album, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { /* sin almacenamiento */ }
+// v2: algunos senderos estaban al revés en los datos; al darles la vuelta cambia la numeración de sus paradas.
+// Cada cromo guardado se queda en el lugar donde se hizo la foto (mismas coordenadas, número nuevo).
+const MOVED = {
+  'pr-1-3-01': 'pr-1-3-05', 'pr-1-3-02': 'pr-1-3-04', 'pr-1-3-04': 'pr-1-3-02', 'pr-1-3-05': 'pr-1-3-01',
+  'pr-2-01': 'pr-2-02', 'pr-2-02': 'pr-2-01', 'pr-6-4-01': 'pr-6-4-02', 'pr-6-4-02': 'pr-6-4-01',
+  'pr-6-5-01': 'pr-6-5-03', 'pr-6-5-03': 'pr-6-5-01', 'pr-7-01': 'pr-7-03', 'pr-7-03': 'pr-7-01',
+  'pr-13-1-01': 'pr-13-1-02', 'pr-13-1-02': 'pr-13-1-01', 'pr-16-01': 'pr-16-03', 'pr-16-03': 'pr-16-01',
+  'pr-17-01': 'pr-17-05', 'pr-17-02': 'pr-17-04', 'pr-17-04': 'pr-17-02', 'pr-17-05': 'pr-17-01',
+  'pr-23-01': 'pr-23-02', 'pr-23-02': 'pr-23-01',
+};
+if ((album.v || 1) < 2) {
+  album.stops = Object.fromEntries(Object.entries(album.stops).map(([id, e]) => [MOVED[id] || id, e]));
+  album.v = 2;
+  try { localStorage.setItem(KEY, JSON.stringify(album)); } catch { /* sin almacenamiento */ }
+}
 function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(album)); return true; }
   catch { toast('No se ha podido guardar en este dispositivo (¿espacio lleno o modo privado?).'); return false; }
@@ -96,23 +115,23 @@ function refreshPoints() { $('#points').textContent = points(); }
 
 /* ---------- Ilustraciones ---------- */
 const EMBLEMS = {
-  pico: '<path d="M6 50 24 20l8 11 8-15 18 34Z" fill="#e7e0d2"/><path d="m35 26 5-10 5 10-3-2-2 3-2-3Z" fill="#0d3c35"/><path d="M4 56h56"/>',
-  mirador: '<circle cx="44" cy="20" r="7" fill="#e7e0d2"/><path d="M6 32c8-6 14-6 20 0s14 6 20 0 9-4 12-2"/><path d="M8 42h48M13 42v12M23 42v12M33 42v12M43 42v12M51 42v12"/>',
-  cascada: '<path d="M6 14h22v6M58 14H36v6"/><path d="M28 18v26M32 18v28M36 18v26" stroke-dasharray="5 3"/><ellipse cx="32" cy="50" rx="20" ry="6" fill="#e7e0d2"/><path d="M22 50c4-2 8 2 12 0s6-1 8 0"/>',
-  lago: '<path d="M6 40c8-14 44-14 52 0-8 12-44 12-52 0Z" fill="#e7e0d2"/><path d="M18 40c4-2 8 2 12 0s8-2 12 0"/><path d="M50 22v14M54 26v10M46 26v10"/>',
-  fuente: '<path d="M32 8c9 13 15 21 15 30a15 15 0 0 1-30 0c0-9 6-17 15-30Z" fill="#e7e0d2"/><path d="M25 40a7 7 0 0 0 7 7"/>',
-  cueva: '<path d="M6 54c0-24 11-38 26-38s26 14 26 38Z" fill="#e7e0d2"/><path d="M20 54c0-13 5-21 12-21s12 8 12 21Z" fill="#0d3c35"/>',
-  tunel: '<path d="M10 50V30a22 20 0 0 1 44 0v20Z" fill="#e7e0d2"/><path d="M22 50V35a10 10 0 0 1 20 0v15Z" fill="#0d3c35"/><path d="M4 58l18-8M60 58l-18-8M8 50h48"/>',
-  inicio: '<path d="M30 8v48M18 56h24"/><path d="M30 14h20l6 6-6 6H30Z" fill="#e7e0d2"/><path d="M30 31H12l-6 6 6 6h18Z" fill="#e7e0d2"/>',
-  final: '<path d="M18 56V8M8 56h22"/><path d="M18 10h32l-7 9 7 9H18Z" fill="#e7e0d2"/><path d="M34 56l8-12 6 6 8-10"/>',
+  peak: '<path d="M6 50 24 20l8 11 8-15 18 34Z" fill="#e7e0d2"/><path d="m35 26 5-10 5 10-3-2-2 3-2-3Z" fill="#0d3c35"/><path d="M4 56h56"/>',
+  viewpoint: '<circle cx="44" cy="20" r="7" fill="#e7e0d2"/><path d="M6 32c8-6 14-6 20 0s14 6 20 0 9-4 12-2"/><path d="M8 42h48M13 42v12M23 42v12M33 42v12M43 42v12M51 42v12"/>',
+  waterfall: '<path d="M6 14h22v6M58 14H36v6"/><path d="M28 18v26M32 18v28M36 18v26" stroke-dasharray="5 3"/><ellipse cx="32" cy="50" rx="20" ry="6" fill="#e7e0d2"/><path d="M22 50c4-2 8 2 12 0s6-1 8 0"/>',
+  lake: '<path d="M6 40c8-14 44-14 52 0-8 12-44 12-52 0Z" fill="#e7e0d2"/><path d="M18 40c4-2 8 2 12 0s8-2 12 0"/><path d="M50 22v14M54 26v10M46 26v10"/>',
+  spring: '<path d="M32 8c9 13 15 21 15 30a15 15 0 0 1-30 0c0-9 6-17 15-30Z" fill="#e7e0d2"/><path d="M25 40a7 7 0 0 0 7 7"/>',
+  cave: '<path d="M6 54c0-24 11-38 26-38s26 14 26 38Z" fill="#e7e0d2"/><path d="M20 54c0-13 5-21 12-21s12 8 12 21Z" fill="#0d3c35"/>',
+  tunnel: '<path d="M10 50V30a22 20 0 0 1 44 0v20Z" fill="#e7e0d2"/><path d="M22 50V35a10 10 0 0 1 20 0v15Z" fill="#0d3c35"/><path d="M4 58l18-8M60 58l-18-8M8 50h48"/>',
+  start: '<path d="M30 8v48M18 56h24"/><path d="M30 14h20l6 6-6 6H30Z" fill="#e7e0d2"/><path d="M30 31H12l-6 6 6 6h18Z" fill="#e7e0d2"/>',
+  end: '<path d="M18 56V8M8 56h22"/><path d="M18 10h32l-7 9 7 9H18Z" fill="#e7e0d2"/><path d="M34 56l8-12 6 6 8-10"/>',
   picnic: '<circle cx="20" cy="20" r="12" fill="#e7e0d2"/><path d="M20 32v22M34 40h24M38 40l-4 14M54 40l4 14M36 48h20"/>',
-  refugio: '<path d="M16 28v26h32V28" fill="#e7e0d2"/><path d="M8 32 32 12l24 20M28 54V42h8v12"/>',
-  historia: '<path d="M20 54V30l12-12 12 12v24Z" fill="#e7e0d2"/><path d="M32 4v12M27 9h10M28 54V45a4 4 0 0 1 8 0v9"/>',
-  molino: '<circle cx="32" cy="32" r="18" fill="#e7e0d2"/><circle cx="32" cy="32" r="4"/><path d="M32 14v36M14 32h36M19 19l26 26M45 19 19 45"/>',
-  cabo: '<path d="M26 54l3-30h6l3 30Z" fill="#e7e0d2"/><path d="M27 24h10l-2-8h-6ZM39 17l13-5M39 22l13 4M6 58c10-4 42-4 52 0"/>',
-  capitulo: '<path d="M10 14c8-3 15-3 22 2 7-5 14-5 22-2v38c-8-3-15-3-22 2-7-5-14-5-22-2Z" fill="#e7e0d2"/><path d="M32 16v38"/>',
+  shelter: '<path d="M16 28v26h32V28" fill="#e7e0d2"/><path d="M8 32 32 12l24 20M28 54V42h8v12"/>',
+  heritage: '<path d="M20 54V30l12-12 12 12v24Z" fill="#e7e0d2"/><path d="M32 4v12M27 9h10M28 54V45a4 4 0 0 1 8 0v9"/>',
+  watermill: '<circle cx="32" cy="32" r="18" fill="#e7e0d2"/><circle cx="32" cy="32" r="4"/><path d="M32 14v36M14 32h36M19 19l26 26M45 19 19 45"/>',
+  cape: '<path d="M26 54l3-30h6l3 30Z" fill="#e7e0d2"/><path d="M27 24h10l-2-8h-6ZM39 17l13-5M39 22l13 4M6 58c10-4 42-4 52 0"/>',
+  chapter: '<path d="M10 14c8-3 15-3 22 2 7-5 14-5 22-2v38c-8-3-15-3-22 2-7-5-14-5-22-2Z" fill="#e7e0d2"/><path d="M32 16v38"/>',
 };
-const emblem = k => `<svg class="emblem" viewBox="0 0 64 64" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMS[k] || EMBLEMS.mirador}</svg>`;
+const emblem = k => `<svg class="emblem" viewBox="0 0 64 64" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMS[k] || EMBLEMS.viewpoint}</svg>`;
 const tierDots = tier => `<span class="tier" title="${esc(TIERS[tier].desc)}"><i>${[1, 2, 3, 4].map(i => `<b class="${i <= TIERS[tier].dots ? 'on' : ''}"></b>`).join('')}</i>${TIERS[tier].label}</span>`;
 const badge = t => `<span class="badge ${t.island === 'Porto Santo' ? 'ps' : ''}"><small>${t.island === 'Porto Santo' ? 'PS · PR' : 'PR'}</small><b>${esc(t.ref.replace('PR', '').trim())}</b></span>`;
 
@@ -147,7 +166,7 @@ function sketchSVG(t, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g1 } 
   const marks = stops.map(s => {
     const [x, y] = X([s.lon, s.lat]);
     const on = got(s.id);
-    const label = s.role === 'capitulo' ? 'H' + (t.story.indexOf(s) + 1) : t.stops.indexOf(s) + 1;
+    const label = s.role === 'chapter' ? 'H' + (t.story.indexOf(s) + 1) : t.stops.indexOf(s) + 1;
     return numbers
       ? `<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="${on ? C.ink : C.cream}" stroke="${C.ink}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-family="Raleway, sans-serif" font-weight="800" font-size="${String(label).length > 1 ? 9 : 11}" fill="${on ? C.cream : C.ink}">${label}</text></g>`
       : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${on ? C.ink : C.cream}" stroke="${C.ink}" stroke-width="1.6"/>`;
@@ -158,17 +177,17 @@ function sketchSVG(t, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g1 } 
 /* ---------- Cromo ---------- */
 function cromoHTML(s, t, { tag = 'button' } = {}) {
   const entry = album.stops[s.id];
-  const isStory = s.role === 'capitulo';
+  const isStory = s.role === 'chapter';
   const art = entry?.photo
-    ? `<img src="${entry.photo}" alt="Tu foto en ${esc(s.name)}"><span class="stamp">CONSEGUIDO<br>${esc(fmtDate(entry.t))}</span>`
+    ? `<img src="${entry.photo}" alt="Tu foto en ${esc(stopName(s))}"><span class="stamp">CONSEGUIDO<br>${esc(fmtDate(entry.t))}</span>`
     : isStory ? `<img src="${s.img}" alt="">` : emblem(s.kind);
-  const attrs = tag === 'button' ? `type="button" data-cromo="${s.id}" aria-label="${esc(s.name)}, ${entry ? 'conseguido' : 'por conseguir'}"` : '';
+  const attrs = tag === 'button' ? `type="button" data-cromo="${s.id}" aria-label="${esc(stopName(s))}, ${entry ? 'conseguido' : 'por conseguir'}"` : '';
   return `<${tag} class="cromo ${entry ? 'is-owned' : 'is-empty'} ${isStory ? 'is-story' : ''}" data-tier="${s.tier}" ${attrs}>
     <span class="cromo-top"><span>${esc(t.island === 'Porto Santo' ? 'PS · ' + t.ref : t.ref)}</span><span>Nº ${esc(s.n)}</span></span>
     <span class="cromo-art">${art}${!entry ? `<span class="km">km ${s.km.toLocaleString('es-ES')}</span>` : ''}</span>
     <span class="cromo-body">
       <span class="cromo-kind">${esc(KIND[s.kind] || s.kind)}</span>
-      <span class="cromo-name">${esc(s.name)}</span>
+      <span class="cromo-name">${esc(stopName(s))}</span>
       <span class="cromo-foot">${tierDots(s.tier)}<span>${entry ? '✓ Tuyo' : TIERS[s.tier].pts + ' pts'}</span></span>
     </span>
   </${tag}>`;
@@ -204,7 +223,7 @@ function geoStops() {
   const f = [];
   TRAILS.forEach(t => allStops(t).forEach(s => {
     if (s.unlock === 'qr') return;
-    f.push({ type: 'Feature', properties: { id: s.id, name: s.name, got: got(s.id), trail: t.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
+    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s), got: got(s.id), trail: t.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
   return { type: 'FeatureCollection', features: f };
 }
@@ -312,7 +331,7 @@ function renderPanel(t) {
     <h2>${esc(t.name)}</h2>
     <p class="meta">${esc(t.island)} · ${fmtKm(t.km)} · ${stops.length} cromos · ${gotCount(t)} tuyos</p>
     ${t.icon ? restNotice() : ''}
-    <ul class="panel-stops">${[...stops].sort((a, b) => a.km - b.km).map(s => `<li><span class="dot ${got(s.id) ? 'on' : ''}"></span>${esc(s.name)}<small>km ${s.km.toLocaleString('es-ES')}</small></li>`).join('')}</ul>
+    <ul class="panel-stops">${[...stops].sort((a, b) => a.km - b.km).map(s => `<li><span class="dot ${got(s.id) ? 'on' : ''}"></span>${esc(stopName(s))}<small>km ${s.km.toLocaleString('es-ES')}</small></li>`).join('')}</ul>
     <div class="panel-actions"><a class="btn btn-sm" href="#/sendero/${t.id}">Abrir álbum</a><a class="btn btn-ghost btn-sm" href="${mapsLink(t.stops[0])}" target="_blank" rel="noopener">Cómo llegar al inicio</a></div>`;
   p.hidden = false;
 }
@@ -361,7 +380,7 @@ function renderTrails() {
     if (filter === 'ps' && t.island !== 'Porto Santo') return false;
     if (filter === 'iconos' && !t.icon) return false;
     if (filter === 'mios' && !gotCount(t)) return false;
-    if (q && !(t.ref + ' ' + t.name + ' ' + allStops(t).map(s => s.name).join(' ')).toLowerCase().includes(q)) return false;
+    if (q && !(t.ref + ' ' + t.name + ' ' + allStops(t).map(s => stopName(s)).join(' ')).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => order(a) - order(b));
   const f = (id, label) => `<button type="button" data-filter="${id}" aria-pressed="${filter === id}">${label}</button>`;
@@ -401,7 +420,7 @@ function renderTrail(id) {
   if (!t) { el.innerHTML = `<div class="wrap page-head"><h1>Sendero no encontrado</h1><p><a href="#/senderos">Volver a los senderos</a></p></div>`; return; }
   const stops = allStops(t), n = gotCount(t), done = complete(t);
   const head = t.stops[0], last = t.stops[t.stops.length - 1];
-  const fromTo = t.stops.length > 1 ? `De ${esc(head.name)} a ${esc(last.name)}` : `Circular desde ${esc(head.name)}`;
+  const fromTo = t.stops.length > 1 ? `De ${esc(stopName(head))} a ${esc(stopName(last))}` : `Circular desde ${esc(stopName(head))}`;
   const regular = t.stops, story = t.story || [];
   el.innerHTML = `
   <div class="album-hero"><div class="wrap">
@@ -409,7 +428,7 @@ function renderTrail(id) {
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(t)}<div><span class="eyebrow">Álbum ${t.island === 'Porto Santo' ? 'de Porto Santo' : 'de sendero'}</span><h1>${esc(t.name)}</h1></div></div>
-        <p class="meta">${fromTo} · ${fmtKm(t.km)}${t.kmSource === 'calculado' ? ' (aprox.)' : ''} · ${stops.length} cromos</p>
+        <p class="meta">${fromTo} · ${fmtKm(t.km)}${t.kmSource === 'computed' ? ' (aprox.)' : ''} · ${stops.length} cromos</p>
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${n} de ${stops.length}</div>
         ${t.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(t))}<span>${esc(TIERS[bestTier(t)].desc)}</span></div>`}
         ${t.accessNo ? '<div class="notice">En OpenStreetMap este sendero figura como cerrado al paso. Confirma su estado oficial antes de ir.</div>' : ''}
@@ -446,11 +465,11 @@ function renderTrail(id) {
         ${t.fee ? `<li><span>Tasa de acceso para no residentes</span>${t.tickets ? `<a href="${esc(t.tickets)}" target="_blank" rel="noopener">Pagar en Simplifica</a>` : ''}</li>` : ''}
         <li><span>Consulta el estado oficial del sendero y la meteorología el mismo día.</span></li>
         ${t.web ? `<li><a href="${esc(t.web)}" target="_blank" rel="noopener">Ficha oficial del sendero</a></li>` : ''}
-        <li><a href="${mapsLink(head)}" target="_blank" rel="noopener">Cómo llegar al inicio</a><small>${esc(head.name)}</small></li>
+        <li><a href="${mapsLink(head)}" target="_blank" rel="noopener">Cómo llegar al inicio</a><small>${esc(stopName(head))}</small></li>
         ${t.wheelchair ? '<li><span>Tramo adaptado para sillas de ruedas</span></li>' : ''}
       </ul></div>
       <div class="info-card"><h3>Gasta tus puntos cerca</h3>
-        ${t.biz.length ? `<ul>${t.biz.map(b => `<li>${esc(b.name)}<small>${esc(b.kind)} · ${fmtM(b.m)}</small></li>`).join('')}</ul>
+        ${t.biz.length ? `<ul>${t.biz.map(b => `<li>${esc(b.name)}<small>${esc(BIZ[b.kind] || b.kind)} · ${fmtM(b.m)}</small></li>`).join('')}</ul>
         <p class="muted" style="font-size:12px;margin:10px 0 0">Negocios cerca del inicio o del final según OpenStreetMap. Idea de canje: aún no son socios.</p>`
         : '<p>No hay negocios registrados en OpenStreetMap junto al inicio o el final. Una oportunidad para sumar productores y tascas de la zona.</p>'}
       </div>
@@ -463,7 +482,7 @@ function renderTrail(id) {
 
 function renderAlbum() {
   const ids = Object.keys(album.stops).filter(id => STOPS.has(id));
-  const secret = ids.filter(id => STOPS.get(id).s.tier === 'secreto').length;
+  const secret = ids.filter(id => STOPS.get(id).s.tier === 'secret').length;
   const groups = TRAILS.filter(t => gotCount(t));
   const recs = TRAILS.filter(t => !t.icon && t.island === 'Madeira').slice(0, 3);
   const goal = 500, pts = points();
@@ -531,7 +550,7 @@ function openCromo(id) {
   const entry = album.stops[id];
   const resting = resting_(s);
   $('#dlg-cromo-body').innerHTML = `
-    <div class="dialog-head"><div><span class="eyebrow">${esc(t.ref)} · ${esc(t.name)}</span><h2 id="dlg-cromo-title">${esc(s.name)}</h2></div>
+    <div class="dialog-head"><div><span class="eyebrow">${esc(t.ref)} · ${esc(t.name)}</span><h2 id="dlg-cromo-title">${esc(stopName(s))}</h2></div>
       <button class="dialog-close" type="button" data-close aria-label="Cerrar">×</button></div>
     <div class="cromo-detail">${cromoHTML(s, t, { tag: 'div' })}
       <div>
@@ -565,7 +584,7 @@ function openCromo(id) {
 let stream = null, facing = 'environment', photo = null, pending = null;
 const collectBody = () => $('#dlg-collect-body');
 function isRestTime(h = madeiraHour()) { return h >= REST.from && h < REST.to; }
-const resting_ = s => s.tier === 'concurrido' && isRestTime();
+const resting_ = s => s.tier === 'busy' && isRestTime();
 function openCollect(html) {
   collectBody().innerHTML = html;
   const d = $('#dlg-collect');
@@ -584,7 +603,7 @@ function locate() {
   });
 }
 function demoBox() {
-  const opts = TRAILS.map(t => `<optgroup label="${esc(t.ref)} · ${esc(t.name)}">${allStops(t).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(s.name)} (${TIERS[s.tier].label})</option>`).join('')}</optgroup>`).join('');
+  const opts = TRAILS.map(t => `<optgroup label="${esc(t.ref)} · ${esc(t.name)}">${allStops(t).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(stopName(s))} (${TIERS[s.tier].label})</option>`).join('')}</optgroup>`).join('');
   return `<div class="demo-box"><b>Modo demostración</b><p>Para enseñar la app sin estar en el sendero, elige una parada y simula que estás allí. Queda marcado como demo.</p>
     <label class="sr-only" for="demo-stop">Parada</label><select id="demo-stop">${opts}</select>
     <button class="btn btn-sm" type="button" data-demo-select>Simular visita</button></div>`;
@@ -604,7 +623,7 @@ async function startCollect(onlyId) {
   if (!near.length) {
     const n = ranked[0];
     openCollect(head(onlyId ? 'Aún no estás allí' : 'No hay cromos aquí') +
-      `<p>${n ? `El cromo ${onlyId ? '' : 'más cercano '}es <b>${esc(n.s.name)}</b> (${esc(n.t.ref)}), a <b>${fmtM(n.d)}</b>.` : ''} Hay que estar a menos de ${RADIUS} m.</p>
+      `<p>${n ? `El cromo ${onlyId ? '' : 'más cercano '}es <b>${esc(stopName(n.s))}</b> (${esc(n.t.ref)}), a <b>${fmtM(n.d)}</b>.` : ''} Hay que estar a menos de ${RADIUS} m.</p>
       <p class="muted" style="font-size:13px">Precisión de tu GPS: ±${Math.round(pos.acc)} m.</p>
       <div class="dialog-actions">${n ? `<a class="btn btn-sm" href="#/mapa/${n.t.id}" data-close>Ver en el mapa</a><a class="btn btn-ghost btn-sm" href="${mapsLink(n.s)}" target="_blank" rel="noopener">Cómo llegar</a>` : ''}</div>` + demoBox());
     return;
@@ -612,7 +631,7 @@ async function startCollect(onlyId) {
   if (pos.acc > 120) toast(`GPS poco preciso (±${Math.round(pos.acc)} m). Si puedes, sal a cielo abierto.`);
   openCollect(head('¡Estás en una parada!') + `<ul class="near-list">${near.map(({ s, t, d }) => {
     const owned = got(s.id), rest = resting_(s);
-    return `<li><div><b>${esc(s.name)}</b><small>${esc(t.ref)} · ${esc(t.name)} · a ${fmtM(d)}</small><br>${tierDots(s.tier)}</div>
+    return `<li><div><b>${esc(stopName(s))}</b><small>${esc(t.ref)} · ${esc(t.name)} · a ${fmtM(d)}</small><br>${tierDots(s.tier)}</div>
       ${owned ? '<small>Ya lo tienes</small>' : rest ? `<button class="btn btn-ghost btn-sm" type="button" data-rest="${s.id}">Descansa</button>` : `<button class="btn btn-sm" type="button" data-photo="${s.id}">Hacer la foto</button>`}</li>`;
   }).join('')}</ul>`);
 }
@@ -621,7 +640,7 @@ function showRest(id) {
   const { s, t } = STOPS.get(id);
   const alts = alternatives(t);
   openCollect(head('Este cromo está descansando') + restNotice() +
-    `<p><b>${esc(s.name)}</b> es uno de los lugares más visitados de Madeira. Puedes volver antes de las ${REST.from}:00 o después de las ${REST.to}:00, o llevarte cromos que valen más cerca de aquí:</p>
+    `<p><b>${esc(stopName(s))}</b> es uno de los lugares más visitados de Madeira. Puedes volver antes de las ${REST.from}:00 o después de las ${REST.to}:00, o llevarte cromos que valen más cerca de aquí:</p>
     <ul class="near-list">${alts.map(({ x, d }) => `<li><div><b>${esc(x.ref)} · ${esc(x.name)}</b><small>Inicio a ${fmtM(d)} · ${allStops(x).length} cromos</small></div><a class="btn btn-sm" href="#/sendero/${x.id}" data-close>Ver</a></li>`).join('')}</ul>
     <div class="demo-box"><b>Modo demostración</b><p>Simula que es temprano para enseñar cómo se consigue igualmente.</p><button class="btn btn-sm" type="button" data-photo="${id}" data-demo-flag>Simular las 8:30</button></div>`);
 }
@@ -630,10 +649,10 @@ async function openCamera(id, demo) {
   pending = { id, demo };
   photo = null;
   const { s, t } = STOPS.get(id);
-  openCollect(head(esc(s.name)) + `
+  openCollect(head(esc(stopName(s))) + `
     <p style="margin-top:0">Hazte una foto contigo y el lugar. ${demo ? '<b>(Visita simulada)</b>' : ''}</p>
     <div class="camera-box"><video id="cam" playsinline muted autoplay></video><canvas id="shot" hidden></canvas>
-      <div class="camera-frame"><span>${esc(t.ref)} · ${esc(s.name)}</span></div></div>
+      <div class="camera-frame"><span>${esc(t.ref)} · ${esc(stopName(s))}</span></div></div>
     <p class="status" id="cam-status" role="status">Abriendo la cámara…</p>
     <div class="camera-actions" id="cam-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-flip>Girar cámara</button>
@@ -732,7 +751,7 @@ async function downloadCromo(id) {
   c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = C.cream; x.fillRect(0, 0, W, H);
-  x.fillStyle = { concurrido: C.paper, tranquilo: C.g1, escondido: C.g2, secreto: C.g3 }[s.tier];
+  x.fillStyle = { busy: C.paper, quiet: C.g1, hidden: C.g2, secret: C.g3 }[s.tier];
   x.fillRect(0, 0, W, 130);
   x.fillStyle = C.ink; x.font = '800 34px Raleway, sans-serif'; x.textBaseline = 'middle';
   x.fillText((t.island === 'Porto Santo' ? 'PORTO SANTO · ' : 'MADEIRA · ') + t.ref, 60, 66);
@@ -747,8 +766,8 @@ async function downloadCromo(id) {
   x.fillStyle = C.ink; x.font = '800 28px Raleway, sans-serif';
   x.fillText((KIND[s.kind] || s.kind).toUpperCase() + ' · KM ' + s.km.toLocaleString('es-ES'), 60, 1070);
   x.font = '64px "Young Serif", Georgia, serif';
-  let name = s.name; while (x.measureText(name).width > W - 120 && name.length > 4) name = name.slice(0, -2);
-  x.fillText(name === s.name ? name : name + '…', 60, 1145);
+  let name = stopName(s); while (x.measureText(name).width > W - 120 && name.length > 4) name = name.slice(0, -2);
+  x.fillText(name === stopName(s) ? name : name + '…', 60, 1145);
   x.font = '600 30px Raleway, sans-serif';
   x.fillText(`${t.name} · ${TIERS[s.tier].label} · ${fmtDate(entry.t)}`.slice(0, 60), 60, 1210);
   x.font = '800 24px Raleway, sans-serif'; x.globalAlpha = .8;
@@ -756,7 +775,7 @@ async function downloadCromo(id) {
   const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
   const file = new File([blob], `cromo-${s.n}.jpg`, { type: 'image/jpeg' });
   if (navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
-    try { await navigator.share({ files: [file], title: s.name }); return; } catch { /* cancelado: se descarga */ }
+    try { await navigator.share({ files: [file], title: stopName(s) }); return; } catch { /* cancelado: se descarga */ }
   }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
@@ -771,7 +790,7 @@ document.addEventListener('click', e => {
   if (d.close !== undefined) { const dlg = el.closest('dialog'); if (dlg) dlg.close(); if (el.tagName === 'BUTTON') return; }
   if (d.action === 'collect') startCollect();
   else if (d.action === 'reset') {
-    if (confirm('¿Vaciar tu álbum en este dispositivo? Se borrarán tus cromos y fotos.')) { album = { stops: {}, bonus: {} }; persist(); refreshPoints(); refreshMapData(); renderAlbum(); }
+    if (confirm('¿Vaciar tu álbum en este dispositivo? Se borrarán tus cromos y fotos.')) { album = { v: 2, stops: {}, bonus: {} }; persist(); refreshPoints(); refreshMapData(); renderAlbum(); }
   }
   else if (d.cromo) openCromo(d.cromo);
   else if (d.closePanel !== undefined) closePanel();
