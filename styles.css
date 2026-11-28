@@ -477,3 +477,15 @@ dialog::backdrop { background: rgba(13, 60, 53, .55); }
 
 .trail-satellite { position: absolute; inset: 0; }
 .route-sketch .sketch-caption { z-index: 2; text-decoration: none; }
+
+/* Give sticker details room to read on desktop and phones. */
+#dlg-cromo { width: min(92vw, 860px); max-width: none; }
+#dlg-cromo .cromo-detail { grid-template-columns: minmax(170px, 220px) minmax(0, 1fr); gap: 28px; }
+#dlg-cromo .cromo-detail > div:last-child { min-width: 0; overflow-wrap: break-word; }
+@media (max-width: 720px) {
+  #dlg-cromo { width: calc(100% - 24px); max-height: 94dvh; }
+  #dlg-cromo .dialog-inner { padding: 18px; max-height: 94dvh; }
+  #dlg-cromo .cromo-detail { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #dlg-cromo .cromo-detail .cromo { max-width: 190px; }
+  #dlg-cromo .dialog-actions .btn { flex: 1 1 100%; text-align: center; }
+}
