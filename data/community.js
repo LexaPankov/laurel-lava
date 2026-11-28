@@ -6,7 +6,8 @@
    - Stickers and completed albums keep the existing rules in app.js (TIERS and BONUS).
    - EARN: extra points for behaviours that help the island (quiet times, trail care, buying local, sharing stories).
    - SPEND: rewards at local partners, unlocked by scanning the partner's QR code or tapping its NFC tag.
-   - GIVE: points donated to a shared community goal; partners add a match for every point spent with them.
+   - GIVE: points donated to the goal of one of the team's four trails; partners add a match for every point spent with them.
+   Everything is organised by the four trails (packs): partners, rewards, goals and the Social Corner filter.
 
    Partner code (printed as a QR code and written to an NFC tag at the counter): MTT1:P:<partner id>
    A real launch needs a server-side check (rotating codes, one-time vouchers). The demo checks on the device only. */
@@ -35,33 +36,60 @@ window.COMMUNITY = {
   ],
   dailyCap: 30,            // most social points (photo, story, care, local, share) counted in one day
   storyMin: 140,           // characters for the story bonus
-  partnerMatch: 0.1,       // partners add 1 point to the community goal for every 10 points spent with them
+  partnerMatch: 0.1,       // partners add 1 point to their trail's goal for every 10 points spent with them
   voucherMinutes: 15,      // a voucher is valid for 15 minutes after the scan
 
-  // Shared goal fed by donated points and by the partners' match
-  goal: { target: 2000,
-    title: { en: 'New signposts for a quiet trail', pt: 'Nova sinalética para um trilho calmo' },
-    text: { en: 'Points given by walkers and matched by partners pay for signposts on a little-known trail chosen with IFCN.', pt: 'Os pontos dados pelos caminhantes e igualados pelos parceiros pagam sinalética num trilho pouco conhecido, escolhido com o IFCN.' } },
-
-  // EXAMPLE partners (not confirmed)
-  partners: [
-    { id: 'pdc-rum', area: 'Porto da Cruz', name: { en: 'Rum mill shop (example)', pt: 'Loja do engenho de rum (exemplo)' } },
-    { id: 'sv-table', area: 'São Vicente', name: { en: 'Espetada restaurant (example)', pt: 'Restaurante de espetada (exemplo)' } },
-    { id: 'ps-bakery', area: 'Porto Santo', name: { en: 'Bolo do caco bakery (example)', pt: 'Padaria de bolo do caco (exemplo)' } },
-    { id: 'rj-wine', area: 'Ribeira da Janela', name: { en: 'Verdelho grower (example)', pt: 'Produtor de Verdelho (exemplo)' } },
+  // THE FOUR TRAILS OF THE TEAM (the "Recommended" filter in the app). Each trail has its own
+  // partners, its own reward and its own community goal: points spent or given there stay there.
+  packs: [
+    { id: 'larano', trails: ['larano'], area: 'Machico · Porto da Cruz',
+      title: { en: 'From Cliff to Glass', pt: 'Da Falésia ao Copo' },
+      goal: { target: 500,
+        title: { en: 'Safer cliff path to Boca do Risco', pt: 'Caminho da falésia mais seguro até à Boca do Risco' },
+        text: { en: 'Pays for warning signs and rope handrails where the Vereda do Larano has had rockfalls, agreed with Machico council.', pt: 'Paga sinais de aviso e corrimãos de corda onde a Vereda do Larano teve derrocadas, a acordar com a Câmara de Machico.' } } },
+    { id: 'laurel', trails: ['pr-22'], area: 'Chão dos Louros · São Vicente',
+      title: { en: 'Laurel & Lava', pt: 'Louro e Lava' },
+      goal: { target: 500,
+        title: { en: '500 native laurel seedlings', pt: '500 plantas de louro indígena' },
+        text: { en: 'One point plants one laurel or til seedling with IFCN volunteers in the Laurisilva near Chão dos Louros.', pt: 'Um ponto planta uma muda de louro ou til com os voluntários do IFCN na Laurissilva junto ao Chão dos Louros.' } } },
+    { id: 'ps', trails: ['ps-pr-1', 'ps-pr-2', 'ps-pr-3'], area: 'Porto Santo',
+      title: { en: 'The Other Island', pt: 'A Outra Ilha' },
+      goal: { target: 500,
+        title: { en: 'Native plants for Pico do Castelo', pt: 'Plantas nativas para o Pico do Castelo' },
+        text: { en: 'Helps replace invasive species on the Pico do Castelo and Pico Branco slopes with native island plants.', pt: 'Ajuda a trocar espécies invasoras nas encostas do Pico do Castelo e do Pico Branco por plantas nativas da ilha.' } } },
+    { id: 'janela', trails: ['pr-15'], area: 'Ribeira da Janela · Porto Moniz',
+      title: { en: 'Through the Window', pt: 'Pela Janela' },
+      goal: { target: 500,
+        title: { en: 'Clean levada and a safe tunnel', pt: 'Levada limpa e túnel seguro' },
+        text: { en: 'Pays for a levada clean-up day and lighting checks in the Ribeira da Lage tunnel with the levadeiros of Ribeira da Janela.', pt: 'Paga um dia de limpeza da levada e a verificação da iluminação no túnel da Ribeira da Lage com os levadeiros da Ribeira da Janela.' } } },
   ],
+
+  // EXAMPLE partners, two per trail (not confirmed). Code at the counter: MTT1:P:<id>
+  partners: [
+    { id: 'pdc-rum', pack: 'larano', area: 'Porto da Cruz', name: { en: 'Rum mill shop (example)', pt: 'Loja do engenho de rum (exemplo)' } },
+    { id: 'mc-fish', pack: 'larano', area: 'Machico', name: { en: 'Fish tavern by the bay (example)', pt: 'Tasca de peixe da baía (exemplo)' } },
+    { id: 'sv-table', pack: 'laurel', area: 'São Vicente', name: { en: 'Espetada restaurant (example)', pt: 'Restaurante de espetada (exemplo)' } },
+    { id: 'enc-cafe', pack: 'laurel', area: 'Encumeada', name: { en: 'Mountain café at Encumeada (example)', pt: 'Café de montanha na Encumeada (exemplo)' } },
+    { id: 'ps-bakery', pack: 'ps', area: 'Porto Santo', name: { en: 'Bolo do caco bakery (example)', pt: 'Padaria de bolo do caco (exemplo)' } },
+    { id: 'ps-wine', pack: 'ps', area: 'Camacha, Porto Santo', name: { en: 'Caracol grape winery (example)', pt: 'Adega da uva Caracol (exemplo)' } },
+    { id: 'rj-wine', pack: 'janela', area: 'Seixal', name: { en: 'Verdelho grower (example)', pt: 'Produtor de Verdelho (exemplo)' } },
+    { id: 'rj-cafe', pack: 'janela', area: 'Ribeira da Janela', name: { en: 'Village café at the trail end (example)', pt: 'Café da aldeia no fim do trilho (exemplo)' } },
+  ],
+  // Rewards: two at any partner, then one typical of each trail
   rewards: [
     { id: 'drink', cost: 20, partner: 'any', title: { en: 'Alcohol-free drink or cane honey cake', pt: 'Bebida sem álcool ou bolo de mel' } },
-    { id: 'caco', cost: 25, partner: 'ps-bakery', title: { en: 'Bolo do caco with garlic butter', pt: 'Bolo do caco com manteiga de alho' } },
     { id: 'off10', cost: 30, partner: 'any', title: { en: '10% off your bill', pt: '10% de desconto na conta' } },
-    { id: 'tasting', cost: 50, partner: 'pdc-rum', title: { en: 'Guided tasting (alcohol-free option)', pt: 'Prova guiada (com opção sem álcool)' } },
-    { id: 'product', cost: 60, partner: 'rj-wine', title: { en: 'A local product to take home', pt: 'Um produto local para levar' } },
+    { id: 'tasting', cost: 50, partner: 'pdc-rum', title: { en: 'Guided rum-mill tasting (alcohol-free option)', pt: 'Prova guiada no engenho (com opção sem álcool)' } },
+    { id: 'espetada', cost: 40, partner: 'sv-table', title: { en: 'Espetada on a laurel skewer for two', pt: 'Espetada em pau de louro para dois' } },
+    { id: 'caco', cost: 25, partner: 'ps-bakery', title: { en: 'Bolo do caco with garlic butter', pt: 'Bolo do caco com manteiga de alho' } },
+    { id: 'product', cost: 60, partner: 'rj-wine', title: { en: 'A bottle of local Verdelho to take home', pt: 'Uma garrafa de Verdelho local para levar' } },
   ],
 
-  // Example posts so the Social Corner is never empty in the demo
+  // Example posts, one or more per trail, so the Social Corner is never empty in the demo
   examples: [
     { trail: 'pr-22', days: 1, name: 'Ana · Lisbon', text: { en: 'Walked the laurel loop on a Tuesday morning and had it almost to ourselves. Heard a firecrest before we saw it. Finished with espetada in São Vicente.', pt: 'Fizemos o circuito do louro numa terça de manhã e estava quase vazio. Ouvimos um bis-bis antes de o ver. Acabámos com espetada em São Vicente.' } },
     { trail: 'ps-pr-2', days: 3, name: 'Tom · Bristol', text: { en: 'Took the ferry to Porto Santo instead of queueing on Madeira. Pico do Castelo at sunset, then the thicker bolo do caco. Worth the trip.', pt: 'Apanhámos o ferry para o Porto Santo em vez de fazer fila na Madeira. Pico do Castelo ao pôr do sol e depois o bolo do caco mais grosso. Valeu a viagem.' } },
+    { trail: 'pr-15', days: 4, name: 'Lena · Hamburg', text: { en: 'Took a torch for the Ribeira da Lage tunnel and met nobody until the end. The levadeiro in the village told us how the water is shared between the fields.', pt: 'Levámos lanterna para o túnel da Ribeira da Lage e não encontrámos ninguém até ao fim. O levadeiro da aldeia contou-nos como a água é repartida pelos poios.' } },
     { trail: 'larano', days: 6, name: 'Marta · Funchal', text: { en: 'Carried out two bags of litter from Boca do Risco and reported a loose sign. The view over São Lourenço without the crowds is the real prize.', pt: 'Trouxe dois sacos de lixo da Boca do Risco e reportei uma placa solta. A vista sobre São Lourenço sem multidões é o verdadeiro prémio.' } },
   ],
 };
@@ -82,7 +110,7 @@ window.COMMUNITY_I18N = {
     'sc.posted': 'Posted. +{n} points', 'sc.postedNone': 'Posted. No new points: this stop already earned them, or you reached today’s limit.',
     'sc.shared': 'Shared. +{n} point', 'sc.copied': 'Link copied to share.',
     'pt.eyebrow': 'Points', 'pt.title': 'Your points, and where they go',
-    'pt.lead': 'Earn points by walking quietly and helping the trail, spend them with local partners, or give them to a shared goal.',
+    'pt.lead': 'Earn points by walking quietly and helping the trail, spend them with local partners, or give them to the trail you walked.',
     'pt.balance': 'Available', 'pt.earnedT': 'Earned', 'pt.spentT': 'Spent', 'pt.givenT': 'Given',
     'pt.earn': 'How you earn', 'pt.thAction': 'Action', 'pt.thPts': 'Points', 'pt.thLimit': 'Counts',
     'pt.sticker': 'Collect a sticker', 'pt.stickerPts': '1 to 8', 'pt.stickerLimit': 'Once per stop · quieter is worth more',
@@ -93,7 +121,7 @@ window.COMMUNITY_I18N = {
     'pt.anyPartner': 'Any partner', 'pt.redeem': 'Redeem', 'pt.short': 'Not enough points yet',
     'pt.scanBuy': 'Scan a partner when you buy', 'pt.scanBuyText': 'Earn +5 for buying local: scan the partner’s code when you pay.',
     'pt.give': 'Give back to the community', 'pt.giveBtn': 'Give {n}', 'pt.goalSmall': '{a} points from walkers · {b} from partners · goal {g}',
-    'pt.match': 'Partners add 1 point to the goal for every 10 points you spend with them (proposal).',
+    'pt.match': 'Partners add 1 point to their trail’s goal for every 10 points you spend with them (proposal).',
     'pt.history': 'History', 'pt.noHistory': 'Nothing yet.', 'pt.reset': 'Reset points and posts on this device',
     'pt.resetConfirm': 'Delete your Social Corner posts and points history on this device? Your stickers stay.',
     'pt.demo': 'Demo: partners are examples and no business is confirmed. Values are proposals to agree with IFCN and the municipalities.',
@@ -102,7 +130,12 @@ window.COMMUNITY_I18N = {
     'scan.demo': 'Demo: simulate the scan at', 'scan.wrong': 'This reward is not offered by that partner.', 'scan.unknown': 'Not a Trail Tales partner code.',
     'v.title': 'Show this voucher', 'v.valid': 'Valid for {m} minutes · {time}', 'v.spent': '−{n} points', 'v.done': 'Done',
     'buy.ok': 'Thanks for buying local at {p}. +{n} points', 'buy.none': 'Already counted today at {p}.',
-    'give.ok': 'Thank you. {n} points given to the community goal.',
+    'pk.eyebrow': 'Our four trails', 'pk.title': 'Points stay on the trail you walked',
+    'pk.lead': 'Each trail has its own local partners and its own goal. Spend or give your points where you walked.',
+    'pk.partners': 'Partners', 'pk.rewards': 'Rewards here', 'pk.open': 'See the trail', 'pk.yours': 'Your stickers: {n}/{m}',
+    'pk.goalSmall': '{a} from walkers · {b} from partners · goal {g}', 'pk.total': 'All four goals together: {a} of {g} points',
+    'sc.all': 'All trails', 'sc.other': 'Other trails',
+    'give.ok': 'Thank you. {n} points given to “{g}”.',
     'h.sticker': 'Stickers and albums', 'h.quiet': 'Quiet-time visits',
   },
   pt: {
@@ -119,7 +152,7 @@ window.COMMUNITY_I18N = {
     'sc.posted': 'Publicado. +{n} pontos', 'sc.postedNone': 'Publicado. Sem pontos novos: esta paragem já os ganhou, ou chegaste ao limite de hoje.',
     'sc.shared': 'Partilhado. +{n} ponto', 'sc.copied': 'Ligação copiada para partilhar.',
     'pt.eyebrow': 'Pontos', 'pt.title': 'Os teus pontos, e para onde vão',
-    'pt.lead': 'Ganha pontos a caminhar com calma e a cuidar do trilho, troca-os nos parceiros locais, ou dá-os a um objetivo comum.',
+    'pt.lead': 'Ganha pontos a caminhar com calma e a cuidar do trilho, troca-os nos parceiros locais, ou dá-os ao percurso que fizeste.',
     'pt.balance': 'Disponíveis', 'pt.earnedT': 'Ganhos', 'pt.spentT': 'Gastos', 'pt.givenT': 'Dados',
     'pt.earn': 'Como ganhas', 'pt.thAction': 'Ação', 'pt.thPts': 'Pontos', 'pt.thLimit': 'Conta',
     'pt.sticker': 'Recolher um cromo', 'pt.stickerPts': '1 a 8', 'pt.stickerLimit': 'Uma vez por paragem · mais calmo vale mais',
@@ -130,7 +163,7 @@ window.COMMUNITY_I18N = {
     'pt.anyPartner': 'Qualquer parceiro', 'pt.redeem': 'Trocar', 'pt.short': 'Ainda não tens pontos suficientes',
     'pt.scanBuy': 'Ler um parceiro quando compras', 'pt.scanBuyText': 'Ganha +5 por comprar local: lê o código do parceiro quando pagas.',
     'pt.give': 'Devolver à comunidade', 'pt.giveBtn': 'Dar {n}', 'pt.goalSmall': '{a} pontos dos caminhantes · {b} dos parceiros · objetivo {g}',
-    'pt.match': 'Os parceiros juntam 1 ponto ao objetivo por cada 10 pontos que gastas com eles (proposta).',
+    'pt.match': 'Os parceiros juntam 1 ponto ao objetivo do seu percurso por cada 10 pontos que gastas com eles (proposta).',
     'pt.history': 'Histórico', 'pt.noHistory': 'Ainda nada.', 'pt.reset': 'Apagar pontos e publicações neste dispositivo',
     'pt.resetConfirm': 'Apagar as tuas publicações do Social Corner e o histórico de pontos neste dispositivo? Os cromos ficam.',
     'pt.demo': 'Demo: os parceiros são exemplos e nenhum negócio está confirmado. Os valores são propostas a acordar com o IFCN e os municípios.',
@@ -139,7 +172,12 @@ window.COMMUNITY_I18N = {
     'scan.demo': 'Demo: simular a leitura em', 'scan.wrong': 'Este parceiro não oferece esta recompensa.', 'scan.unknown': 'Não é um código de parceiro Trail Tales.',
     'v.title': 'Mostra este vale', 'v.valid': 'Válido durante {m} minutos · {time}', 'v.spent': '−{n} pontos', 'v.done': 'Feito',
     'buy.ok': 'Obrigado por comprares local em {p}. +{n} pontos', 'buy.none': 'Já contou hoje em {p}.',
-    'give.ok': 'Obrigado. {n} pontos dados ao objetivo da comunidade.',
+    'pk.eyebrow': 'Os nossos quatro percursos', 'pk.title': 'Os pontos ficam no percurso que fizeste',
+    'pk.lead': 'Cada percurso tem os seus parceiros locais e o seu objetivo. Troca ou dá os teus pontos onde caminhaste.',
+    'pk.partners': 'Parceiros', 'pk.rewards': 'Recompensas aqui', 'pk.open': 'Ver o percurso', 'pk.yours': 'Os teus cromos: {n}/{m}',
+    'pk.goalSmall': '{a} dos caminhantes · {b} dos parceiros · objetivo {g}', 'pk.total': 'Os quatro objetivos juntos: {a} de {g} pontos',
+    'sc.all': 'Todos os percursos', 'sc.other': 'Outros percursos',
+    'give.ok': 'Obrigado. {n} pontos dados a “{g}”.',
     'h.sticker': 'Cromos e álbuns', 'h.quiet': 'Visitas a horas calmas',
   },
 };
