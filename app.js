@@ -497,7 +497,7 @@ function initTrailDetailMap(trail) {
       detailMap.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: trail.lines } } });
       detailMap.addLayer({ id: 'route-outline', type: 'line', source: 'route', paint: { 'line-color': '#fff', 'line-width': 7 } });
       detailMap.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': '#164e3e', 'line-width': 4 } });
-      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
+      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).filter(s => !s.info?.offTrail).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
       detailMap.addLayer({ id: 'sticker-points', type: 'circle', source: 'sticker-points', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#164e3e', 'circle-stroke-width': 3 } });
       detailMap.fitBounds(trailBounds(trail), { padding: 45, maxZoom: 15, duration: 0 });
     });

@@ -78,8 +78,8 @@ window.STORIES = {
       pt: 'Sequência de pontos, não é um traçado. Substituir pelo GPX oficial do IFCN.'
     },
     pointsNote: {
-      en: 'Only the São Vicente caves position is confirmed. Every other point is a planning estimate from the trail briefing, not for navigation.',
-      pt: 'Só a posição das Grutas de São Vicente está confirmada. Todos os outros pontos são estimativas de planeamento do briefing do percurso, não servem para navegar.'
+      en: 'The first three points are provisional positions on the OpenStreetMap trail line, not verified stopping places. Only the São Vicente caves position is confirmed; the other village points are estimates.',
+      pt: 'Os três primeiros pontos são posições provisórias no traçado do OpenStreetMap, não locais de paragem verificados. Só a posição das Grutas de São Vicente está confirmada; os outros pontos na vila são estimativas.'
     },
     facts: [
       { value: { en: '1.9 km', pt: '1,9 km' }, label: { en: 'PR 22 forest loop', pt: 'percurso circular do PR 22 na floresta' } },
@@ -127,7 +127,7 @@ window.STORIES = {
         },
         unlock: {
           type: 'gps', radiusM: 150,
-          points: [{ lat: 32.7610, lon: -17.0190, label: { en: 'Park entrance (PR 22 start)', pt: 'Entrada do parque (início do PR 22)' }, status: 'estimate' }]
+          points: [{ lat: 32.76032, lon: -17.01742, label: { en: 'Park entrance (PR 22 start)', pt: 'Entrada do parque (início do PR 22)' }, status: 'estimate' }]
         },
         tier: 'hidden', km: null, offTrail: false
       },
@@ -151,7 +151,7 @@ window.STORIES = {
         },
         unlock: {
           type: 'gps', radiusM: 150,
-          points: [{ lat: 32.7625, lon: -17.0205, label: { en: 'Laurel loop', pt: 'Percurso dos louros' }, status: 'estimate' }]
+          points: [{ lat: 32.75864, lon: -17.01549, label: { en: 'Laurel loop', pt: 'Percurso dos louros' }, status: 'estimate' }]
         },
         tier: 'hidden', km: null, offTrail: false
       },
@@ -175,7 +175,7 @@ window.STORIES = {
         },
         unlock: {
           type: 'gps', radiusM: 150,
-          points: [{ lat: 32.7650, lon: -17.0215, label: { en: 'Valley viewpoint', pt: 'Miradouro do vale' }, status: 'estimate' }]
+          points: [{ lat: 32.75776, lon: -17.01788, label: { en: 'Provisional point on the trail (viewpoint not verified)', pt: 'Ponto provisório no percurso (miradouro não verificado)' }, status: 'estimate' }]
         },
         tier: 'hidden', km: null, offTrail: false
       },
