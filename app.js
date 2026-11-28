@@ -406,10 +406,18 @@ function renderTrails() {
   const input = $('#q');
   input.addEventListener('input', () => { query = input.value; const pos = input.selectionStart; renderTrails(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
 }
+const photoOf = (trail) => (window.PHOTOS || {})[trail.id] || null;
+function photoImg(trail, photo) {
+  return `<img class="trail-photo" src="${esc(photo.file)}" alt="${esc(t('photo.alt', { name: trail.name }))}" loading="lazy" decoding="async" onerror="this.remove()">`;
+}
+function photoCredit(photo) {
+  const label = esc(t(photo.area ? 'photo.creditArea' : 'photo.credit', { author: photo.author, license: photo.license }));
+  return `<a class="photo-credit" href="${esc(photo.source)}" target="_blank" rel="noopener">${label}</a>`;
+}
 function trailCard(trail) {
   const stops = allStops(trail), n = gotCount(trail);
   return `<a class="trail-card" href="#/trail/${trail.id}">
-    <span class="trail-card-art">${sketchSVG(trail, { w: 320, h: 128, pad: 20, numbers: false, bg: trail.island === 'Porto Santo' ? C.g3 : trail.icon ? C.paper : C.g2 })}${badge(trail)}</span>
+    <span class="trail-card-art">${sketchSVG(trail, { w: 320, h: 128, pad: 20, numbers: false, bg: trail.island === 'Porto Santo' ? C.g3 : trail.icon ? C.paper : C.g2 })}${photoOf(trail) ? photoImg(trail, photoOf(trail)) : ''}${badge(trail)}</span>
     <span class="trail-card-body">
       <h3>${esc(trail.name)}</h3>
       <span class="meta">${esc(trail.island)} · ${fmtKm(trail.km)} · ${t('stickers', { n: stops.length })}</span>
@@ -491,7 +499,9 @@ function renderTrail(id) {
           <a class="btn btn-ghost" href="#/map/${trail.id}">${t('onMap')}</a>
         </div>
       </div>
-      <div class="sketch">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')}</span></div>
+      ${photoOf(trail)
+        ? `<div class="sketch has-photo">${sketchSVG(trail, { w: 520, h: 360 })}${photoImg(trail, photoOf(trail))}<span class="sketch-mini" aria-hidden="true">${sketchSVG(trail, { w: 150, h: 104, pad: 12, numbers: false })}</span>${photoCredit(photoOf(trail))}</div>`
+        : `<div class="sketch">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')}</span></div>`}
     </div>
   </div></div>
 

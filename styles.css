@@ -176,6 +176,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .trail-card:hover { transform: translateY(-3px); }
 .trail-card-art { position: relative; height: 128px; background: var(--g2); }
 .trail-card-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trail-card-art .trail-photo, .sketch .trail-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .trail-card-art .badge { position: absolute; left: 14px; top: 14px; }
 .trail-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .trail-card-body h3 { font-size: 20px; }
@@ -214,6 +215,11 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .album-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .sketch { background: var(--g1); border-radius: var(--radius); position: relative; overflow: hidden; min-height: 280px; box-shadow: var(--shadow); }
 .sketch svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sketch .trail-photo { z-index: 1; }
+.sketch-mini { position: absolute; z-index: 2; right: 12px; top: 12px; width: 120px; height: 84px; border-radius: 10px; overflow: hidden; border: 2px solid var(--card); box-shadow: var(--shadow); background: var(--g1); }
+.sketch-mini svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo-credit { position: absolute; z-index: 2; left: 12px; bottom: 10px; max-width: calc(100% - 24px); font-size: 11px; font-weight: 700; background: var(--card); color: var(--ink, #0d3c35); padding: 3px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo-credit:hover { text-decoration: underline; }
 .sketch-caption { position: absolute; left: 14px; bottom: 12px; font-size: 12px; font-weight: 800; background: var(--card); padding: 4px 10px; border-radius: 999px; }
 
 .section { padding: 40px 0; }

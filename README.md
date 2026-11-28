@@ -49,6 +49,10 @@ The list of icon trails, the 10:00–16:00 rest hours, the 150 m radius, the poi
 
 Create a branch for your change and open a pull request to `main`.
 
+## Photo credits
+
+Trail photos come from [Wikimedia Commons](https://commons.wikimedia.org/) and use free licences only (CC0, public domain, CC BY, CC BY-SA). The author, licence and source page of every photo are listed in `data/photos.js`; photos marked `area: true` show the area, not the exact trail. `python -I tools/fetch_photos.py` downloads them again and lists trails without a photo.
+
 ## Credits
 
 Trails and points of interest © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), downloaded from the Overpass API on 28/11/2026. Base map: OpenFreeMap. Terrain: AWS Terrain Tiles.

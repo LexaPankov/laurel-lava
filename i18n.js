@@ -57,6 +57,7 @@ const I18N = {
     'stats.ps': 'in Porto Santo',
 
     'footer.proto': 'Prototype for the i-DEMO hackathon · Madeira 2026',
+    'footer.photos': 'Photo credits: trail photos come from Wikimedia Commons (free licences). The author and licence of each photo are shown on its trail page.',
     'footer.note': 'Routes and points: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL). Always check the official status of each trail before you go.',
 
     // Rarity, stop types, businesses, unnamed stops
@@ -156,6 +157,9 @@ const I18N = {
     'trail.progress': '{n} of {m}',
     'trail.closed': 'OpenStreetMap marks this trail as closed. Check its official status before you go.',
     'trail.sketch': 'Route · numbered stops',
+    'photo.alt': 'Photo of {name}',
+    'photo.credit': 'Photo: {author}, {license}',
+    'photo.creditArea': 'Photo of the area: {author}, {license}',
     'trail.stickersEyebrow': 'Trail stickers',
     'trail.stickersTitle': ({ n }) => (n === 1 ? '1 stop, 1 sticker' : `${n} stops, ${n} stickers`),
     'trail.rule': 'Only collectable within {r} m of each stop, with a live photo.',
