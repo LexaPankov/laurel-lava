@@ -35,16 +35,23 @@
     video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline', '');
     el.addEventListener('click', onClick);
     $('[data-a=file]').addEventListener('change', onFile);
-    canvas.addEventListener('pointerdown', (e) => { if (current && current.draggable && !s.face) { drag = true; canvas.setPointerCapture(e.pointerId); move(e); } });
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!current || !current.draggable) return;
+      const p = toCanvas(e);
+      const dl = s.lamp ? Math.hypot(p.x - s.lamp.x, p.y - s.lamp.y) : Infinity, dc = Math.hypot(p.x - s.anchor.x, p.y - s.anchor.y);
+      drag = current.lamp && (s.face || dl < dc) ? 'lamp' : s.face ? null : 'anchor';
+      if (drag) { canvas.setPointerCapture(e.pointerId); move(e); }
+    });
     canvas.addEventListener('pointermove', (e) => drag && move(e));
     canvas.addEventListener('pointerup', () => (drag = false));
   }
-  function move(e) {
-    // canvas is letterboxed with object-fit: contain
+  // canvas is letterboxed with object-fit: contain
+  function toCanvas(e) {
     const r = canvas.getBoundingClientRect(), k = Math.min(r.width / W, r.height / H);
     const ox = (r.width - W * k) / 2, oy = (r.height - H * k) / 2;
-    s.anchor = { x: (e.clientX - r.left - ox) / (W * k), y: (e.clientY - r.top - oy) / (H * k) };
+    return { x: (e.clientX - r.left - ox) / (W * k), y: (e.clientY - r.top - oy) / (H * k) };
   }
+  function move(e) { const p = toCanvas(e); if (drag === 'lamp') s.lamp = p; else if (drag === 'anchor') s.anchor = p; }
 
   function onClick(e) {
     const a = e.target.closest('[data-a]'); if (!a) return;
@@ -111,12 +118,12 @@
     if (!T || !T.ready) return;
     // adaptive: skip every other frame on slow devices
     tick++;
-    if (trackMs > 45 && tick % 2) { s.face = last.face; s.mask = last.mask; return; }
+    if (trackMs > 45 && tick % 2) { s.face = last.face; s.faces = last.faces || []; s.mask = last.mask; return; }
     const t0 = performance.now();
     last = T.process(frame, !!(current && current.needsMask));
     trackMs = trackMs * 0.8 + (performance.now() - t0) * 0.2;
-    s.face = last.face; s.mask = last.mask;
-    const st = s.face ? 'Face tracking on' : 'Looking for a face…';
+    s.face = last.face; s.faces = last.faces || []; s.mask = last.mask;
+    const st = s.faces.length > 1 ? `Face tracking on · ${s.faces.length} faces` : s.face ? 'Face tracking on' : 'Looking for a face…';
     if (st !== trackState) { trackState = st; setTrack(st); }
   }
   function setTrack(t) { const e = $('[data-r=track]'); if (e) e.textContent = t; }
@@ -156,7 +163,7 @@
   function open(filters, startId, captureCb) {
     if (!el) build();
     available = filters; onCapture = captureCb;
-    s = { anchor: { x: 0.5, y: 0.3 }, scale: 1, option: null, particles: null, face: null, mask: null };
+    s = { anchor: { x: 0.5, y: 0.3 }, lamp: { x: 0.16, y: 0.8 }, scale: 1, option: null, particles: null, face: null, faces: [], mask: null };
     if (window.FaceTracker) window.FaceTracker.reset();
     $('[data-r=filters]').innerHTML = filters.map((f) => {
       const F = MTT.filters[f.id];

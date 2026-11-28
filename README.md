@@ -34,8 +34,8 @@ To test on a phone, host the folder over HTTPS:
 |---|---|
 | Geolocation check-in (watchPosition, haversine distance, per-chapter radius, accuracy gate) | Real |
 | Camera (getUserMedia), 5 canvas filters, capture, download, Web Share with files | Real |
-| Face tracking (MediaPipe Face Landmarker): laurel crown on the head, skewer under the chin, lamplight on the face | Real, runs on the device |
-| Person segmentation (MediaPipe selfie segmenter): lava glow and molten aura behind the visitor | Real, runs on the device |
+| Face tracking (MediaPipe Face Landmarker, up to 4 faces): laurel crown on every head with a draggable oil lamp (ch1), a hopping Madeira firecrest on your head (ch2), open your mouth to bite the espetada (ch5) | Real, runs on the device |
+| Person segmentation (MediaPipe selfie segmenter): lava glow and molten aura (ch4) and laurel-forest mist (ch3) behind the visitor | Real, runs on the device |
 | Points, weekday bonus, one-time rewards, badge, localStorage persistence | Real (client-side only) |
 | QR scan (native BarcodeDetector, Chrome on Android) and code entry | Real input; codes are demo codes |
 | Digital Storybook: photos saved per chapter in IndexedDB, artifacts, progress, collection image | Real (on this device) |

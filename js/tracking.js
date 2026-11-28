@@ -6,12 +6,13 @@
  * FaceTracker.process(frameCanvas, wantMask) -> { face, mask }
  *   Runs on an already cropped/mirrored frame, so every coordinate is in the
  *   frame canvas pixel space.
- *   face: { lm:[{x,y}], cx, cy, w, h, angle, top, chin, mouth, left, right } | null
+ *   faces: up to 4, biggest first; face = faces[0]
+ *   face: { lm:[{x,y}], cx, cy, w, h, angle, top, chin, mouth, mouthOpen, left, right } | null
  *   mask: HTMLCanvasElement (alpha = person) | null */
 (function () {
   const base = new URL('.', document.currentScript ? document.currentScript.src : location.href).href.replace(/js\/$/, '');
   let mp = null, fileset = null, face = null, seg = null, loading = null, segLoading = null;
-  let lastTs = 0, smooth = null;
+  let lastTs = 0, prev = [];
   const maskCanvas = document.createElement('canvas');
 
   async function create(Task, opts) {
@@ -23,7 +24,7 @@
     fileset = await mp.FilesetResolver.forVisionTasks(base + 'vendor/mediapipe/wasm');
     face = await create(mp.FaceLandmarker, {
       baseOptions: { modelAssetPath: base + 'models/face_landmarker.task' },
-      runningMode: 'VIDEO', numFaces: 1, minFaceDetectionConfidence: 0.5, minTrackingConfidence: 0.5
+      runningMode: 'VIDEO', numFaces: 4, minFaceDetectionConfidence: 0.5, minTrackingConfidence: 0.5
     });
   }
   async function loadSeg() {
@@ -45,17 +46,19 @@
     const g = {
       lm, left, right, top, chin,
       mouth: { x: (lm[13].x + lm[14].x) / 2, y: (lm[13].y + lm[14].y) / 2 },
+      mouthOpen: d(lm[13], lm[14]) / Math.max(1, d(top, chin)), // ~0 closed, >0.08 open
       w: d(left, right), h: d(top, chin),
       angle: Math.atan2(right.y - left.y, right.x - left.x),
       cx: top.x, cy: top.y
     };
-    // light smoothing of the anchor values to remove jitter
-    if (smooth) {
+    // light smoothing against the same face in the previous frame (nearest centre)
+    let best = null, bd = Infinity;
+    for (const p of prev) { const dd = Math.hypot(p.cx - g.cx, p.cy - g.cy); if (dd < bd) { bd = dd; best = p; } }
+    if (best && bd < g.w * 0.6) {
       const k = 0.55;
-      g.cx = lerp(smooth.cx, g.cx, k); g.cy = lerp(smooth.cy, g.cy, k);
-      g.w = lerp(smooth.w, g.w, k); g.h = lerp(smooth.h, g.h, k); g.angle = lerpAngle(smooth.angle, g.angle, k);
+      g.cx = lerp(best.cx, g.cx, k); g.cy = lerp(best.cy, g.cy, k);
+      g.w = lerp(best.w, g.w, k); g.h = lerp(best.h, g.h, k); g.angle = lerpAngle(best.angle, g.angle, k);
     }
-    smooth = { cx: g.cx, cy: g.cy, w: g.w, h: g.h, angle: g.angle };
     return g;
   }
 
@@ -82,17 +85,19 @@
       } catch (e) { this.error = e; console.warn('Face tracking unavailable:', e); return false; }
     },
     process(frame, wantMask) {
-      const out = { face: null, mask: null };
+      const out = { face: null, faces: [], mask: null };
       if (!this.ready) return out;
       let ts = performance.now(); if (ts <= lastTs) ts = lastTs + 1; lastTs = ts;
       try {
         const r = face.detectForVideo(frame, ts);
-        if (r.faceLandmarks && r.faceLandmarks[0]) out.face = geometry(r.faceLandmarks[0], frame.width, frame.height);
-        else smooth = null;
+        out.faces = (r.faceLandmarks || []).map((f) => geometry(f, frame.width, frame.height));
+        out.faces.sort((a, b) => b.w - a.w); // biggest (closest) face first
+        prev = out.faces.map((f) => ({ cx: f.cx, cy: f.cy, w: f.w, h: f.h, angle: f.angle }));
+        out.face = out.faces[0] || null;
         if (wantMask && this.segReady) seg.segmentForVideo(frame, ts, (res) => { out.mask = maskFrom(res, frame.width, frame.height); });
       } catch (e) { /* skip this frame */ }
       return out;
     },
-    reset() { smooth = null; }
+    reset() { prev = []; }
   };
 })();
