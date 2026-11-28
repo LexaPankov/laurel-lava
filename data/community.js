@@ -33,9 +33,17 @@ window.COMMUNITY = {
     { id: 'share', pts: 1, limit: 'threePerDay', icon: 'share',
       title: { en: 'Share a post outside the app', pt: 'Partilhar uma publicação fora da app' },
       how: { en: 'Share one of your posts on WhatsApp, Instagram or any app.', pt: 'Partilha uma das tuas publicações no WhatsApp, Instagram ou noutra app.' } },
+    { id: 'tip', pts: 3, limit: 'perPlace', icon: 'tip',
+      title: { en: 'Recommend a place on the trail', pt: 'Recomendar um sítio no percurso' },
+      how: { en: 'A recommendation of at least 40 characters for a partner, café or stop on a trail where you have a sticker.', pt: 'Uma recomendação com pelo menos 40 caracteres de um parceiro, café ou paragem num percurso onde tens um cromo.' } },
+    { id: 'comment', pts: 1, limit: 'threePerDay', icon: 'comment',
+      title: { en: 'Comment on a story', pt: 'Comentar uma história' },
+      how: { en: 'A useful comment or answer of at least 20 characters on someone’s post.', pt: 'Um comentário ou resposta útil com pelo menos 20 caracteres numa publicação.' } },
   ],
   dailyCap: 30,            // most social points (photo, story, care, local, share) counted in one day
-  storyMin: 140,           // characters for the story bonus
+  storyMin: 140,
+  tipMin: 40, commentMin: 20,   // characters for the recommendation and comment points
+  tableHours: 2,               // a table (place chat) is open to people who checked in there in the last 2 hours           // characters for the story bonus
   partnerMatch: 0.1,       // partners add 1 point to their trail's goal for every 10 points spent with them
   voucherMinutes: 15,      // a voucher is valid for 15 minutes after the scan
 
@@ -108,10 +116,27 @@ window.COMMUNITY = {
     { id: 'product', cost: 60, partner: 'rj-wine', title: { en: 'A bottle of local Verdelho to take home', pt: 'Uma garrafa de Verdelho local para levar' } },
   ],
 
+  // Example recommendations (posts of kind 'tip') and example messages for the tables (place chat)
+  tips: [
+    { trail: 'pr-22', place: 'p:sv-table', days: 2, name: 'Jonas · Berlin', text: { en: 'Ask for the espetada on the laurel stick and the fried maize. They are happy to explain how the skewer is cut.', pt: 'Peçam a espetada em pau de louro e o milho frito. Explicam com gosto como se corta o espeto.' } },
+    { trail: 'larano', place: 'p:pdc-rum', days: 5, name: 'Marta · Funchal', text: { en: 'Go to the rum mill after the walk, not before. The alcohol-free cane juice is the best thing after the cliff path.', pt: 'Vão ao engenho depois da caminhada, não antes. O sumo de cana sem álcool é o melhor depois do caminho da falésia.' } },
+    { trail: 'pr-15', place: 'p:rj-cafe', days: 3, name: 'Lena · Hamburg', text: { en: 'The café at the end has a bus timetable on the wall and they will call a taxi back to Curral Falso for you.', pt: 'O café no fim tem o horário do autocarro na parede e chamam-vos um táxi de volta ao Curral Falso.' } },
+  ],
+  tables: [
+    { name: 'Tom · Bristol', mins: 42, text: { en: 'Just arrived, table by the window. Anyone walking back to the start later?', pt: 'Acabei de chegar, mesa junto à janela. Alguém volta a pé para o início mais logo?' } },
+    { name: 'Ana · Lisbon', mins: 31, text: { en: 'We are two, leaving in half an hour. We can share a taxi.', pt: 'Somos dois, saímos daqui a meia hora. Podemos dividir um táxi.' } },
+    { name: 'Lena · Hamburg', mins: 12, text: { en: 'Tip: the path was muddy after the second viewpoint, go slowly.', pt: 'Dica: o caminho estava enlameado depois do segundo miradouro, vão devagar.' } },
+  ],
+  tableDemo: 'p:sv-table',   // place opened by the demo button
+
   // Example posts, one or more per trail, so the Social Corner is never empty in the demo
   examples: [
-    { trail: 'pr-22', days: 1, name: 'Ana · Lisbon', text: { en: 'Walked the laurel loop on a Tuesday morning and had it almost to ourselves. Heard a firecrest before we saw it. Finished with espetada in São Vicente.', pt: 'Fizemos o circuito do louro numa terça de manhã e estava quase vazio. Ouvimos um bis-bis antes de o ver. Acabámos com espetada em São Vicente.' } },
-    { trail: 'ps-pr-2', days: 3, name: 'Tom · Bristol', text: { en: 'Took the ferry to Porto Santo instead of queueing on Madeira. Pico do Castelo at sunset, then the thicker bolo do caco. Worth the trip.', pt: 'Apanhámos o ferry para o Porto Santo em vez de fazer fila na Madeira. Pico do Castelo ao pôr do sol e depois o bolo do caco mais grosso. Valeu a viagem.' } },
+    { trail: 'pr-22', days: 1, name: 'Ana · Lisbon', text: { en: 'Walked the laurel loop on a Tuesday morning and had it almost to ourselves. Heard a firecrest before we saw it. Finished with espetada in São Vicente.', pt: 'Fizemos o circuito do louro numa terça de manhã e estava quase vazio. Ouvimos um bis-bis antes de o ver. Acabámos com espetada em São Vicente.' },
+      comments: [
+        { name: 'Jonas · Berlin', hours: 20, text: { en: 'Is the loop fine with children? We are four, the youngest is six.', pt: 'O circuito dá para crianças? Somos quatro, o mais novo tem seis anos.' } },
+        { name: 'Ana · Lisbon', hours: 19, text: { en: 'Yes, it is short and flat. Take a jacket: it is damp under the trees.', pt: 'Sim, é curto e plano. Leva um casaco: debaixo das árvores é húmido.' } } ] },
+    { trail: 'ps-pr-2', days: 3, name: 'Tom · Bristol', text: { en: 'Took the ferry to Porto Santo instead of queueing on Madeira. Pico do Castelo at sunset, then the thicker bolo do caco. Worth the trip.', pt: 'Apanhámos o ferry para o Porto Santo em vez de fazer fila na Madeira. Pico do Castelo ao pôr do sol e depois o bolo do caco mais grosso. Valeu a viagem.' },
+      comments: [ { name: 'Rita · Porto', hours: 30, text: { en: 'Which ferry did you take back? We only have one day.', pt: 'Que ferry apanharam para voltar? Só temos um dia.' } } ] },
     { trail: 'pr-15', days: 4, name: 'Lena · Hamburg', text: { en: 'Took a torch for the Ribeira da Lage tunnel and met nobody until the end. The levadeiro in the village told us how the water is shared between the fields.', pt: 'Levámos lanterna para o túnel da Ribeira da Lage e não encontrámos ninguém até ao fim. O levadeiro da aldeia contou-nos como a água é repartida pelos poios.' } },
     { trail: 'larano', days: 6, name: 'Marta · Funchal', text: { en: 'Carried out two bags of litter from Boca do Risco and reported a loose sign. The view over São Lourenço without the crowds is the real prize.', pt: 'Trouxe dois sacos de lixo da Boca do Risco e reportei uma placa solta. A vista sobre São Lourenço sem multidões é o verdadeiro prémio.' } },
   ],
@@ -138,7 +163,7 @@ window.COMMUNITY_I18N = {
     'pt.earn': 'How you earn', 'pt.thAction': 'Action', 'pt.thPts': 'Points', 'pt.thLimit': 'Counts',
     'pt.sticker': 'Collect a sticker', 'pt.stickerPts': '1 to 8', 'pt.stickerLimit': 'Once per stop · quieter is worth more',
     'pt.album': 'Complete a trail album', 'pt.albumLimit': 'Once per trail',
-    'lim.perSticker': 'Once per sticker', 'lim.perStop': 'Once per stop', 'lim.perDay': 'Once a day', 'lim.perPartnerDay': 'Once a day per partner', 'lim.threePerDay': 'Up to 3 a day',
+    'lim.perSticker': 'Once per sticker', 'lim.perStop': 'Once per stop', 'lim.perDay': 'Once a day', 'lim.perPartnerDay': 'Once a day per partner', 'lim.threePerDay': 'Up to 3 a day', 'lim.perPlace': 'Once per place',
     'pt.cap': 'Social points count up to {n} a day.',
     'pt.spend': 'Spend at local partners', 'pt.spendLead': 'Choose a reward, then scan the partner’s QR code or tap its NFC tag at the counter. You get a voucher to show.',
     'pt.anyPartner': 'Any partner', 'pt.redeem': 'Redeem', 'pt.short': 'Not enough points yet',
@@ -161,6 +186,17 @@ window.COMMUNITY_I18N = {
     'so.links': 'Or send the link', 'so.igTip': 'Instagram and TikTok: share or download the image, then paste the caption.',
     'so.points': 'Sharing your own post earns +{n} (up to 3 a day).', 'so.wall': 'Planned: a moderated wall of public posts tagged {h} (needs the Instagram and TikTok APIs and the owners’ consent).',
     'so.sticker': 'Sticker art and filters by Alexis',
+    'cmt.btn': 'Comments', 'cmt.place': 'Write a comment or answer…', 'cmt.send': 'Send', 'cmt.none': 'No comments yet. Ask something or add a tip.',
+    'cmt.sent': 'Comment added. +{n} point', 'cmt.sentNone': 'Comment added.', 'cmt.report': 'Report',  'cmt.reported': 'Thank you. In the real app this goes to the moderators.',
+    'tip.tag': 'Recommendation', 'tip.at': 'Recommends', 'sc.form.tipOpt': 'A recommendation of a place', 'sc.form.place': 'Place on this trail', 'sc.form.tipHint': 'What should people order, see or ask for? {n} / {min} characters',
+    'sc.form.needTip': 'Write a few words about the place.',
+    'kind.all': 'Everything', 'kind.post': 'Stories', 'kind.tip': 'Recommendations', 'kind.care': 'Trail care',
+    'tb.eyebrow': 'Who is here?', 'tb.title': 'Talk at the place',
+    'tb.lead': 'When you collect a sticker at a stop or scan a partner, its table opens for {h} hours: talk with the walkers who are there now, share a taxi, pass on a tip.',
+    'tb.join': 'Join the table', 'tb.none': 'No table open yet: collect a sticker or scan a partner today.', 'tb.demo': 'Demo: sit at {p}',
+    'tb.at': 'Table at {p}', 'tb.place': 'Say something to the table…', 'tb.here': '{n} walkers here now (example)',
+    'tb.note': 'Demo: example messages, and yours stay on this device. The real tables need a server, check-in at the place, a report button and moderation. No private messages.',
+    'pk.tips': 'Recommended by walkers: {n}',
     'pk.eyebrow': 'Our four trails', 'pk.title': 'Points stay on the trail you walked',
     'pk.lead': 'Each trail has its own local partners and its own goal. Spend or give your points where you walked.',
     'pk.partners': 'Partners', 'pk.rewards': 'Rewards here', 'pk.open': 'See the trail', 'pk.yours': 'Your stickers: {n}/{m}',
@@ -188,7 +224,7 @@ window.COMMUNITY_I18N = {
     'pt.earn': 'Como ganhas', 'pt.thAction': 'Ação', 'pt.thPts': 'Pontos', 'pt.thLimit': 'Conta',
     'pt.sticker': 'Recolher um cromo', 'pt.stickerPts': '1 a 8', 'pt.stickerLimit': 'Uma vez por paragem · mais calmo vale mais',
     'pt.album': 'Completar um álbum de percurso', 'pt.albumLimit': 'Uma vez por percurso',
-    'lim.perSticker': 'Uma vez por cromo', 'lim.perStop': 'Uma vez por paragem', 'lim.perDay': 'Uma vez por dia', 'lim.perPartnerDay': 'Uma vez por dia em cada parceiro', 'lim.threePerDay': 'Até 3 por dia',
+    'lim.perSticker': 'Uma vez por cromo', 'lim.perStop': 'Uma vez por paragem', 'lim.perDay': 'Uma vez por dia', 'lim.perPartnerDay': 'Uma vez por dia em cada parceiro', 'lim.threePerDay': 'Até 3 por dia', 'lim.perPlace': 'Uma vez por sítio',
     'pt.cap': 'Os pontos sociais contam até {n} por dia.',
     'pt.spend': 'Trocar nos parceiros locais', 'pt.spendLead': 'Escolhe uma recompensa e lê o código QR do parceiro ou aproxima o telemóvel da etiqueta NFC no balcão. Recebes um vale para mostrar.',
     'pt.anyPartner': 'Qualquer parceiro', 'pt.redeem': 'Trocar', 'pt.short': 'Ainda não tens pontos suficientes',
@@ -211,6 +247,17 @@ window.COMMUNITY_I18N = {
     'so.links': 'Ou envia a ligação', 'so.igTip': 'Instagram e TikTok: partilha ou descarrega a imagem e depois cola a legenda.',
     'so.points': 'Partilhar uma publicação tua dá +{n} (até 3 por dia).', 'so.wall': 'Previsto: um mural moderado de publicações públicas com {h} (precisa das APIs do Instagram e do TikTok e do consentimento dos autores).',
     'so.sticker': 'Arte dos stickers e filtros pelo Alexis',
+    'cmt.btn': 'Comentários', 'cmt.place': 'Escreve um comentário ou resposta…', 'cmt.send': 'Enviar', 'cmt.none': 'Ainda sem comentários. Pergunta algo ou deixa uma dica.',
+    'cmt.sent': 'Comentário publicado. +{n} ponto', 'cmt.sentNone': 'Comentário publicado.', 'cmt.report': 'Denunciar', 'cmt.reported': 'Obrigado. Na app real isto segue para os moderadores.',
+    'tip.tag': 'Recomendação', 'tip.at': 'Recomenda', 'sc.form.tipOpt': 'Uma recomendação de um sítio', 'sc.form.place': 'Sítio neste percurso', 'sc.form.tipHint': 'O que se deve pedir, ver ou perguntar? {n} / {min} caracteres',
+    'sc.form.needTip': 'Escreve umas palavras sobre o sítio.',
+    'kind.all': 'Tudo', 'kind.post': 'Histórias', 'kind.tip': 'Recomendações', 'kind.care': 'Cuidar do trilho',
+    'tb.eyebrow': 'Quem está aqui?', 'tb.title': 'Falar no sítio',
+    'tb.lead': 'Quando recolhes um cromo numa paragem ou lês um parceiro, a mesa desse sítio abre durante {h} horas: fala com os caminhantes que lá estão agora, divide um táxi, passa uma dica.',
+    'tb.join': 'Entrar na mesa', 'tb.none': 'Ainda sem mesa aberta: recolhe um cromo ou lê um parceiro hoje.', 'tb.demo': 'Demo: sentar em {p}',
+    'tb.at': 'Mesa em {p}', 'tb.place': 'Diz algo à mesa…', 'tb.here': '{n} caminhantes aqui agora (exemplo)',
+    'tb.note': 'Demo: mensagens de exemplo, e as tuas ficam neste dispositivo. As mesas reais precisam de servidor, check-in no sítio, botão de denúncia e moderação. Sem mensagens privadas.',
+    'pk.tips': 'Recomendado por caminhantes: {n}',
     'pk.eyebrow': 'Os nossos quatro percursos', 'pk.title': 'Os pontos ficam no percurso que fizeste',
     'pk.lead': 'Cada percurso tem os seus parceiros locais e o seu objetivo. Troca ou dá os teus pontos onde caminhaste.',
     'pk.partners': 'Parceiros', 'pk.rewards': 'Recompensas aqui', 'pk.open': 'Ver o percurso', 'pk.yours': 'Os teus cromos: {n}/{m}',
