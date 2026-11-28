@@ -9,7 +9,8 @@ window.STORIES.larano = {
   facts: [
     { value: { en: 'Route', pt: 'Percurso' }, label: { en: '4.6 km mapped between Boca do Risco and Larano', pt: '4,6 km cartografados entre a Boca do Risco e o Larano' } },
     { value: { en: 'Longer walk', pt: 'Percurso completo' }, label: { en: 'About 9.3 km and 4 hours from Machico to Porto da Cruz', pt: 'Cerca de 9,3 km e 4 horas de Machico ao Porto da Cruz' } },
-    { value: { en: 'Terrain', pt: 'Terreno' }, label: { en: 'Exposed, narrow path that can be slippery', pt: 'Caminho exposto e estreito que pode ser escorregadio' } }
+    { value: { en: 'Terrain', pt: 'Terreno' }, label: { en: 'Exposed, narrow path that can be slippery', pt: 'Caminho exposto e estreito que pode ser escorregadio' } },
+    { value: { en: 'Accessibility', pt: 'Acessibilidade' }, label: { en: 'Wheelchair accessibility not verified; the path is narrow and exposed.', pt: 'Acessibilidade em cadeira de rodas não verificada; o caminho é estreito e exposto.' } }
   ],
   safety: [
     { en: 'Check the latest local advice and weather before visiting. The exposed path is narrow and can be slippery; do not enter a closed or unsafe trail.', pt: 'Consulte os avisos locais e a meteorologia antes da visita. O caminho é exposto, estreito e pode ser escorregadio; não entre num percurso fechado ou inseguro.' },
