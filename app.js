@@ -393,6 +393,9 @@ function renderTrails() {
     if (q && !(x.ref + ' ' + x.name + ' ' + allStops(x).map(stopName).join(' ')).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => order(a) - order(b));
+  // Larano has no PR classification; its route and story are still being prepared.
+  const showLarano = filter === 'all' && (!q || 'vereda do larano madeira'.includes(q));
+  const cards = list.map(trailCard).join('') + (showLarano ? `<div class="trail-card"><span class="trail-card-body"><h3>Vereda do Larano</h3><span class="meta">Madeira · ${t('trails.unclassified')}</span><p>${t('trails.laranoPending')}</p></span></div>` : '');
   const f = id => `<button type="button" data-filter="${id}" aria-pressed="${filter === id}">${t('filter.' + id)}</button>`;
   $('#view-trails').innerHTML = `<div class="wrap">
     <div class="page-head"><span class="eyebrow">${t('trails.eyebrow')}</span><h1>${t('trails.title')}</h1>
@@ -401,7 +404,7 @@ function renderTrails() {
       ${f('all')}${f('recommended')}${f('ps')}${f('mine')}
       <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">${t('search')}</span><input id="q" type="search" placeholder="${esc(t('search.placeholder'))}" value="${esc(query)}"></label>
     </div>
-    <div class="trail-grid">${list.map(trailCard).join('') || `<p class="empty-state">${t('trails.empty')}</p>`}</div></div>`;
+    <div class="trail-grid">${cards || `<p class="empty-state">${t('trails.empty')}</p>`}</div></div>`;
   const input = $('#q');
   input.addEventListener('input', () => { query = input.value; const pos = input.selectionStart; renderTrails(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); });
 }

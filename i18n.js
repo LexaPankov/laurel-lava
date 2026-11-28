@@ -135,7 +135,9 @@ const I18N = {
     // Trails list
     'trails.eyebrow': 'Albums · Madeira and Porto Santo',
     'trails.title': 'Choose your trail',
-    'trails.lead': 'Each official trail (PR, “recommended route”) is an album. The quietest come first: their stickers are worth more.',
+    'trails.lead': 'Explore the trails and their albums. The quietest come first: their stickers are worth more.',
+    'trails.unclassified': 'Unclassified trail',
+    'trails.laranoPending': 'Trail information is coming soon. Check local conditions before visiting.',
     'filter.group': 'Filter trails',
     'filter.all': 'All',
     'filter.recommended': 'Recommended',
@@ -428,7 +430,9 @@ const I18N = {
     // Trails list
     'trails.eyebrow': 'Cadernetas · Madeira e Porto Santo',
     'trails.title': 'Escolha o seu percurso',
-    'trails.lead': 'Cada percurso oficial (PR, «Percurso Recomendado») é uma caderneta. Os mais sossegados aparecem primeiro: os seus cromos valem mais.',
+    'trails.lead': 'Explore os percursos e as suas cadernetas. Os mais sossegados aparecem primeiro: os seus cromos valem mais.',
+    'trails.unclassified': 'Percurso não classificado',
+    'trails.laranoPending': 'Informações sobre o percurso em breve. Confirme as condições locais antes de visitar.',
     'filter.group': 'Filtrar percursos',
     'filter.all': 'Todos',
     'filter.recommended': 'Recomendados',
