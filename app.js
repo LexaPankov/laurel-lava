@@ -718,6 +718,7 @@ async function openCamera(id, demo) {
     <div class="camera-box"><video id="cam" playsinline muted autoplay></video><canvas id="shot" hidden></canvas>
       <div class="camera-frame"><span>${esc(trail.ref)} · ${esc(stopName(s))}</span></div></div>
     <p class="status" id="cam-status" role="status">${t('cam.opening')}</p>
+    <div class="fx-tools" id="fx-tools" hidden></div>
     <div class="camera-actions" id="cam-actions">
       <button class="btn btn-ghost btn-sm" type="button" data-flip>${t('cam.flip')}</button>
       <button class="shutter" type="button" data-shoot aria-label="${esc(t('cam.shoot'))}"></button>
@@ -730,6 +731,7 @@ async function openCamera(id, demo) {
     <p class="muted" style="font-size:12px">${t('cam.safety')}</p>`);
   const pick = $('#pick');
   if (pick) pick.addEventListener('change', () => { const f = pick.files[0]; if (f) loadFile(f); });
+  fxWanted = chapterFilter(s);
   await startCamera();
 }
 async function startCamera() {
@@ -742,11 +744,114 @@ async function startCamera() {
     v.srcObject = stream;
     v.style.transform = facing === 'user' ? 'scaleX(-1)' : '';
     st.textContent = t('cam.ready');
+    if (fxWanted && !fx) startFilterCamera(fxWanted);
   } catch {
     st.textContent = pending?.demo ? t('cam.noCamDemo') : t('cam.noCam');
   }
 }
-function stopCamera() { if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; } }
+function stopCamera() {
+  stopFilterCamera();
+  if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
+}
+
+/* ---------- Camera filters (camera/: Lexa's prototype) ----------
+   A story chapter whose filter.id exists in camera/filters.js shows the live camera through a canvas
+   with the filter drawn on every frame, and the filter is baked into the captured photo. Any other
+   sticker (ordinary stops, chapters with a filter not built yet) keeps the plain camera. */
+const FX_W = 720, FX_H = 900;          // 4:5, same shape as the camera box
+let fx = null, fxWanted = null;
+const chapterFilter = s => { const id = s.info?.filter?.id; return (id && window.MTT?.filters?.[id]) || null; };
+const loadScript = src => new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); });
+function fxStatus(key) {
+  if (!fx || fx.msg === key) return;
+  fx.msg = key;
+  const st = $('#cam-status'); if (st) st.textContent = t(key);
+}
+function startFilterCamera(F) {
+  const v = $('#cam'), shot = $('#shot');
+  if (!v || !shot) return;
+  shot.width = FX_W; shot.height = FX_H; shot.hidden = false;
+  const frame = document.createElement('canvas'); frame.width = FX_W; frame.height = FX_H;
+  fx = { F, v, shot, ctx: shot.getContext('2d'), frame, fctx: frame.getContext('2d'), raf: 0, msg: '', trackMs: 0, tick: 0, last: { face: null, mask: null },
+    st: { anchor: { x: 0.5, y: 0.3 }, scale: 1, option: F.options ? F.options[0] : null, particles: null, face: null, mask: null }, drag: false, tracker: F.tracked ? 'loading' : 'off' };
+  shot.style.touchAction = F.draggable ? 'none' : '';
+  shot.addEventListener('pointerdown', fxPointer); shot.addEventListener('pointermove', fxPointer);
+  shot.addEventListener('pointerup', fxPointerEnd); shot.addEventListener('pointercancel', fxPointerEnd);
+  fxTools();
+  fx.raf = requestAnimationFrame(fxLoop);
+  if (F.tracked) loadTracker(fx);
+}
+// MediaPipe (about 13 MB) is only fetched here, the first time a tracked filter opens.
+async function loadTracker(f) {
+  fxStatus('fx.loading');
+  let ok = false;
+  try {
+    if (!window.FaceTracker) await loadScript('camera/tracking.js');
+    ok = await window.FaceTracker.ensure({ segmentation: !!f.F.needsMask });
+  } catch { ok = false; }
+  if (fx !== f) return;                 // camera closed meanwhile
+  window.FaceTracker?.reset();
+  f.tracker = ok ? 'on' : 'failed';
+  if (!ok) fxStatus(f.F.draggable ? 'fx.noTracking' : 'cam.ready');
+}
+function fxTools() {
+  const box = $('#fx-tools'), F = fx.F;
+  const opts = (F.options || []).map(o => `<button class="btn btn-ghost btn-sm" type="button" data-fx-opt="${esc(o)}" aria-pressed="${o === fx.st.option}">${esc(o)}</button>`).join('');
+  const size = F.draggable ? `<button class="btn btn-ghost btn-sm" type="button" data-fx-size="-1">− ${t('fx.smaller')}</button><button class="btn btn-ghost btn-sm" type="button" data-fx-size="1">+ ${t('fx.bigger')}</button>` : '';
+  box.innerHTML = opts + size; box.hidden = !(opts || size);
+}
+/* Draw the camera into the offscreen frame (cropped to 4:5, mirrored for the front camera): the tracker
+   reads this frame, so its coordinates are already in canvas pixels. */
+function fxLoop(now) {
+  if (!fx) return;
+  const { v, ctx, frame, fctx, st, F } = fx;
+  if (v.readyState >= 2 && v.videoWidth) {
+    const k = Math.max(FX_W / v.videoWidth, FX_H / v.videoHeight), dw = v.videoWidth * k, dh = v.videoHeight * k;
+    fctx.save();
+    if (facing === 'user') { fctx.translate(FX_W, 0); fctx.scale(-1, 1); }
+    fctx.drawImage(v, (FX_W - dw) / 2, (FX_H - dh) / 2, dw, dh);
+    fctx.restore();
+    ctx.drawImage(frame, 0, 0);
+    fxTrack();
+    try { ctx.save(); F.draw(ctx, FX_W, FX_H, now, st); ctx.restore(); } catch { ctx.restore(); /* a drawing error must not stop the camera */ }
+  }
+  fx.raf = requestAnimationFrame(fxLoop);
+}
+function fxTrack() {
+  const T = window.FaceTracker;
+  if (fx.tracker !== 'on' || !T?.ready) return;
+  const { st } = fx;
+  fx.tick++;
+  if (fx.trackMs > 45 && fx.tick % 2) { st.face = fx.last.face; st.mask = fx.last.mask; return; }   // slow phone: track every other frame
+  const t0 = performance.now();
+  fx.last = T.process(fx.frame, !!fx.F.needsMask);
+  fx.trackMs = fx.trackMs * 0.8 + (performance.now() - t0) * 0.2;
+  st.face = fx.last.face; st.mask = fx.last.mask;
+  fxStatus(st.face ? 'cam.ready' : 'fx.showFace');
+}
+function fxPointer(e) {
+  if (!fx || !fx.F.draggable || fx.st.face) return;       // dragging only places the item when no face is tracked
+  if (e.type === 'pointerdown') { fx.drag = true; fx.shot.setPointerCapture(e.pointerId); }
+  if (!fx.drag) return;
+  const r = fx.shot.getBoundingClientRect();
+  fx.st.anchor = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+}
+function fxPointerEnd() { if (fx) fx.drag = false; }
+function stopFilterCamera() {
+  if (!fx) return;
+  cancelAnimationFrame(fx.raf);
+  fx.shot.removeEventListener('pointerdown', fxPointer); fx.shot.removeEventListener('pointermove', fxPointer);
+  fx.shot.removeEventListener('pointerup', fxPointerEnd); fx.shot.removeEventListener('pointercancel', fxPointerEnd);
+  fx.shot.hidden = true;
+  const tools = $('#fx-tools'); if (tools) tools.hidden = true;
+  fx = null;
+}
+/* The visible canvas (camera frame + filter, already mirrored) as a 480×600 sticker photo. */
+function fxPhoto() {
+  const c = document.createElement('canvas'); c.width = 480; c.height = 600;
+  c.getContext('2d').drawImage(fx.shot, 0, 0, 480, 600);
+  return c.toDataURL('image/jpeg', 0.72);
+}
 function toCromoPhoto(source, sw, sh, mirror) {
   // Centred 4:5 crop, 480×600, JPEG: enough for the album and light for the browser
   const W = 480, H = 600, c = document.createElement('canvas');
@@ -883,8 +988,11 @@ document.addEventListener('click', e => {
   else if (d.shoot !== undefined) {
     const v = $('#cam');
     if (!v || !v.videoWidth) { $('#cam-status').textContent = t('cam.notReady'); return; }
+    if (fx) { showShot(fxPhoto()); return; }
     showShot(toCromoPhoto(v, v.videoWidth, v.videoHeight, facing === 'user'));
   }
+  else if (d.fxSize !== undefined && fx) fx.st.scale = Math.max(0.5, Math.min(2.2, fx.st.scale * (d.fxSize > 0 ? 1.12 : 1 / 1.12)));
+  else if (d.fxOpt !== undefined && fx) { fx.st.option = d.fxOpt; fxTools(); }
   else if (d.again !== undefined) { const p = pending; openCamera(p.id, p.demo); }
   else if (d.save !== undefined) saveCromo();
   else if (d.download) downloadCromo(d.download);

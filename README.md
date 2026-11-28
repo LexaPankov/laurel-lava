@@ -31,9 +31,20 @@ To try it on a phone, publish the repo with GitHub Pages (Settings → Pages →
 | `styles.css` | Palette and typography |
 | `data/trails.js` | Trails and stops. **Generated, do not edit by hand** |
 | `tools/build_trails.py` | Builds `data/trails.js` from the OpenStreetMap data in `tools/osm/` (`python tools/build_trails.py`) |
+| `camera/` | Camera filters: `filters.js` (drawing), `tracking.js` (MediaPipe face and person), `models/`, `vendor/mediapipe/` |
 | `img/` | Concept illustrations for the PR 15 chapters (generated images, not photos) |
 
 The original **Laurel & Lava** prototype (PR 22, Chão dos Louros) is kept unchanged in the branch [`laurel-lava-prototype`](../../tree/laurel-lava-prototype). Its stories are being merged into this app.
+
+## Camera filters
+
+The check-in camera can apply a live filter, baked into the sticker photo, when the chapter's `filter.id` (in `data/stories.js`) exists in `camera/filters.js`. The filters, the face tracking (MediaPipe) and the person segmentation come from Lexa Pankov's prototype (branch `laurel-lava-prototype`), adapted to this app's camera and look.
+
+- Built (PR 22): `laurel-lamp` (laurel crown that follows the head, or drag it into place and resize; lamp light), `wood-grain` (frame with a choice of tree), `valley` (valley line under the chin), `lava-glow` (lava behind the person, uses person segmentation), `ember-skewer` (skewer under the chin).
+- Not built yet: `witches` and `bacchus` (PR 15). Those chapters, and every ordinary stop, use the plain camera. Choosing a photo instead of using the camera also gives a plain photo.
+- MediaPipe loads only when a tracked filter is opened. If it fails to load, or no face is seen, the filter is still drawn (the crown can be dragged) and a short message says what is happening.
+- Size: `camera/` is about 23 MB (wasm about 19 MB, models about 4 MB, plus MediaPipe Apache 2.0 notes in `camera/vendor/mediapipe/README.md`). A visitor downloads about 13 MB the first time, then it is cached. Serve `.wasm`, `.mjs`, `.task` and `.tflite` with the right types (`server.cjs` already does).
+- Face tracking has only been tested with a fake camera video so far, not on real faces or phones.
 
 ## Work in progress
 
