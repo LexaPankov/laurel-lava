@@ -5,38 +5,86 @@
 (function (MTT) {
   const TAU = Math.PI * 2;
 
-  function leaf(ctx, x, y, len, ang, col) {
+  /* Laurel leaf: lanceolate shape, two-tone gradient, midrib and soft shadow. */
+  function leaf(ctx, x, y, len, ang, col, shade = 0) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    const w = len * 0.24;
     ctx.beginPath(); ctx.moveTo(0, 0);
-    ctx.quadraticCurveTo(len * 0.5, -len * 0.32, len, 0);
-    ctx.quadraticCurveTo(len * 0.5, len * 0.32, 0, 0);
-    ctx.fillStyle = col; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = Math.max(1, len * 0.04);
-    ctx.beginPath(); ctx.moveTo(len * 0.08, 0); ctx.lineTo(len * 0.9, 0); ctx.stroke();
+    ctx.bezierCurveTo(len * 0.25, -w * 1.25, len * 0.7, -w * 0.95, len, 0);
+    ctx.bezierCurveTo(len * 0.7, w * 0.95, len * 0.25, w * 1.25, 0, 0);
+    const g = ctx.createLinearGradient(0, -w, 0, w);
+    g.addColorStop(0, shade ? '#1d3f22' : '#5fa45a'); g.addColorStop(0.5, col); g.addColorStop(1, shade ? '#10261a' : '#24502d');
+    ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = len * 0.12; ctx.shadowOffsetY = len * 0.04;
+    ctx.fillStyle = g; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(230,240,200,.45)'; ctx.lineWidth = Math.max(1, len * 0.025);
+    ctx.beginPath(); ctx.moveTo(len * 0.05, 0); ctx.quadraticCurveTo(len * 0.5, -w * 0.15, len * 0.93, 0); ctx.stroke();
     ctx.restore();
   }
 
-  /* Laurel crown: leaves along the upper arc of an ellipse, centred on anchor. */
-  function crown(ctx, cx, cy, r, t) {
-    const greens = ['#2e6b34', '#3f8a4a', '#24502d', '#4f9a52'];
-    const n = 13;
-    for (let side = -1; side <= 1; side += 2) {
-      for (let i = 0; i < n; i++) {
-        const k = i / (n - 1);
-        const a = -Math.PI / 2 + side * (0.12 + k * 1.45);
-        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.55;
-        const tangent = a + side * Math.PI / 2;
-        const sway = Math.sin(t / 700 + i) * 0.05;
-        leaf(ctx, x, y, r * 0.34, tangent - side * 0.55 + sway, greens[(i + (side > 0 ? 1 : 0)) % 4]);
-        leaf(ctx, x, y, r * 0.3, tangent + side * 0.35 + Math.PI + sway, greens[(i + 2) % 4]);
+  /* Drop-in art: a PNG in assets/<filter-id>.png (e.g. rendered in Blender with a
+   * transparent background) replaces the procedural headpiece and is placed on
+   * the tracked face. List the ids in MTT.filterAssets (js/registry.js). */
+  const assets = {};
+  MTT.loadFilterAssets = function () {
+    for (const id of MTT.filterAssets || []) {
+      const im = new Image();
+      im.onload = () => { assets[id] = im; };
+      im.src = `assets/${id}.png`;
+    }
+  };
+  function drawAsset(ctx, id, face, spec) {
+    const im = assets[id]; if (!im || !face) return false;
+    const w = face.w * spec.width, h = w * (im.naturalHeight / im.naturalWidth);
+    ctx.save(); ctx.translate(face.cx, face.cy); ctx.rotate(face.angle);
+    ctx.drawImage(im, -w / 2, -h * spec.anchorY + face.h * spec.dy, w, h);
+    ctx.restore(); return true;
+  }
+
+  /* Laurel wreath worn on the head: an ellipse band centred above the forehead.
+   * Back half is drawn first and darker, front half on top, leaves sweep back. */
+  function wreath(ctx, cx, cy, rx, angle, t) {
+    const ry = rx * 0.26, n = 8, len = rx * 0.62;
+    const greens = ['#3f8a4a', '#2e6b34', '#4f9a52', '#357a3c'];
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+    const sway = (i) => Math.sin(t / 650 + i * 1.7) * 0.05;
+    // back of the wreath: darker leaves peeking above the head
+    for (let i = 0; i < 10; i++) {
+      const u = -0.95 + (i / 9) * 1.9;
+      const x = rx * u, y = -ry * Math.sqrt(1 - u * u);
+      leaf(ctx, x, y, len * (0.6 + 0.15 * Math.sin(i * 2.3)), -Math.PI / 2 + u * 1.4 + sway(i), greens[i % 4], 1);
+    }
+    // twig band across the forehead
+    ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = Math.max(2, rx * 0.04);
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0.1, Math.PI - 0.1); ctx.stroke();
+    // front: two branches growing from the sides towards the centre, leaves up and out
+    for (let i = 0; i < n; i++) {
+      for (const side of [-1, 1]) {
+        const u = side * (1 - i / n);
+        const x = rx * u, y = ry * Math.sqrt(1 - u * u);
+        const toward = side < 0 ? 0 : Math.PI; // tip points towards the front centre
+        const k = len * (1 - i * 0.03);
+        leaf(ctx, x, y, k, toward + side * 0.95 + sway(i), greens[(i + 1) % 4]);
+        leaf(ctx, x, y, k * 0.85, toward + side * 0.35 + sway(i + 3), greens[(i + 3) % 4]);
       }
     }
-    // laurel berries
-    ctx.fillStyle = '#2b1a33';
+    // dark laurel berries near the front
     for (let i = 0; i < 6; i++) {
-      const a = -Math.PI / 2 + (i - 2.5) * 0.45;
-      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * 1.02, cy + Math.sin(a) * r * 0.57, r * 0.045, 0, TAU); ctx.fill();
+      const u = (i - 2.5) * 0.17;
+      const bx = rx * u, by = ry * Math.sqrt(1 - u * u) - len * 0.25;
+      const g = ctx.createRadialGradient(bx - rx * 0.01, by - rx * 0.01, 0, bx, by, rx * 0.045);
+      g.addColorStop(0, '#7a6a9a'); g.addColorStop(1, '#1d1428');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, by, rx * 0.045, 0, TAU); ctx.fill();
     }
+    ctx.restore();
+  }
+  /* Where the headpiece goes: tracked face if any, otherwise the dragged anchor. */
+  function headAnchor(s, W, H) {
+    if (s.face) {
+      const f = s.face, up = f.h * 0.05;
+      return { x: f.cx + Math.sin(f.angle) * up, y: f.cy - Math.cos(f.angle) * up, rx: f.w * 0.62 * s.scale, angle: f.angle };
+    }
+    return { x: s.anchor.x * W, y: s.anchor.y * H, rx: W * 0.24 * s.scale, angle: 0 };
   }
 
   function vignette(ctx, W, H, col, inner = 0.45) {
@@ -109,12 +157,21 @@
 
   F['laurel-lamp'] = {
     id: 'laurel-lamp', name: 'Laurel lamp', chapter: 'ch1', draggable: true,
-    hint: 'Drag the laurel crown onto your head. Use − and + to resize it.',
+    hint: 'The laurel crown follows your head. No face found? Drag it into place; − and + resize it.',
     draw(ctx, W, H, t, s) {
       // warm lamplight grade
       ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,170,70,.45)'; ctx.fillRect(0, 0, W, H); ctx.restore();
       vignette(ctx, W, H, 'rgba(30,14,0,.7)');
-      crown(ctx, s.anchor.x * W, s.anchor.y * H, W * 0.24 * s.scale, t);
+      if (!drawAsset(ctx, 'laurel-lamp', s.face, { width: 1.5 * s.scale, anchorY: 0.75, dy: 0 })) {
+        const h = headAnchor(s, W, H);
+        wreath(ctx, h.x, h.y, h.rx, h.angle, t);
+      }
+      if (s.face) { // warm lamplight falling on the face
+        ctx.save(); ctx.globalCompositeOperation = 'soft-light';
+        const g = ctx.createRadialGradient(s.face.cx, s.face.cy + s.face.h * 0.5, 0, s.face.cx, s.face.cy + s.face.h * 0.5, s.face.h);
+        g.addColorStop(0, 'rgba(255,190,90,.55)'); g.addColorStop(1, 'rgba(255,150,50,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+      }
       lamp(ctx, W * 0.16, H * 0.8, W * 0.09, t);
       caption(ctx, W, H, 'The Plateau of Laurels', 'Laurel & Lava · Chapter 1 · Chão dos Louros');
     }
@@ -188,27 +245,63 @@
     }
   };
 
+  const layer = document.createElement('canvas'), aura = document.createElement('canvas');
+  function lavaScene(ctx, W, H, t, s, big) {
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    for (let i = 0; i < 5; i++) {
+      const x = W * (0.1 + i * 0.2) + Math.sin(t / 900 + i * 2) * W * 0.06;
+      const y = H * ((big ? 0.9 : 0.98) - 0.08 * Math.abs(Math.sin(t / 1300 + i)));
+      const r = W * ((big ? 0.55 : 0.35) + 0.08 * Math.sin(t / 700 + i));
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(255,120,30,.9)'); g.addColorStop(0.5, 'rgba(212,71,31,.4)'); g.addColorStop(1, 'rgba(120,10,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+    // flowing lava cracks
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (let i = 0; i < 7; i++) {
+      const x0 = W * (i / 6), ph = t / 1500 + i;
+      ctx.strokeStyle = `rgba(255,${110 + 40 * Math.sin(ph * 3)},30,.55)`; ctx.lineWidth = W * 0.008;
+      ctx.beginPath(); ctx.moveTo(x0, H);
+      for (let k = 1; k <= 6; k++) ctx.lineTo(x0 + Math.sin(ph + k) * W * 0.05, H - k * H * 0.07);
+      ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = 'rgba(25,18,16,.85)';
+    ctx.beginPath(); ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += W / 18) ctx.lineTo(x, H * 0.93 + Math.sin(x * 0.05) * H * 0.012 + (x / W * 7 % 1) * H * 0.02);
+    ctx.lineTo(W, H); ctx.fill();
+    particles(ctx, W, H, s, { count: 80, top: 0.1, green: 150 });
+  }
   F['lava-glow'] = {
-    id: 'lava-glow', name: 'Lava glow', chapter: 'ch4',
+    id: 'lava-glow', name: 'Lava glow', chapter: 'ch4', needsMask: true,
     hint: 'Lava light rises behind you.',
     draw(ctx, W, H, t, s) {
-      ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,90,20,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      ctx.save(); ctx.globalCompositeOperation = 'screen';
-      for (let i = 0; i < 5; i++) {
-        const x = W * (0.1 + i * 0.2) + Math.sin(t / 900 + i * 2) * W * 0.06;
-        const y = H * (0.98 - 0.08 * Math.abs(Math.sin(t / 1300 + i)));
-        const r = W * (0.35 + 0.08 * Math.sin(t / 700 + i));
-        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, 'rgba(255,120,30,.9)'); g.addColorStop(0.5, 'rgba(212,71,31,.4)'); g.addColorStop(1, 'rgba(120,10,0,0)');
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (s.mask) {
+        // background only: darken, add lava, then cut the person out
+        layer.width = W; layer.height = H;
+        const L = layer.getContext('2d');
+        L.fillStyle = 'rgba(22,4,0,.8)'; L.fillRect(0, 0, W, H);
+        lavaScene(L, W, H, t, s, true);
+        // molten aura around the silhouette
+        aura.width = W; aura.height = H;
+        const A = aura.getContext('2d');
+        A.filter = `blur(${Math.round(W * 0.03)}px)`; A.drawImage(s.mask, 0, 0, W, H); A.filter = 'none';
+        A.globalCompositeOperation = 'source-in';
+        A.fillStyle = `rgba(255,${120 + 30 * Math.sin(t / 300)},30,1)`; A.fillRect(0, 0, W, H);
+        L.globalCompositeOperation = 'lighter'; L.globalAlpha = 0.9; L.drawImage(aura, 0, 0); L.globalAlpha = 1;
+        L.globalCompositeOperation = 'destination-out';
+        L.drawImage(s.mask, 0, 0, W, H);
+        ctx.drawImage(layer, 0, 0);
+        // rim light from the lava below
+        ctx.save(); ctx.globalCompositeOperation = 'soft-light';
+        const g = ctx.createLinearGradient(0, H, 0, H * 0.3);
+        g.addColorStop(0, 'rgba(255,90,20,.8)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+      } else {
+        ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,90,20,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+        lavaScene(ctx, W, H, t, s);
       }
-      ctx.restore();
-      // cracked basalt crust along the bottom edge
-      ctx.fillStyle = 'rgba(25,18,16,.85)';
-      ctx.beginPath(); ctx.moveTo(0, H);
-      for (let x = 0; x <= W; x += W / 18) ctx.lineTo(x, H * 0.93 + Math.sin(x * 0.05) * H * 0.012 + (x / W * 7 % 1) * H * 0.02);
-      ctx.lineTo(W, H); ctx.fill();
-      particles(ctx, W, H, s, { count: 70, top: 0.15, green: 150 });
       vignette(ctx, W, H, 'rgba(40,5,0,.55)', 0.55);
       caption(ctx, W, H, '890,000 Years of Lava', 'Laurel & Lava · Chapter 4 · São Vicente');
     }
@@ -221,16 +314,25 @@
       ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,150,60,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
       particles(ctx, W, H, s, { count: 55, top: 0.25, green: 170 });
       // skewer across the lower third
-      const x0 = W * -0.02, y0 = H * 0.82, x1 = W * 1.02, y1 = H * 0.64;
-      const ang = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0), u = W * 0.06;
+      let x0 = W * -0.02, y0 = H * 0.82, x1 = W * 1.02, y1 = H * 0.64;
+      if (s.face) { // held just below the chin, following the head tilt
+        const f = s.face, a = f.angle - 0.28, L2 = f.w * 1.35;
+        const cx = f.chin.x - Math.sin(f.angle) * f.h * 0.12, cy = f.chin.y + Math.cos(f.angle) * f.h * 0.12;
+        x0 = cx - Math.cos(a) * L2; y0 = cy - Math.sin(a) * L2; x1 = cx + Math.cos(a) * L2; y1 = cy + Math.sin(a) * L2;
+      }
+      const ang = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0), u = s.face ? s.face.w * 0.2 : W * 0.06;
       ctx.save(); ctx.translate(x0, y0); ctx.rotate(ang);
       ctx.fillStyle = '#9b7b4a'; ctx.fillRect(0, -u * 0.09, len, u * 0.18);
       ctx.fillStyle = '#6e5330'; ctx.fillRect(0, u * 0.02, len, u * 0.05);
       for (let i = 0; i < 5; i++) {
         const cx = len * (0.22 + i * 0.13);
-        ctx.fillStyle = i % 2 ? '#6b2e1c' : '#7d3a22';
-        ctx.beginPath(); ctx.roundRect(cx - u * 0.45, -u * 0.42, u * 0.9, u * 0.84, u * 0.2); ctx.fill();
-        ctx.fillStyle = 'rgba(30,10,4,.55)'; ctx.fillRect(cx - u * 0.45, -u * 0.05, u * 0.9, u * 0.1);
+        const mg = ctx.createLinearGradient(0, -u * 0.42, 0, u * 0.42);
+        mg.addColorStop(0, '#a35a34'); mg.addColorStop(0.5, i % 2 ? '#6b2e1c' : '#7d3a22'); mg.addColorStop(1, '#3d170c');
+        ctx.fillStyle = mg; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = u * 0.3;
+        ctx.beginPath(); ctx.roundRect(cx - u * 0.45, -u * 0.42, u * 0.9, u * 0.84, u * 0.22); ctx.fill(); ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = 'rgba(25,8,2,.7)'; ctx.lineWidth = u * 0.07;
+        for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(cx - u * 0.38 + k * u * 0.25, -u * 0.35); ctx.lineTo(cx - u * 0.1 + k * u * 0.25, u * 0.35); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(255,240,220,.9)'; ctx.beginPath(); ctx.arc(cx + u * 0.18, -u * 0.12, u * 0.06, 0, TAU); ctx.fill(); // garlic/salt fleck
         if (i < 4) leaf(ctx, cx + u * 0.55, 0, u * 0.9, -Math.PI / 2 + (i % 2 ? 0.4 : -0.4), '#3f7a3a');
       }
       ctx.restore();
@@ -240,4 +342,5 @@
   };
 
   MTT.filters = F;
+  MTT.loadFilterAssets();
 })(window.MTT);

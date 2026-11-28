@@ -34,6 +34,8 @@ To test on a phone, host the folder over HTTPS:
 |---|---|
 | Geolocation check-in (watchPosition, haversine distance, per-chapter radius, accuracy gate) | Real |
 | Camera (getUserMedia), 5 canvas filters, capture, download, Web Share with files | Real |
+| Face tracking (MediaPipe Face Landmarker): laurel crown on the head, skewer under the chin, lamplight on the face | Real, runs on the device |
+| Person segmentation (MediaPipe selfie segmenter): lava glow and molten aura behind the visitor | Real, runs on the device |
 | Points, weekday bonus, one-time rewards, badge, localStorage persistence | Real (client-side only) |
 | QR scan (native BarcodeDetector, Chrome on Android) and code entry | Real input; codes are demo codes |
 | Digital Storybook: photos saved per chapter in IndexedDB, artifacts, progress, collection image | Real (on this device) |
@@ -77,6 +79,12 @@ MTT.registerExperience({
 ```
 
 New filters: add an entry to `MTT.filters` in `js/filters.js` with `draw(ctx, W, H, t, state)`.
+`state.face` gives tracked face geometry in canvas pixels (`cx, cy` forehead, `w, h`, `angle`, `chin`, `mouth`, `lm` = 478 landmarks) or `null`;
+`state.mask` is a person mask canvas when the filter sets `needsMask: true`.
+Custom art: see `assets/README.md` (e.g. a Blender-rendered PNG crown).
+
+MediaPipe (Apache 2.0) and its models are bundled in `vendor/mediapipe` and `models/`, so nothing loads from a CDN.
+They load the first time the camera opens (about 13 MB, cached afterwards).
 
 Real crowd data: implement `getLevel(experience, date)` (see `js/services.js`) and assign it to
 `MTT.crowd`. No external API is connected today.

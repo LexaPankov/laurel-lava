@@ -5,6 +5,9 @@
   const W = 720, H = 960; // 3:4 portrait output
   let el, canvas, ctx, video, stream = null, img = null, raf = 0, facing = 'user';
   let current = null, available = [], s = null, onCapture = null, drag = null;
+  const frame = document.createElement('canvas'); frame.width = W; frame.height = H;
+  const fctx = frame.getContext('2d', { willReadFrequently: false });
+  let trackMs = 0, tick = 0, last = { face: null, mask: null }, trackState = 'off';
 
   const $ = (q) => el.querySelector(q);
 
@@ -14,7 +17,7 @@
     el.innerHTML = `
       <div class="bar-top">
         <button class="round" data-a="close" aria-label="Close camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="sp"><b>Story camera</b><div class="tiny" data-r="status" style="color:#cfd8cf"></div></div>
+        <div class="sp"><b>Story camera</b><div class="tiny" data-r="status" style="color:#cfd8cf"></div><div class="tiny" data-r="track" style="color:#f0c27a"></div></div>
         <label class="round" aria-label="Use a photo instead" title="Use a photo"><input type="file" accept="image/*" data-a="file" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></label>
       </div>
       <div class="stage"><canvas width="${W}" height="${H}"></canvas></div>
@@ -32,7 +35,7 @@
     video = document.createElement('video'); video.playsInline = true; video.muted = true; video.setAttribute('playsinline', '');
     el.addEventListener('click', onClick);
     $('[data-a=file]').addEventListener('change', onFile);
-    canvas.addEventListener('pointerdown', (e) => { if (current && current.draggable) { drag = true; canvas.setPointerCapture(e.pointerId); move(e); } });
+    canvas.addEventListener('pointerdown', (e) => { if (current && current.draggable && !s.face) { drag = true; canvas.setPointerCapture(e.pointerId); move(e); } });
     canvas.addEventListener('pointermove', (e) => drag && move(e));
     canvas.addEventListener('pointerup', () => (drag = false));
   }
@@ -79,6 +82,9 @@
   }
   function stopStream() { if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } }
 
+  /* Draw the camera/photo into the offscreen frame (cropped to 3:4, mirrored
+   * for the front camera). Tracking runs on this frame, so landmarks are
+   * already in output pixel space. Returns false while waiting for a source. */
   function drawSource() {
     const src = img || (stream && video.readyState >= 2 ? video : null);
     if (!src) {
@@ -86,18 +92,42 @@
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '600 26px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('Waiting for camera or photo', W / 2, H * 0.45);
-      return;
+      return false;
     }
     const sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;
     const k = Math.max(W / sw, H / sh), dw = sw * k, dh = sh * k;
-    ctx.save();
-    if (src === video && facing === 'user') { ctx.translate(W, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    ctx.restore();
+    fctx.save();
+    if (src === video && facing === 'user') { fctx.translate(W, 0); fctx.scale(-1, 1); }
+    fctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    fctx.restore();
+    ctx.drawImage(frame, 0, 0);
+    return true;
+  }
+
+  function track() {
+    const T = window.FaceTracker;
+    if (!T || !T.ready) return;
+    // adaptive: skip every other frame on slow devices
+    tick++;
+    if (trackMs > 45 && tick % 2) { s.face = last.face; s.mask = last.mask; return; }
+    const t0 = performance.now();
+    last = T.process(frame, !!(current && current.needsMask));
+    trackMs = trackMs * 0.8 + (performance.now() - t0) * 0.2;
+    s.face = last.face; s.mask = last.mask;
+    const st = s.face ? 'Face tracking on' : 'Looking for a face…';
+    if (st !== trackState) { trackState = st; setTrack(st); }
+  }
+  function setTrack(t) { const e = $('[data-r=track]'); if (e) e.textContent = t; }
+  async function startTracking() {
+    if (!window.FaceTracker) return;
+    setTrack('Loading face tracking…');
+    const ok = await window.FaceTracker.ensure({ segmentation: !!(current && current.needsMask) });
+    trackState = '';
+    if (!ok) setTrack('Face tracking unavailable on this device: drag to place');
   }
 
   function loop(t) {
-    drawSource();
+    if (drawSource()) track();
     if (current) { ctx.save(); current.draw(ctx, W, H, t, s); ctx.restore(); }
     raf = requestAnimationFrame(loop);
   }
@@ -107,6 +137,7 @@
     s.option = current.options ? current.options[0] : null;
     el.querySelectorAll('[data-a=filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
     $('[data-r=hint]').textContent = current.hint || '';
+    if (current.needsMask && window.FaceTracker && !window.FaceTracker.segReady) startTracking();
     ['smaller', 'bigger'].forEach((a) => $(`[data-a=${a}]`).classList.toggle('hidden', !current.draggable));
     renderOpts();
   }
@@ -123,7 +154,8 @@
   function open(filters, startId, captureCb) {
     if (!el) build();
     available = filters; onCapture = captureCb;
-    s = { anchor: { x: 0.5, y: 0.3 }, scale: 1, option: null, particles: null };
+    s = { anchor: { x: 0.5, y: 0.3 }, scale: 1, option: null, particles: null, face: null, mask: null };
+    if (window.FaceTracker) window.FaceTracker.reset();
     $('[data-r=filters]').innerHTML = filters.map((f) => {
       const F = MTT.filters[f.id];
       return `<button data-a="filter" data-id="${f.id}" ${f.unlocked ? '' : 'disabled'} aria-pressed="false">${F.name}${f.unlocked ? '' : ' · locked'}</button>`;
@@ -131,7 +163,7 @@
     const first = filters.find((f) => f.id === startId && f.unlocked) || filters.find((f) => f.unlocked);
     select(first.id);
     el.classList.remove('hidden'); document.body.style.overflow = 'hidden';
-    startCamera(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    startCamera(); startTracking(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
   function close() {
     stopStream(); cancelAnimationFrame(raf); img = null;

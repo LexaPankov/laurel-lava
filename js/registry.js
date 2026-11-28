@@ -13,6 +13,10 @@ window.MTT = window.MTT || {};
 
   /* Global, configurable game rules. Experiences may override any of them
    * through their own `rules` object. */
+  /* Filter ids that have a PNG in assets/<id>.png (e.g. rendered in Blender).
+   * Currently supported placements: 'laurel-lamp' (headpiece). */
+  MTT.filterAssets = [];
+
   MTT.defaultRules = {
     chapterPoints: 100,
     weekdayBonusMultiplier: 1.5, // applied to chapter check-ins Mon–Fri
