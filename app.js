@@ -350,7 +350,7 @@ function restNotice() {
 
 /* ---------- Views ---------- */
 const views = ['map', 'trails', 'trail', 'album', 'how'];
-let filter = 'all', query = '';
+let filter = 'recommended', query = '';
 const hashParts = () => location.hash.replace(/^#\/?/, '').split('/');
 
 function route() {
