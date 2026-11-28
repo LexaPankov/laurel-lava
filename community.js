@@ -15,6 +15,15 @@ function cmSave() {
 const L = o => (o ? (o[LANG] ?? o.en ?? '') : '');
 const rule = id => CMD.earn.find(r => r.id === id);
 const partnerById = id => CMD.partners.find(p => p.id === id);
+// The team's four trails (packs): partners, rewards, goals and the feed filter are grouped by them
+const packById = id => CMD.packs.find(k => k.id === id);
+const packOfTrail = id => CMD.packs.find(k => k.trails.includes(id));
+const packOfPartner = id => packById(partnerById(id)?.pack);
+const packOfPost = p => packOfTrail(p.trail || STOPS.get(p.stop)?.trail.id);
+const packStops = k => [...STOPS].filter(([, x]) => k.trails.includes(x.trail.id)).map(([id]) => id);
+// Points given to a trail's goal, and the partners' match for what was spent at that trail
+const givenTo = k => CM.ledger.filter(e => e.kind === 'give' && e.pack === k.id).reduce((a, e) => a + e.pts, 0);
+const matchOf = k => Math.floor(CM.ledger.filter(e => e.kind === 'spend' && partnerById(e.partner)?.pack === k.id).reduce((a, e) => a + e.pts, 0) * CMD.partnerMatch);
 const dayOf = ts => new Date(ts).toLocaleDateString('en-CA');
 const today = () => dayOf(Date.now());
 
@@ -49,7 +58,8 @@ function earn(id, ref) {
 /* ---------- Social Corner ---------- */
 function postCard(p) {
   const s = p.stop && STOPS.get(p.stop), trail = p.trail ? trailById(p.trail) : s?.trail;
-  const place = s ? `${esc(trail.ref)} · ${esc(stopName(s.s))}` : trail ? `${esc(trail.ref)} · ${esc(trail.name)}` : '';
+  const pk = trail && packOfTrail(trail.id);
+  const place = (pk ? esc(L(pk.title)) + ' · ' : '') + (s ? `${esc(trail.ref)} · ${esc(stopName(s.s))}` : trail ? `${esc(trail.ref)} · ${esc(trail.name)}` : '');
   const ph = p.example ? photoOf(trail) : null;
   const img = p.photo || ph?.file;
   const liked = CM.likes[p.id];
@@ -68,21 +78,27 @@ function postCard(p) {
 function examplePosts() {
   return CMD.examples.filter(e => trailById(e.trail)).map((e, i) => ({ id: 'ex' + i, example: true, trail: e.trail, name: e.name, t: Date.now() - e.days * 864e5, text: L(e.text) }));
 }
+let scPack = 'all';
 function renderSocial() {
-  const mine = [...CM.posts].sort((a, b) => b.t - a.t);
+  const show = p => scPack === 'all' || (scPack === 'other' ? !packOfPost(p) : packOfPost(p)?.id === scPack);
+  const all = [...CM.posts].sort((a, b) => b.t - a.t).concat(examplePosts());
+  const chip = (id, label) => `<button type="button" data-cm="sc-filter" data-id="${id}" aria-pressed="${scPack === id}">${esc(label)} <small>${all.filter(p => id === 'all' || (id === 'other' ? !packOfPost(p) : packOfPost(p)?.id === id)).length}</small></button>`;
   const owned = Object.keys(album.stops).filter(id => STOPS.has(id)).length;
   $('#view-social').innerHTML = `<div class="wrap">
     <div class="page-head"><span class="eyebrow">${t('sc.eyebrow')}</span><h1>${t('sc.title')}</h1><p class="lead">${t('sc.lead')}</p>
       <p style="margin:16px 0 0"><button class="btn" type="button" data-cm="new" ${owned ? '' : 'disabled'}>${t('sc.new')}</button>
       <a class="btn btn-ghost" href="#/points">${t('nav.points')}: ${points()}</a></p>
       ${owned ? '' : `<p class="muted" style="margin-top:10px">${t('sc.empty')}</p>`}</div>
-    <div class="feed">${mine.concat(examplePosts()).map(postCard).join('')}</div>
+    <div class="filters sc-chips" role="group" aria-label="${esc(t('pk.eyebrow'))}">${chip('all', t('sc.all'))}${CMD.packs.map(k => chip(k.id, L(k.title))).join('')}${all.some(p => !packOfPost(p)) ? chip('other', t('sc.other')) : ''}</div>
+    <div class="feed">${all.filter(show).map(postCard).join('')}</div>
     <p class="muted" style="margin:18px 0 40px">${t('sc.local')}</p></div>`;
 }
 
 let draft = null;
 function ownedStops() {
-  return Object.entries(album.stops).filter(([id]) => STOPS.has(id)).sort((a, b) => b[1].t - a[1].t).map(([id, e]) => ({ id, e, ...STOPS.get(id) }));
+  // Stops on the team's four trails first, then the rest, newest first
+  const own = id => (packOfTrail(STOPS.get(id).trail.id) ? 0 : 1);
+  return Object.entries(album.stops).filter(([id]) => STOPS.has(id)).sort((a, b) => own(a[0]) - own(b[0]) || b[1].t - a[1].t).map(([id, e]) => ({ id, e, ...STOPS.get(id) }));
 }
 function openComposer() {
   const list = ownedStops();
@@ -157,12 +173,12 @@ async function sharePost(id) {
 /* ---------- Points page ---------- */
 function renderPoints() {
   const stickerPts = points() - communityBalance();
-  const given = sum('give'), match = Math.floor(sum('spend') * CMD.partnerMatch), goal = CMD.goal.target;
+  const given = sum('give');
   const earned = stickerPts + quietCount() * rule('quiet-time').pts + sum('earn');
   const bal = points();
   const lim = r => t('lim.' + r.limit);
   const hist = [...CM.ledger].sort((a, b) => b.t - a.t).slice(0, 30).map(e => {
-    const label = e.kind === 'earn' ? L(rule(e.rule)?.title) : e.kind === 'give' ? t('pt.give') : `${L(CMD.rewards.find(r => r.id === e.ref)?.title)} · ${esc(L(partnerById(e.partner)?.name))}`;
+    const label = e.kind === 'earn' ? L(rule(e.rule)?.title) : e.kind === 'give' ? `${t('pt.give')} · ${L(packById(e.pack)?.title)}` : `${L(CMD.rewards.find(r => r.id === e.ref)?.title)} · ${esc(L(partnerById(e.partner)?.name))}`;
     return `<li><span>${esc(label)}<small class="muted"> · ${fmtDate(e.t)}</small></span><b class="${e.kind === 'earn' ? 'plus' : 'minus'}">${e.kind === 'earn' ? '+' : '−'}${e.pts}</b></li>`;
   }).join('');
   $('#view-points').innerHTML = `<div class="wrap">
@@ -181,17 +197,17 @@ function renderPoints() {
       </tbody></table><p class="muted" style="margin:10px 0 0">${t('pt.cap', { n: CMD.dailyCap })}</p></div>
       <div>
         <div class="info-card"><h3>${t('pt.spend')}</h3><p class="muted" style="margin-top:0">${t('pt.spendLead')}</p>
-          <ul class="rewards">${CMD.rewards.map(r => `<li><span><b>${esc(L(r.title))}</b><small class="muted">${r.partner === 'any' ? t('pt.anyPartner') : esc(L(partnerById(r.partner).name)) + ' · ' + esc(partnerById(r.partner).area)}</small></span>
+          <ul class="rewards">${CMD.rewards.map(r => `<li><span><b>${esc(L(r.title))}</b><small class="muted">${r.partner === 'any' ? t('pt.anyPartner') : esc(L(partnerById(r.partner).name)) + ' · ' + esc(L(packOfPartner(r.partner).title))}</small></span>
             <span class="cost">${r.cost}</span><button class="btn btn-sm" type="button" data-cm="redeem" data-id="${r.id}" ${bal >= r.cost ? '' : `disabled title="${esc(t('pt.short'))}"`}>${t('pt.redeem')}</button></li>`).join('')}</ul>
           <div class="cm-buy"><div><b>${t('pt.scanBuy')}</b><small class="muted">${t('pt.scanBuyText')}</small></div><button class="btn btn-ghost btn-sm" type="button" data-cm="buy">QR · NFC</button></div></div>
-        <div class="info-card goal" style="margin-top:18px"><span class="eyebrow">${t('pt.give')}</span><h3 style="margin-top:6px">${esc(L(CMD.goal.title))}</h3>
-          <p style="margin:0">${esc(L(CMD.goal.text))}</p>
-          <div class="bar"><span style="width:${Math.min(100, ((given + match) / goal) * 100)}%"></span></div>
-          <small>${t('pt.goalSmall', { a: `<b>${given}</b>`, b: `<b>${match}</b>`, g: goal })}</small>
-          <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${[10, 25, 50].map(n => `<button class="btn btn-sm ${n === 10 ? '' : 'btn-ghost'}" type="button" data-cm="give" data-n="${n}" ${bal >= n ? '' : 'disabled'}>${t('pt.giveBtn', { n })}</button>`).join('')}</p>
-          <p class="muted" style="margin:10px 0 0">${t('pt.match')}</p></div>
+        <p class="muted" style="margin:14px 0 0">${t('pt.match')}</p>
       </div>
     </div>
+    <section class="packs" aria-labelledby="pk-title">
+      <span class="eyebrow">${t('pt.give')} · ${t('pk.eyebrow')}</span><h2 id="pk-title">${t('pk.title')}</h2><p class="muted" style="margin-top:0">${t('pk.lead')}</p>
+      <div class="pack-grid">${CMD.packs.map(packCard).join('')}</div>
+      <p class="muted">${t('pk.total', { a: `<b>${CMD.packs.reduce((a, k) => a + givenTo(k) + matchOf(k), 0)}</b>`, g: CMD.packs.reduce((a, k) => a + k.goal.target, 0) })}</p>
+    </section>
     <div class="info-card" style="margin:18px 0"><h3>${t('pt.history')}</h3><ul class="history">
       ${stickerPts ? `<li><span>${t('h.sticker')}</span><b class="plus">+${stickerPts}</b></li>` : ''}
       ${quietCount() ? `<li><span>${t('h.quiet')}</span><b class="plus">+${quietCount() * rule('quiet-time').pts}</b></li>` : ''}
@@ -199,6 +215,23 @@ function renderPoints() {
     <p class="muted">${t('pt.demo')}</p>
     <p style="margin:10px 0 40px"><button class="btn btn-ghost btn-sm" type="button" data-cm="reset">${t('pt.reset')}</button></p>
   </div>`;
+}
+
+function packCard(k) {
+  const bal = points(), done = givenTo(k) + matchOf(k), ids = packStops(k);
+  const have = ids.filter(id => album.stops[id]).length;
+  const rw = CMD.rewards.filter(r => r.partner !== 'any' && partnerById(r.partner)?.pack === k.id);
+  return `<article class="info-card pack goal">
+    <span class="eyebrow">${esc(k.area)}</span><h3 style="margin:6px 0 2px">${esc(L(k.title))}</h3>
+    <p class="muted" style="margin:0">${k.trails.map(id => trailById(id)).filter(Boolean).map(x => `<a href="#/trail/${x.id}">${esc(x.ref)} · ${esc(x.name)}</a>`).join('<br>')}</p>
+    <p class="pack-meta"><small>${t('pk.yours', { n: have, m: ids.length })}</small></p>
+    <p style="margin:10px 0 0"><b>${t('pk.partners')}:</b> ${CMD.partners.filter(p => p.pack === k.id).map(p => esc(L(p.name)) + ' · ' + esc(p.area)).join('; ')}</p>
+    ${rw.length ? `<p style="margin:6px 0 0"><b>${t('pk.rewards')}:</b> ${rw.map(r => `${esc(L(r.title))} (${r.cost})`).join('; ')}</p>` : ''}
+    <h4 style="margin:14px 0 4px">${esc(L(k.goal.title))}</h4><p style="margin:0">${esc(L(k.goal.text))}</p>
+    <div class="bar"><span style="width:${Math.min(100, (done / k.goal.target) * 100)}%"></span></div>
+    <small>${t('pk.goalSmall', { a: `<b>${givenTo(k)}</b>`, b: `<b>${matchOf(k)}</b>`, g: k.goal.target })}</small>
+    <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${[10, 25, 50].map(n => `<button class="btn btn-sm ${n === 10 ? '' : 'btn-ghost'}" type="button" data-cm="give" data-n="${n}" data-id="${k.id}" ${bal >= n ? '' : 'disabled'}>${t('pt.giveBtn', { n })}</button>`).join('')}</p>
+  </article>`;
 }
 
 /* ---------- Partner scan (QR with the camera, or NFC) ---------- */
@@ -217,7 +250,10 @@ async function openScan(mode, rewardId) {
     <p class="muted">${qr || nfc ? t('scan.text') : t('scan.noCamera')}</p>
     ${qr ? '<div class="cm-cam"><video id="cm-cam" playsinline muted autoplay></video><span class="cm-frame"></span></div>' : ''}
     <p class="muted" id="cm-scan-status">${nfc ? t('scan.nfc') : ''}</p>
-    <p class="cm-demo"><small>${t('scan.demo')}</small>${CMD.partners.map(p => `<button class="btn btn-ghost btn-sm" type="button" data-cm="scan-demo" data-id="${p.id}">${esc(L(p.name))}</button>`).join('')}</p>
+    <div class="cm-demo"><small>${t('scan.demo')}</small>${CMD.packs.map(k => {
+      const ps = CMD.partners.filter(p => p.pack === k.id && (!scan.reward || scan.reward.partner === 'any' || scan.reward.partner === p.id));
+      return ps.length ? `<p><b>${esc(L(k.title))}</b> ${ps.map(p => `<button class="btn btn-ghost btn-sm" type="button" data-cm="scan-demo" data-id="${p.id}">${esc(L(p.name))}</button>`).join('')}</p>` : '';
+    }).join('')}</div>
     <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('sc.form.cancel')}</button></div>`;
   $('#dlg-community').showModal();
   if (qr) {
@@ -262,17 +298,18 @@ function onCode(raw) {
   refreshPoints();
   const until = new Date(Date.now() + CMD.voucherMinutes * 6e4).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
   $('#dlg-community-body').innerHTML = `<div class="voucher"><span class="eyebrow">${t('v.title')}</span>
-    <h2>${esc(L(reward.title))}</h2><p>${esc(L(p.name))} · ${esc(p.area)}</p>
+    <h2>${esc(L(reward.title))}</h2><p>${esc(L(p.name))} · ${esc(p.area)}<br><small>${esc(L(packById(p.pack)?.title))}</small></p>
     <div class="v-code">${code}</div><p class="muted">${t('v.valid', { m: CMD.voucherMinutes, time: until })}</p>
     <p class="minus"><b>${t('v.spent', { n: reward.cost })}</b></p>
     <div class="dialog-actions" style="justify-content:center"><button class="btn" type="button" data-close>${t('v.done')}</button></div></div>`;
   rerenderCurrent();
 }
-function give(n) {
-  if (points() < n) return;
-  CM.ledger.push({ t: Date.now(), kind: 'give', pts: n });
+function give(n, packId) {
+  const k = packById(packId);
+  if (!k || points() < n) return;
+  CM.ledger.push({ t: Date.now(), kind: 'give', pack: k.id, pts: n });
   if (!cmSave()) { CM.ledger.pop(); return; }
-  refreshPoints(); toast(t('give.ok', { n })); rerenderCurrent();
+  refreshPoints(); toast(t('give.ok', { n, g: L(k.goal.title) })); rerenderCurrent();
 }
 
 /* ---------- Events ---------- */
@@ -287,7 +324,8 @@ document.addEventListener('click', async e => {
   else if (cm === 'redeem') openScan('redeem', id);
   else if (cm === 'buy') openScan('buy');
   else if (cm === 'scan-demo') onCode('MTT1:P:' + id);
-  else if (cm === 'give') give(Number(el.dataset.n));
+  else if (cm === 'give') give(Number(el.dataset.n), id);
+  else if (cm === 'sc-filter') { scPack = id; renderSocial(); }
   else if (cm === 'reset') { if (confirm(t('pt.resetConfirm'))) { CM = { ledger: [], posts: [], likes: {} }; cmSave(); refreshPoints(); rerenderCurrent(); } }
 });
 const cmDlg = document.getElementById('dlg-community');
