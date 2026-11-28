@@ -472,6 +472,8 @@ dialog::backdrop { background: rgba(13, 60, 53, .55); }
 .route-sketch { display: block; min-height: 360px; }
 .route-sketch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
+.pr15-sticker-section { padding-bottom: 0; }
+.pr15-sticker-section + .story-section { padding-top: 18px; }
 .pr15-stickers { max-width: 720px; margin: 0; gap: 24px; }
 @media (max-width: 720px) { .pr15-stickers { gap: 12px; } }
 

@@ -531,7 +531,7 @@ function renderTrail(id) {
   </div></div>
 
   <div class="wrap">
-    ${trail.id === 'pr-15' ? `<section class="section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
+    ${trail.id === 'pr-15' ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
     ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
