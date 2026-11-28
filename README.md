@@ -49,7 +49,8 @@ The check-in camera can apply a live filter, baked into the sticker photo, when 
 ## Work in progress
 
 - Done: English interface (all texts in `i18n.js`); trail stories with chapters in `data/stories.js`: *Laurel & Lava* (PR 22) and *Between Witches and Toasts* (PR 15). To add your own trail, copy the template at the top of that file.
-- Portuguese (pt-PT) is not in the interface yet. `data/stories.js` already has the Portuguese text of both stories.
+- Done: European Portuguese (pt-PT) interface, with an EN | PT switch in the header (choice saved in the browser; the first visit follows the browser language). Stories use the `pt` text of `data/stories.js`.
+- To add another language: add one more dictionary to `I18N` in `i18n.js` with the same keys as `en`, its locale in `LOCALES`, and a `data-lang` button in the header of `index.html`. Texts of the stories go in a new key next to `en` and `pt` in `data/stories.js`.
 - Camera filters: the app keeps a plain photo for now. Face-tracked filters from the Laurel & Lava prototype are in the `laurel-lava-prototype` branch and are not merged here yet.
 
 ## To validate (mentor / IFCN)

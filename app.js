@@ -53,7 +53,7 @@ const mapsLink = s => `https://www.google.com/maps/dir/?api=1&destination=${s.la
 
 /* ---------- Story chapters (data/stories.js: window.STORIES, keyed by trail id) ---------- */
 const STORIES = window.STORIES || {};
-const EN = o => (o && typeof o === 'object' ? o.en : o) || '';
+const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   // {en, pt} text in the current language
 (function addStories() {
   for (const [trailId, story] of Object.entries(STORIES)) {
     const trail = TRAILS.find(x => x.id === trailId);
@@ -65,7 +65,7 @@ const EN = o => (o && typeof o === 'object' ? o.en : o) || '';
       const pts = qr ? [u.where] : (u.points || []);
       return { id: ch.id, n: trail.ref.replace(/\s/g, '') + '-H' + ch.n, kind: 'chapter', role: 'chapter',
         unlock: qr ? 'qr' : 'gps', pts, radius: u.radiusM || RADIUS, lat: pts[0].lat, lon: pts[0].lon,
-        km: ch.km, tier: ch.tier || 'hidden', img: ch.image?.src, name: EN(ch.title), info: ch };
+        km: ch.km, tier: ch.tier || 'hidden', img: ch.image?.src, get name() { return EN(ch.title); }, info: ch };
     });
   }
 })();
