@@ -483,6 +483,9 @@ function initTrailDetailMap(trail) {
     const detailMap = new maplibregl.Map({ container: 'trail-detail-map', attributionControl: true, style: { version: 8, sources: { streets: { type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'], tileSize: 256, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' } }, layers: [{ id: 'streets', type: 'raster', source: 'streets' }] } });
     trailDetailMap = detailMap;
     detailMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    const start = trail.stops[0];
+    const startMarker = new maplibregl.Marker({ color: '#f2c230' }).setLngLat([start.lon, start.lat]).setPopup(new maplibregl.Popup({ offset: 25 }).setText(stopName(start))).addTo(detailMap);
+    startMarker.getElement().setAttribute('aria-label', stopName(start));
     detailMap.on('load', () => {
       detailMap.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: trail.lines } } });
       detailMap.addLayer({ id: 'route-outline', type: 'line', source: 'route', paint: { 'line-color': '#fff', 'line-width': 7 } });
