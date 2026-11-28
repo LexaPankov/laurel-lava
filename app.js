@@ -72,7 +72,7 @@ const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   //
 
 // Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
 const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
-const allStops = trail => trail.stops.concat(trail.story || []);
+const allStops = trail => trail.id === 'pr-15' ? (trail.story || []) : trail.stops.concat(trail.story || []);
 const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots > TIERS[a].dots ? s.tier : a), allStops(trail)[0].tier);
 const STOPS = new Map();
 TRAILS.forEach(trail => allStops(trail).forEach(s => STOPS.set(s.id, { s, trail })));
@@ -485,7 +485,7 @@ function renderTrail(id) {
   const stops = allStops(trail), n = gotCount(trail), done = complete(trail);
   const head = trail.stops[0], last = trail.stops[trail.stops.length - 1];
   const fromTo = trail.stops.length > 1 ? t('trail.fromTo', { a: esc(stopName(head)), b: esc(stopName(last)) }) : t('trail.loop', { a: esc(stopName(head)) });
-  const regular = trail.stops, story = trail.story || [];
+  const regular = trail.id === 'pr-15' ? [] : trail.stops, story = trail.story || [];
   el.innerHTML = `
   <div class="album-hero"><div class="wrap">
     <div class="crumbs"><a href="#/trails">${t('trail.crumbs')}</a> / ${esc(trail.island)} / ${esc(trail.ref)}</div>
@@ -511,11 +511,11 @@ function renderTrail(id) {
   </div></div>
 
   <div class="wrap">
-    <section class="section">
+    ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
       <div class="cromo-grid">${regular.map(s => cromoHTML(s, trail)).join('')}</div>
-    </section>
+    </section>` : ''}
 
     ${story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
       <div class="story-copy"><span class="eyebrow">${t('story.eyebrow')}</span><h2>${t('story.title')}</h2>
