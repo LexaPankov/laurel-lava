@@ -15,7 +15,7 @@ window.MTT = window.MTT || {};
    * through their own `rules` object. */
   /* Filter ids that have a PNG in assets/<id>.png (e.g. rendered in Blender).
    * Currently supported placements: 'laurel-lamp' (headpiece). */
-  MTT.filterAssets = ['laurel-lamp']; // assets/laurel-lamp.png: laurel wreath rendered in Blender (Blender MCP)
+  MTT.filterAssets = ['laurel-lamp', 'lamp', 'firecrest', 'beef']; // PNGs in assets/, rendered in Blender (Blender MCP)
 
   MTT.defaultRules = {
     chapterPoints: 100,

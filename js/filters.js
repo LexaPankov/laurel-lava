@@ -138,14 +138,20 @@
     g.addColorStop(0, 'rgba(255,200,90,.75)'); g.addColorStop(0.35, 'rgba(255,140,40,.25)'); g.addColorStop(1, 'rgba(255,120,0,0)');
     ctx.fillStyle = g; ctx.fillRect(x - size * 4, y - size * 4, size * 8, size * 8);
     ctx.restore();
+    const fx = x + size * 1.08, fy = y - size * 0.2, fh = size * 0.75 * flick;
+    const art = assets.lamp;
+    if (art) { // Blender render; the wick sits at (0.974, 0.136) of the image
+      const w = size * 2.7, h = w * art.naturalHeight / art.naturalWidth;
+      ctx.drawImage(art, fx - w * 0.974, fy - h * 0.136, w, h);
+    } else {
     // clay bowl lamp with spout
     ctx.fillStyle = '#8a4b26';
     ctx.beginPath(); ctx.ellipse(x, y, size * 0.85, size * 0.38, 0, 0, Math.PI); ctx.fill();
     ctx.beginPath(); ctx.moveTo(x + size * 0.6, y); ctx.lineTo(x + size * 1.15, y - size * 0.18); ctx.lineTo(x + size * 0.75, y + size * 0.16); ctx.fill();
     ctx.fillStyle = '#b5683a'; ctx.beginPath(); ctx.ellipse(x, y, size * 0.85, size * 0.14, 0, 0, TAU); ctx.fill();
     ctx.fillStyle = '#3a2410'; ctx.beginPath(); ctx.ellipse(x, y, size * 0.6, size * 0.08, 0, 0, TAU); ctx.fill();
+    }
     // flame
-    const fx = x + size * 1.08, fy = y - size * 0.2, fh = size * 0.75 * flick;
     const fg = ctx.createLinearGradient(fx, fy, fx, fy - fh);
     fg.addColorStop(0, '#ff7a1a'); fg.addColorStop(0.5, '#ffc24a'); fg.addColorStop(1, '#fff6d0');
     ctx.fillStyle = fg;
@@ -172,7 +178,7 @@
           g.addColorStop(0, 'rgba(255,190,90,.7)'); g.addColorStop(1, 'rgba(255,150,50,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.cx, f.cy + f.h * 0.5, f.h * 0.8, 0, TAU); ctx.fill(); ctx.restore();
         }
-        if (!drawAsset(ctx, 'laurel-lamp', f, { width: 1.45 * s.scale, anchorY: 0.62, dy: 0.03 })) {
+        if (!drawAsset(ctx, 'laurel-lamp', f, { width: 1.45 * s.scale, anchorY: 0.62, dy: -0.01 })) {
           const h = headAnchor(s, W, H, f);
           wreath(ctx, h.x, h.y, h.rx, h.angle, t);
         }
@@ -189,6 +195,14 @@
     const flap = Math.sin(t / 40) * (Math.sin(t / 1300) > 0.6 ? 1 : 0.08);
     ctx.save(); ctx.translate(x, y - hop); ctx.scale(facing, 1);
     ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(0, hop + size * 0.5, size * 0.35, size * 0.07, 0, 0, TAU); ctx.fill();
+    const art = assets.firecrest;
+    if (art) { // Blender render, facing right, feet at the bottom edge
+      const w = size * 3.0, h = w * art.naturalHeight / art.naturalWidth;
+      const sq = 1 + (hop > 0 ? 0.04 : -0.03) * Math.sin(t / 130); // squash and stretch while hopping
+      ctx.scale(1 / sq, sq);
+      ctx.drawImage(art, -w * 0.5, size * 0.55 - h, w, h);
+      ctx.restore(); return;
+    }
     // legs
     ctx.strokeStyle = '#4a3a2a'; ctx.lineWidth = size * 0.06;
     ctx.beginPath(); ctx.moveTo(-size * 0.1, size * 0.35); ctx.lineTo(-size * 0.12, size * 0.55); ctx.moveTo(size * 0.1, size * 0.35); ctx.lineTo(size * 0.12, size * 0.55); ctx.stroke();
@@ -385,6 +399,12 @@
       const cx = len * (0.9 - i * 0.15); // first cube sits at the tip (x1)
       const mg = ctx.createLinearGradient(0, -u * 0.42, 0, u * 0.42);
       mg.addColorStop(0, '#a35a34'); mg.addColorStop(0.5, i % 2 ? '#6b2e1c' : '#7d3a22'); mg.addColorStop(1, '#3d170c');
+      if (assets.beef) {
+        ctx.save(); ctx.translate(cx, 0); ctx.rotate((i % 3 - 1) * 0.25);
+        ctx.drawImage(assets.beef, -u * 0.72, -u * 0.72, u * 1.45, u * 1.45); ctx.restore();
+        leaf(ctx, cx - u * 0.6, 0, u * 0.9, -Math.PI / 2 + (i % 2 ? 0.4 : -0.4), '#3f7a3a');
+        continue;
+      }
       ctx.fillStyle = mg; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = u * 0.3;
       ctx.beginPath(); ctx.roundRect(cx - u * 0.45, -u * 0.42, u * 0.9, u * 0.84, u * 0.22); ctx.fill(); ctx.shadowColor = 'transparent';
       ctx.strokeStyle = 'rgba(25,8,2,.7)'; ctx.lineWidth = u * 0.07;

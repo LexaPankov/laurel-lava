@@ -14,6 +14,11 @@ downloaded model (many free3d.com models are personal use only) and credit the a
 
 ## Current assets
 
-- `laurel-lamp.png`: a laurel wreath with golden berries, modelled procedurally and rendered in
-  Blender 5.3 (EEVEE, orthographic camera, transparent film) through the official Blender MCP
-  connector. Original work for this prototype; no third-party models or textures.
+All rendered in Blender 5.3 (EEVEE, transparent film) through the official Blender MCP
+connector, modelled procedurally from Python for this prototype. Original work; no third-party
+models or textures.
+
+- `laurel-lamp.png`: laurel wreath (about 180 leaves with midrib and vein shading, dark berries) for the Laurel lamp filter.
+- `lamp.png`: terracotta oil lamp; the flame is still drawn live in code at the wick (0.974, 0.136 of the image).
+- `firecrest.png`: stylised Madeira firecrest (bis-bis) for the Bis-bis filter, facing right, feet on the bottom edge.
+- `beef.png`: grilled beef cube for the espetada in the Laurel skewer filter.
