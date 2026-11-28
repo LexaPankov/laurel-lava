@@ -385,16 +385,17 @@ function renderMapStats() {
 
 function renderTrails() {
   const order = x => (x.icon ? 2 : x.island === 'Porto Santo' ? 1 : 0);
+  const recommended = new Set(['pr-22', 'ps-pr-1', 'ps-pr-2', 'ps-pr-3', 'pr-15']);
   const q = query.trim().toLowerCase();
   const list = TRAILS.filter(x => {
-    if (filter === 'recommended' && (x.icon || x.island !== 'Madeira')) return false;
+    if (filter === 'recommended' && !recommended.has(x.id)) return false;
     if (filter === 'ps' && x.island !== 'Porto Santo') return false;
     if (filter === 'mine' && !gotCount(x)) return false;
     if (q && !(x.ref + ' ' + x.name + ' ' + allStops(x).map(stopName).join(' ')).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => order(a) - order(b));
   // Larano has no PR classification; its route and story are still being prepared.
-  const showLarano = filter === 'all' && (!q || 'vereda do larano madeira'.includes(q));
+  const showLarano = (filter === 'all' || filter === 'recommended') && (!q || 'vereda do larano porto da cruz madeira'.includes(q));
   const cards = list.map(trailCard).join('') + (showLarano ? `<div class="trail-card"><span class="trail-card-body"><h3>Vereda do Larano</h3><span class="meta">Madeira · ${t('trails.unclassified')}</span><p>${t('trails.laranoPending')}</p></span></div>` : '');
   const f = id => `<button type="button" data-filter="${id}" aria-pressed="${filter === id}">${t('filter.' + id)}</button>`;
   $('#view-trails').innerHTML = `<div class="wrap">
