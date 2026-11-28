@@ -37,9 +37,9 @@ The original **Laurel & Lava** prototype (PR 22, Chão dos Louros) is kept uncha
 
 ## Work in progress
 
-- English interface with a Portuguese (pt-PT) option. The interface is still in Spanish in this version.
-- Trail stories with chapters: *Laurel & Lava* (PR 22) and *Between Witches and Toasts* (PR 15).
-- Camera filters: the team will build them with a 2D/3D tool. The app keeps a plain photo for now.
+- Done: English interface (all texts in `i18n.js`); trail stories with chapters in `data/stories.js`: *Laurel & Lava* (PR 22) and *Between Witches and Toasts* (PR 15). To add your own trail, copy the template at the top of that file.
+- Portuguese (pt-PT) is not in the interface yet. `data/stories.js` already has the Portuguese text of both stories.
+- Camera filters: the app keeps a plain photo for now. Face-tracked filters from the Laurel & Lava prototype are in the `laurel-lava-prototype` branch and are not merged here yet.
 
 ## To validate (mentor / IFCN)
 
