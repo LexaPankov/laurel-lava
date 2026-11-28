@@ -1,0 +1,115 @@
+/* Social Corner, points and "Give back to the community" (community.js). Uses the palette in styles.css. */
+
+/* Social Corner feed */
+.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; align-items: start; }
+.post { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.post-photo { position: relative; aspect-ratio: 4 / 3; background: var(--g2); }
+.post-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-tag { position: absolute; left: 12px; top: 12px; background: var(--ink); color: var(--cream); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.post-body { padding: 14px 16px 16px; }
+.post-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 6px; }
+.post-head b { font: 400 18px/1.2 var(--display); }
+.post-head small { flex-basis: 100%; font-size: 12px; font-weight: 700; opacity: .75; }
+.post-body p { margin: 0 0 8px; font-size: 14px; }
+.post .credit { display: block; font-size: 11px; opacity: .6; margin-bottom: 6px; }
+.pill-ex { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.post-actions { display: flex; gap: 8px; }
+.post-actions .is-on { background: var(--ink); color: var(--cream); }
+.post.is-care { outline: 2px solid var(--g1); }
+
+/* Composer */
+.cm-form { display: grid; gap: 14px; margin-top: 12px; }
+.cm-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.cm-form legend { font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.cm-form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.cm-form fieldset label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.cm-form select, .cm-form textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--card-line); border-radius: 10px; background: var(--paper); font: inherit; }
+.cm-form textarea { resize: vertical; min-height: 110px; }
+.cm-photo { display: flex; gap: 14px; align-items: center; }
+.cm-photo > img, .cm-photo > span { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--g1); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+.cm-photo > div { display: grid; gap: 8px; }
+.cm-photo label.btn { display: inline-flex; cursor: pointer; }
+.cm-earn { margin: 0; font-weight: 700; }
+.cm-earn b { font-size: 20px; }
+
+/* Points page */
+.me-stats .is-main { background: var(--ink); color: var(--cream); }
+.cm-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .cm-grid { grid-template-columns: 1fr; } }
+.rewards li, .history li { align-items: center; }
+.rewards li > span:first-child { display: grid; gap: 2px; flex: 1; }
+.rewards small { font-weight: 600; }
+.rewards .cost { font: 400 22px/1 var(--display); min-width: 40px; text-align: right; }
+.rewards .cost::after { content: ' pts'; font: 700 11px var(--body); }
+.cm-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.cm-buy > div { display: grid; gap: 2px; font-size: 14px; }
+.history b.plus { color: #2f6b3a; } .history b.minus, p.minus { color: #a33a22; }
+.history { max-height: 360px; overflow: auto; }
+
+/* Scan dialog and voucher */
+.cm-cam { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 1; max-width: 320px; margin: 10px auto; }
+.cm-cam video { width: 100%; height: 100%; object-fit: cover; }
+.cm-frame { position: absolute; inset: 18%; border: 3px solid var(--gold, #f3c46b); border-radius: 12px; }
+.cm-demo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cm-demo small { flex-basis: 100%; font-weight: 700; }
+.voucher { text-align: center; }
+.voucher h2 { margin: 8px 0 4px; }
+.v-code { font: 800 32px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; background: var(--ink); color: var(--cream); padding: 18px; border-radius: 14px; margin: 14px 0 8px; }
+
+/* Mobile tab bar now has five tabs */
+@media (max-width: 760px) { .tabbar { grid-template-columns: repeat(5, 1fr); } .tabbar a span { font-size: 10.5px; text-align: center; line-height: 1.1; } }
+.cm-grid > * { min-width: 0; }
+.cm-grid .rule-table td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 560px) {
+  .cm-grid .rule-table { font-size: 13px; }
+  .cm-grid .rule-table th, .cm-grid .rule-table td { padding: 9px 5px; }
+  .rewards li { flex-wrap: wrap; }
+}
+
+/* Social Corner filter and the four trails on the points page */
+.sc-chips { margin: 0 0 18px; }
+.sc-chips small { opacity: .7; font-weight: 600; margin-left: 2px; }
+.packs { margin: 26px 0 8px; }
+.packs h2 { margin: 6px 0 8px; }
+.pack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 14px 0; }
+.pack h4 { font-size: 15px; font-weight: 800; font-family: inherit; }
+.pack .bar { margin: 12px 0 6px; flex: none; }
+.pack a { font-weight: 700; }
+.pack-meta { margin: 8px 0 0; }
+.cm-demo p { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+@media (max-width: 760px) { .pack-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Social media: block in the Social Corner and the share dialog */
+.so-block { margin: 0 0 22px; }
+.so-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.so-row > b { margin-right: 4px; font-size: 13px; }
+.so-acc { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1.5px dashed var(--line-strong); }
+.so-acc small { font-weight: 500; opacity: .75; }
+.so-tag { border: 0; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.so-share { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.so-card { margin: 0; }
+.so-card img, .so-card-wait { width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; display: block; box-shadow: var(--shadow); background: var(--g1); }
+.so-card-wait { display: grid; place-items: center; font-size: 28px; }
+.so-card figcaption { font-size: 12px; margin-top: 6px; }
+.so-share textarea { width: 100%; font: inherit; font-size: 13px; }
+.so-targets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+#dlg-community:has(.so-share) { max-width: 760px; width: calc(100vw - 24px); }
+@media (max-width: 640px) { .so-share { grid-template-columns: minmax(0, 1fr); } .so-card { max-width: 240px; } }
+
+/* Comments, recommendations and tables (place chat) */
+.post-tag.is-inline { position: static; display: inline-block; margin: 14px 0 0 16px; }
+.post.is-tip { border-left: 4px solid var(--g3); }
+.tip-place { margin: 6px 0 0; font-size: 14px; }
+.cmt { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.cmt ul, .tb-msgs { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.cmt li { font-size: 14px; background: rgba(13, 60, 53, .06); border-radius: 12px; padding: 8px 12px; }
+.cmt-report { border: 0; background: none; font-size: 11px; text-decoration: underline; opacity: .6; cursor: pointer; padding: 0; float: right; }
+.cmt-form { display: flex; gap: 8px; }
+.cmt-form input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; background: var(--paper); }
+.tb-block { margin: 0 0 18px; }
+.tb-msgs { max-height: 42vh; overflow: auto; padding: 4px 2px; }
+.tb-msgs li { max-width: 85%; background: rgba(13, 60, 53, .07); border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 14px; }
+.tb-msgs li small { display: block; opacity: .75; font-size: 11px; }
+.tb-msgs li.is-me { justify-self: end; background: var(--ink); color: var(--cream); border-radius: 14px 14px 4px 14px; }
+.sc-kinds { margin-bottom: 8px; }
+.tb-block .btn { white-space: normal; text-align: left; max-width: 100%; height: auto; }

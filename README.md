@@ -46,6 +46,23 @@ The check-in camera can apply a live filter, baked into the sticker photo, when 
 - Size: `camera/` is about 23 MB (wasm about 19 MB, models about 4 MB, plus MediaPipe Apache 2.0 notes in `camera/vendor/mediapipe/README.md`). A visitor downloads about 13 MB the first time, then it is cached. Serve `.wasm`, `.mjs`, `.task` and `.tflite` with the right types (`server.cjs` already does).
 - Face tracking has only been tested with a fake camera video so far, not on real faces or phones.
 
+## Social Corner, points and giving back (branch `community-points`)
+
+Card B23 (*Gift to the Community*) in the app. Code in `community.js` and `community.css`; rules, partners, rewards and texts (EN and PT) in `data/community.js`. Saved on the device like the album (`localStorage`, key `mtt2-community`).
+
+- **Social Corner** (`#/social`): post a photo and the story of a stop you collected, or a trail-care report. Example posts use the trail photos with their credits.
+- **Points** (`#/points`): balance, how you earn, rewards at partners, the four trails with their goals, and the history. The header star now opens this page.
+- **Earn** (on top of stickers and albums): quiet-time visit +2 (weekday, or before 10:00 / after 16:00), photo +2 and story ≥ 140 characters +5 (once per stop), trail-care report +5 (once a day), buying local at a partner +5 (once a day per partner), sharing a post +1 (up to 3 a day). Social points count up to 30 a day.
+- **Spend**: choose a reward, then scan the partner's QR code or tap its NFC tag (`MTT1:P:<partner id>`); the app shows a one-time voucher valid 15 minutes. Uses `BarcodeDetector` and Web NFC where the browser has them; demo buttons otherwise.
+- **By trail**: everything is organised by the team's four trails (the *Recommended* filter): From Cliff to Glass (Vereda do Larano), Laurel & Lava (PR 22), The Other Island (PS PR 1–3) and Through the Window (PR 15). Each one has two example partners, its own reward and its own community goal (500 points each, 2,000 in all). The Social Corner can be filtered by trail.
+- **Comments**: every post has a comment thread (questions, answers, tips), with a report link. A comment of 20+ characters earns +1, up to 3 a day.
+- **Recommendations**: a third kind of post. The walker recommends a place on a trail where they have a sticker: one of the trail's partners, a café from the trail's own `biz` list, or the stop. 40+ characters earn +3, once per place. The feed filters by kind (stories, recommendations, trail care), and each trail card on the Points page links to its recommendations.
+- **Tables (talk at the place)**: collecting a sticker at a stop or scanning a partner opens that place's table for 2 hours, a group conversation for the walkers who are there. Scanning a partner when paying opens its table directly. In the demo the other messages are examples and yours stay on the device; the real version needs a server, check-in, reporting and moderation, and has no private messages.
+- **Social media**: every post (yours or an example) can be shared as a 1080 × 1350 image card (photo, trail, stop, story, sticker badge, hashtags) through the phone's share sheet (Instagram, TikTok…), downloaded with the caption copied, or sent as a link to WhatsApp, Facebook, X, Telegram, LinkedIn or email. Each trail has its own hashtag (#CliffToGlass, #LaurelAndLava, #TheOtherIsland, #ThroughTheWindow) next to #MadeiraTrailTales. The accounts to follow are proposals with no URL yet (`social` in `data/community.js`). Sticker art from the stickers team plugs in through `window.STICKER_ART[stop id]`; the photo already carries the camera filter.
+- **Give**: donate points to the goal of one of the four trails (cliff-path safety at Boca do Risco, laurel seedlings at Chão dos Louros, native plants on Pico do Castelo, levada clean-up at Ribeira da Janela). Partners add 1 point to their own trail's goal for every 10 points spent with them.
+
+To validate: every value is a proposal, and the partners are examples (no business is confirmed). A real launch needs a server for posts (with moderation), rotating partner codes and one-time vouchers.
+
 ## Work in progress
 
 - Done: English interface (all texts in `i18n.js`); trail stories with chapters in `data/stories.js`: *Laurel & Lava* (PR 22) and *Between Witches and Toasts* (PR 15). To add your own trail, copy the template at the top of that file.
