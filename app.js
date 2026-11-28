@@ -51,24 +51,27 @@ function toast(msg) {
 }
 const mapsLink = s => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}`;
 
-/* ---------- Story chapters of PR 15 (Of Witches and Toasts) ---------- */
-(function addStory() {
-  const trail = TRAILS.find(x => x.id === 'pr-15');
-  if (!trail) return;
-  const line = trail.lines.reduce((a, b) => (b.length > a.length ? b : a));
-  const mid = line[Math.floor(line.length * 0.45)];
-  const end = trail.stops[trail.stops.length - 1];
-  // Name, text and note of each chapter: story.<key>.* in i18n.js
-  trail.story = [
-    { id: 'pr-15-h1', n: 'PR15-H1', key: 'h1', kind: 'chapter', role: 'chapter', unlock: 'gps',
-      lat: mid[1], lon: mid[0], km: Math.round(trail.km * 4.5) / 10, tier: 'hidden', img: 'img/brujas.jpg' },
-    { id: 'pr-15-h2', n: 'PR15-H2', key: 'h2', kind: 'chapter', role: 'chapter', unlock: 'qr',
-      lat: end.lat, lon: end.lon, km: end.km, tier: 'hidden', img: 'img/baco.jpg' },
-  ];
+/* ---------- Story chapters (data/stories.js: window.STORIES, keyed by trail id) ---------- */
+const STORIES = window.STORIES || {};
+const EN = o => (o && typeof o === 'object' ? o.en : o) || '';
+(function addStories() {
+  for (const [trailId, story] of Object.entries(STORIES)) {
+    const trail = TRAILS.find(x => x.id === trailId);
+    if (!trail || !story.chapters) continue;
+    trail.storyInfo = story;
+    trail.story = story.chapters.map(ch => {
+      const u = ch.unlock || {};
+      const qr = u.type === 'qr';
+      const pts = qr ? [u.where] : (u.points || []);
+      return { id: ch.id, n: trail.ref.replace(/\s/g, '') + '-H' + ch.n, kind: 'chapter', role: 'chapter',
+        unlock: qr ? 'qr' : 'gps', pts, radius: u.radiusM || RADIUS, lat: pts[0].lat, lon: pts[0].lon,
+        km: ch.km, tier: ch.tier || 'hidden', img: ch.image?.src, name: EN(ch.title), info: ch };
+    });
+  }
 })();
 
-// Display name of a stop. Story chapters and stops without a real name (auto = [key, arg]) follow the language.
-const stopName = s => (s.key ? t(`story.${s.key}.name`) : s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
+// Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
+const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
 const allStops = trail => trail.stops.concat(trail.story || []);
 const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots > TIERS[a].dots ? s.tier : a), allStops(trail)[0].tier);
 const STOPS = new Map();
@@ -177,11 +180,11 @@ function cromoHTML(s, trail, { tag = 'button' } = {}) {
   const name = stopName(s);
   const art = entry?.photo
     ? `<img src="${entry.photo}" alt="${esc(t('photoAlt', { name }))}"><span class="stamp">${esc(t('stamp'))}<br>${esc(fmtDate(entry.t))}</span>`
-    : isStory ? `<img src="${s.img}" alt="">` : emblem(s.kind);
+    : isStory && s.img ? `<img src="${s.img}" alt="">` : emblem(s.kind);
   const attrs = tag === 'button' ? `type="button" data-cromo="${s.id}" aria-label="${esc(name)}, ${esc(t(entry ? 'owned' : 'notOwned'))}"` : '';
   return `<${tag} class="cromo ${entry ? 'is-owned' : 'is-empty'} ${isStory ? 'is-story' : ''}" data-tier="${s.tier}" ${attrs}>
     <span class="cromo-top"><span>${esc(trail.island === 'Porto Santo' ? 'PS · ' + trail.ref : trail.ref)}</span><span>${esc(t('no', { n: s.n }))}</span></span>
-    <span class="cromo-art">${art}${!entry ? `<span class="km">${t('km', { n: fmtNum(s.km) })}</span>` : ''}</span>
+    <span class="cromo-art">${art}${!entry && s.km != null ? `<span class="km">${t('km', { n: fmtNum(s.km) })}</span>` : ''}</span>
     <span class="cromo-body">
       <span class="cromo-kind">${esc(kindLabel(s.kind))}</span>
       <span class="cromo-name">${esc(name)}</span>
@@ -422,6 +425,49 @@ function alternatives(trail, n = 3) {
     .sort((p, q) => p.d - q.d).slice(0, n);
 }
 
+/* ---------- Story section of the trail detail ---------- */
+function storyHTML(trail) {
+  const st = trail.storyInfo, ch = trail.story;
+  const p = (o, extra = '') => o ? `<p ${extra}>${esc(EN(o))}</p>` : '';
+  const list = (arr, fn) => arr?.length ? `<ul>${arr.map(fn).join('')}</ul>` : '';
+  const card = (title, body) => `<div class="info-card story-card"><h3>${title}</h3>${body}</div>`;
+  const chapter = s => {
+    const c = s.info, u = c.unlock || {}, owned = got(s.id);
+    const how = u.type === 'qr'
+      ? t('sv.unlockQr')
+      : t('sv.unlockGps', { r: s.radius }) + (s.pts.length > 1 ? ' ' + t('sv.nearest') : '');
+    const pts = s.pts.map(x => `<li><span>${esc(EN(x.label))}</span><small>${t(x.status === 'confirmed' ? 'sv.confirmed' : 'sv.estimate')}</small></li>`).join('');
+    return `<div class="info-card story-card">
+      <span class="eyebrow">${t('sv.chapter', { n: c.n })}${c.offTrail ? ' · ' + t('sv.offTrail') : ''}</span>
+      <h3>${esc(EN(c.title))}</h3>
+      ${p(c.place, 'class="muted" style="margin-top:0"')}
+      ${p(c.story)}
+      ${c.quote ? `<blockquote class="story-quote">${esc(EN(c.quote))}</blockquote>` : ''}
+      ${c.notice ? `<div class="notice">${esc(EN(c.notice))}</div>` : ''}
+      ${c.source ? `<p class="muted" style="font-size:13px">${t('sv.source')}: ${esc(EN(c.source))}</p>` : ''}
+      <p><b>${t('sv.unlock')}</b> ${esc(how)}</p>
+      <ul>${pts}</ul>
+      ${c.filter ? `<p class="muted" style="font-size:13px">${t('sv.filter')}: ${esc(EN(c.filter))}</p>` : ''}
+      <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:0"><b>${owned ? t('yoursTick') : t('sv.goThere')}</b>
+        <button class="btn btn-ghost btn-sm" type="button" data-cromo="${s.id}">${t('sv.open')}</button></p>
+    </div>`;
+  };
+  return `<section class="section story-section">
+    <div class="info-card story-card"><span class="eyebrow">${t('story.eyebrow')} · ${esc(EN(st.character))}</span>
+      <h2>${esc(EN(st.title))}</h2>${p(st.summary)}${p(st.intro)}${p(st.connection)}${p(st.evidence, 'class="muted" style="font-size:13px"')}</div>
+    <div class="story-grid">
+      ${st.facts?.length ? card(t('sv.facts'), list(st.facts, f => `<li><b>${esc(EN(f.value))}</b><span>${esc(EN(f.label))}</span></li>`)) : ''}
+      ${st.whyAlternative ? card(t('sv.why'), p(st.whyAlternative)) : ''}
+      ${st.safety?.length ? card(t('sv.safety'), list(st.safety, x => `<li><span>${esc(EN(x))}</span></li>`)) : ''}
+      ${st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
+    </div>
+    ${p(st.pointsNote, 'class="muted" style="font-size:13px"')}
+    <h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2>
+    <div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div>
+    <div class="story-grid">${ch.map(chapter).join('')}</div>
+  </section>`;
+}
+
 function renderTrail(id) {
   const trail = trailById(id);
   const el = $('#view-trail');
@@ -456,7 +502,7 @@ function renderTrail(id) {
       <div class="cromo-grid">${regular.map(s => cromoHTML(s, trail)).join('')}</div>
     </section>
 
-    ${story.length ? `<section class="section"><div class="story">
+    ${story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
       <div class="story-copy"><span class="eyebrow">${t('story.eyebrow')}</span><h2>${t('story.title')}</h2>
         <p>${t('story.text')}</p>
         <p class="muted" style="font-size:13px">${t('story.note')}</p></div>
@@ -562,15 +608,15 @@ function openCromo(id) {
       <button class="dialog-close" type="button" data-close aria-label="${esc(t('close'))}">×</button></div>
     <div class="cromo-detail">${cromoHTML(s, trail, { tag: 'div' })}
       <div>
-        ${s.key ? `<p style="margin-top:0">${esc(t(`story.${s.key}.text`))}</p>` : ''}
+        ${s.info ? `<p style="margin-top:0">${esc(EN(s.info.story))}</p>` : ''}
         <ul class="facts">
           <li>${t('f.type')} <b>${esc(kindLabel(s.kind))}</b></li>
-          <li>${t('f.point')} <b>${t('km', { n: fmtNum(s.km) })}</b></li>
+          ${s.km != null ? `<li>${t('f.point')} <b>${t('km', { n: fmtNum(s.km) })}</b></li>` : ''}
           <li>${t('f.rarity')} <b>${tierLabel(s.tier)} · ${t('pts', { n: TIERS[s.tier].pts })}</b></li>
           <li>${t('f.status')} <b>${entry ? esc(t('f.collected', { date: fmtDate(entry.t) })) + (entry.demo ? t('f.demo') : '') : t('f.todo')}</b></li>
           ${s.ele ? `<li>${t('f.altitude')} <b>${esc(s.ele)} m</b></li>` : ''}
         </ul>
-        ${s.key ? `<p class="muted" style="font-size:13px">${esc(t(`story.${s.key}.note`))}</p>` : ''}
+        ${s.info?.notice ? `<p class="muted" style="font-size:13px">${esc(EN(s.info.notice))}</p>` : ''}
         ${!entry && resting ? restNotice() : ''}
       </div>
     </div>
@@ -626,8 +672,8 @@ async function startCollect(onlyId) {
   const here = [pos.lon, pos.lat];
   const slack = Math.min(pos.acc, 50);
   const ranked = [...STOPS.values()].filter(({ s }) => s.unlock !== 'qr' && (!onlyId || s.id === onlyId))
-    .map(e => ({ ...e, d: dist(here, [e.s.lon, e.s.lat]) })).sort((a, b) => a.d - b.d);
-  const near = ranked.filter(e => e.d <= RADIUS + slack);
+    .map(e => ({ ...e, d: Math.min(...(e.s.pts || [e.s]).map(p => dist(here, [p.lon, p.lat]))) })).sort((a, b) => a.d - b.d);
+  const near = ranked.filter(e => e.d <= (e.s.radius || RADIUS) + slack);
   if (!near.length) {
     const n = ranked[0];
     openCollect(head(t(onlyId ? 'find.notThere' : 'find.none')) +

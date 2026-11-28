@@ -97,15 +97,13 @@ const I18N = {
 
     // Story of PR 15
     'story.eyebrow': 'Trail story',
-    'story.title': 'Of Witches and Toasts',
-    'story.text': 'Two chapters with a camera filter. The first appears at a safe spot on the trail; the second, in a village tavern when you finish the walk.',
-    'story.note': 'The images are concept illustrations, not the final filters. The place of the first chapter and the tavern are still to be confirmed.',
-    'story.h1.name': 'The Witches’ Crossroads',
-    'story.h1.text': 'Violet mist, a witch behind you and the shadow of a lobisomem, the island’s werewolf. Inspired by the stories once told at the crossroads of Ribeira da Janela.',
-    'story.h1.note': 'Provisional location: a safe spot on the trail still has to be chosen. The experience takes place in daylight.',
-    'story.h2.name': 'The Toast of Bacchus',
-    'story.h2.text': 'A crown of grapes and vine leaves to celebrate the end of the walk in a village tavern. Bacchus is a creative device, not a local legend.',
-    'story.h2.note': 'Unlocked with the QR code of a participating tavern (to be confirmed). There will be an alcohol-free option with the same experience.',
+    'sv.facts': 'Facts', 'sv.why': 'Why this trail', 'sv.safety': 'Safety notes', 'sv.sources': 'Sources',
+    'sv.chapters': 'Chapters', 'sv.chapter': 'Chapter {n}', 'sv.offTrail': 'Off the trail',
+    'sv.source': 'Source', 'sv.unlock': 'How it unlocks:',
+    'sv.unlockGps': 'GPS, within {r} m of the spot.', 'sv.nearest': 'The nearest point counts.',
+    'sv.unlockQr': 'QR code (no GPS check).',
+    'sv.confirmed': 'Confirmed position', 'sv.estimate': 'Provisional estimate, not for navigation',
+    'sv.filter': 'Filter (to be built)', 'sv.goThere': 'Go to this spot to open the camera', 'sv.open': 'Open sticker',
 
     // Common pieces
     'close': 'Close',
