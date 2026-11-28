@@ -100,7 +100,7 @@ const I18N = {
     // Story of PR 15
     'story.eyebrow': 'Trail story',
     'sv.facts': 'Facts', 'sv.why': 'Why this trail', 'sv.safety': 'Safety notes', 'sv.sources': 'Sources',
-    'sv.chapters': 'Chapters', 'sv.chapter': 'Chapter {n}', 'sv.offTrail': 'Off the trail',
+    'sv.chapters': 'Stickers', 'sv.chapter': 'Sticker {n}', 'sv.offTrail': 'Off the trail',
     'sv.source': 'Source', 'sv.unlock': 'How it unlocks:',
     'sv.unlockGps': 'GPS, within {r} m of the spot.', 'sv.nearest': 'The nearest point counts.',
     'sv.unlockQr': 'QR code (no GPS check).',
@@ -405,7 +405,7 @@ const I18N = {
     // Story of PR 15
     'story.eyebrow': 'História do percurso',
     'sv.facts': 'Factos', 'sv.why': 'Porquê este percurso', 'sv.safety': 'Notas de segurança', 'sv.sources': 'Fontes',
-    'sv.chapters': 'Capítulos', 'sv.chapter': 'Capítulo {n}', 'sv.offTrail': 'Fora do percurso',
+    'sv.chapters': 'Cromos', 'sv.chapter': 'Cromo {n}', 'sv.offTrail': 'Fora do percurso',
     'sv.source': 'Fonte', 'sv.unlock': 'Como se desbloqueia:',
     'sv.unlockGps': 'GPS, a menos de {r} m do local.', 'sv.nearest': 'Conta o ponto mais próximo.',
     'sv.unlockQr': 'Código QR (sem verificação por GPS).',
