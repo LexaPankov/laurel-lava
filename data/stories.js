@@ -108,6 +108,7 @@ window.STORIES = {
     chapters: [
       {
         id: 'pr-22-h1', n: 1,
+        image: { src: 'img/chaos do lorus/The Plateau of Laures.jpeg' },
         title: { en: 'The Plateau of Laurels', pt: 'O Planalto dos Louros' },
         place: { en: 'Chão dos Louros forest park — start of PR 22', pt: 'Parque florestal do Chão dos Louros — início do PR 22' },
         story: {
@@ -132,6 +133,7 @@ window.STORIES = {
       },
       {
         id: 'pr-22-h2', n: 2,
+        image: { src: 'img/chaos do lorus/Madeira Mahogany.jpeg' },
         title: { en: 'Madeira Mahogany', pt: 'Mogno da Madeira' },
         place: { en: 'The laurel loop, inner forest', pt: 'O percurso dos louros, interior da floresta' },
         story: {
@@ -156,6 +158,7 @@ window.STORIES = {
       },
       {
         id: 'pr-22-h3', n: 3,
+        image: { src: 'img/chaos do lorus/Where the Pilgrims Rest.jpeg' },
         title: { en: 'Where the Pilgrims Rest', pt: 'Onde os Romeiros Descansam' },
         place: { en: 'Natural viewpoint over the São Vicente valley', pt: 'Miradouro natural sobre o vale de São Vicente' },
         story: {
@@ -180,6 +183,7 @@ window.STORIES = {
       },
       {
         id: 'pr-22-h4', n: 4,
+        image: { src: 'img/chaos do lorus/890000Yerars of Lava.jpeg' },
         title: { en: '890,000 Years of Lava', pt: '890 000 Anos de Lava' },
         place: { en: 'São Vicente: caves and the chapel on the rock', pt: 'São Vicente: grutas e a capela sobre a rocha' },
         story: {
@@ -211,6 +215,7 @@ window.STORIES = {
       },
       {
         id: 'pr-22-h5', n: 5,
+        image: { src: 'img/chaos do lorus/The laurel table.jpeg' },
         title: { en: 'The Laurel Table', pt: 'A Mesa do Louro' },
         place: { en: 'São Vicente village', pt: 'Vila de São Vicente' },
         story: {
