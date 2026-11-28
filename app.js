@@ -72,14 +72,18 @@ const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   //
 
 // Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
 const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
-const storyLayout = trail => ['pr-15', 'pr-22'].includes(trail.id);
-const allStops = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
+const storyLayout = trail => ['pr-15', 'pr-22', 'larano'].includes(trail.id);
+// Off-trail chapters (a village, a cave far from the path) live in the Places tab, not in the trail's own album.
+const isPlace = s => !!s.info?.offTrail;
+const everyStop = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
+const allStops = trail => storyLayout(trail) ? (trail.story || []).filter(s => !isPlace(s)) : everyStop(trail);
+const placesOf = trail => (trail.story || []).filter(isPlace);
 const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots > TIERS[a].dots ? s.tier : a), allStops(trail)[0].tier);
 const STOPS = new Map();
-TRAILS.forEach(trail => allStops(trail).forEach(s => STOPS.set(s.id, { s, trail })));
+TRAILS.forEach(trail => everyStop(trail).forEach(s => STOPS.set(s.id, { s, trail })));
 // Keep previously collected PR 22 stop stickers and their points accessible in the album.
-TRAILS.filter(trail => trail.id === 'pr-22').forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
-const TOTAL = [...STOPS.keys()].filter(id => id !== 'pr-22-01').length;
+TRAILS.filter(trail => ['pr-22', 'larano'].includes(trail.id)).forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
+const TOTAL = TRAILS.reduce((sum, trail) => sum + allStops(trail).length, 0);
 const trailById = id => TRAILS.find(x => x.id === id);
 
 /* ---------- Album (saved on this device) ---------- */
@@ -165,7 +169,7 @@ function sketchSVG(trail, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g
     const r = i * Math.max(w, h) / 11;
     contours += `<path d="M${cx - r} ${cy}C${cx - r} ${cy - r * .8} ${cx + r * .7} ${cy - r * .9} ${cx + r} ${cy - r * .1}S${cx + r * .2} ${cy + r * .9} ${cx - r * .3} ${cy + r * .7}S${cx - r} ${cy + r * .3} ${cx - r} ${cy}Z" fill="none" stroke="${C.ink}" stroke-opacity=".09" stroke-width="1.2"/>`;
   }
-  const stops = allStops(trail).filter(s => !s.info?.offTrail && (s.unlock !== 'qr' || storyLayout(trail)));
+  const stops = allStops(trail).filter(s => !s.info?.offTrail && !s.info?.outsideMappedSection && (s.unlock !== 'qr' || storyLayout(trail)));
   const marks = stops.map(s => {
     const [x, y] = X([s.lon, s.lat]);
     const on = got(s.id);
@@ -225,11 +229,29 @@ function geoTrails() {
 }
 function geoStops() {
   const f = [];
-  TRAILS.forEach(trail => allStops(trail).forEach(s => {
+  TRAILS.forEach(trail => everyStop(trail).forEach(s => {
     if (s.unlock === 'qr' && !storyLayout(trail)) return;
-    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
+    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id, place: isPlace(s) }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
   return { type: 'FeatureCollection', features: f };
+}
+
+const PIN = { trail: '#a8e6a1', place: '#1e78ff' };
+// Draws a teardrop pin (point down) on a canvas: 28x38 CSS px, drawn at 2x
+function pinImage(fill, dot) {
+  const W = 56, H = 76, r = 24, cx = W / 2, cy = r + 4;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const a = Math.acos(r / (H - 3 - cy));   // angle of the tangent points on the head circle, measured from straight down
+  g.beginPath();
+  g.moveTo(cx, H - 3);
+  g.arc(cx, cy, r, Math.PI / 2 + a, Math.PI / 2 - a + 2 * Math.PI, false);
+  g.closePath();
+  g.fillStyle = fill; g.fill();
+  g.lineWidth = 4; g.strokeStyle = C.ink; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 8, 0, 2 * Math.PI); g.fillStyle = dot; g.fill();
+  g.lineWidth = 2.5; g.strokeStyle = C.ink; g.stroke();
+  return g.getImageData(0, 0, W, H);
 }
 
 async function initMap() {
@@ -272,11 +294,16 @@ async function initMap() {
       'circle-color': C.ink, 'circle-opacity': 0.08, 'circle-stroke-color': C.ink, 'circle-stroke-opacity': 0.25, 'circle-stroke-width': 1,
       // radius of RADIUS metres at Madeira's latitude
       'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 10, RADIUS * 1024 / 65826, 20, RADIUS * 1048576 / 65826] } });
-    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: 9.5, paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 9.5, 2.5, 12, 5, 15, 8],
-      'circle-color': ['case', ['get', 'got'], C.ink, C.cream],
-      'circle-stroke-color': ['case', ['get', 'got'], C.cream, C.ink],
-      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9.5, 1.2, 13, 2.2] } });
+    // Inverted teardrop pins: fluorescent green = trail stickers, blue = village/place stickers.
+    // The centre dot is cream until the sticker is collected, then dark.
+    for (const [kind, fill] of [['trail', PIN.trail], ['place', PIN.place]]) {
+      for (const done of [false, true]) map.addImage(`pin-${kind}-${done ? 'got' : 'new'}`, pinImage(fill, done ? C.ink : C.cream), { pixelRatio: 2 });
+    }
+    map.addLayer({ id: 'stops', type: 'symbol', source: 'stops', minzoom: 9.5, layout: {
+      'icon-image': ['concat', 'pin-', ['case', ['get', 'place'], 'place', 'trail'], '-', ['case', ['get', 'got'], 'got', 'new']],
+      'icon-anchor': 'bottom',
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 9.5, 0.5, 12, 0.75, 15, 1],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     map.addLayer({ id: 'trail-labels', type: 'symbol', source: 'trails', minzoom: 11, layout: {
       'symbol-placement': 'line', 'text-field': ['get', 'ref'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'symbol-spacing': 320 },
       paint: { 'text-color': C.ink, 'text-halo-color': C.cream, 'text-halo-width': 2.2 } });
@@ -353,7 +380,7 @@ function restNotice() {
 }
 
 /* ---------- Views ---------- */
-const views = ['map', 'trails', 'trail', 'album', 'how', 'social', 'points'];
+const views = ['map', 'trails', 'trail', 'places', 'album', 'how', 'social', 'points'];
 let filter = 'recommended', query = '';
 const hashParts = () => location.hash.replace(/^#\/?/, '').split('/');
 
@@ -377,6 +404,7 @@ function route() {
     window.scrollTo(0, 0);
     if (view === 'trails') renderTrails();
     if (view === 'trail') renderTrail(arg);
+    if (view === 'places') renderPlaces();
     if (view === 'album') renderAlbum();
     if (view === 'how') renderHow();
     if (view === 'social' && typeof renderSocial === 'function') renderSocial();   // community.js
@@ -496,7 +524,7 @@ function initTrailDetailMap(trail) {
       detailMap.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: trail.lines } } });
       detailMap.addLayer({ id: 'route-outline', type: 'line', source: 'route', paint: { 'line-color': '#fff', 'line-width': 7 } });
       detailMap.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': '#164e3e', 'line-width': 4 } });
-      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).filter(s => !s.info?.offTrail).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
+      detailMap.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).filter(s => !s.info?.offTrail && !s.info?.outsideMappedSection).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
       detailMap.addLayer({ id: 'sticker-points', type: 'circle', source: 'sticker-points', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#164e3e', 'circle-stroke-width': 3 } });
       detailMap.fitBounds(trailBounds(trail), { padding: 45, maxZoom: 15, duration: 0 });
     });
@@ -511,16 +539,16 @@ function renderTrail(id) {
   const stops = allStops(trail), n = gotCount(trail), done = complete(trail);
   const head = trail.stops[0], last = trail.stops[trail.stops.length - 1];
   const fromTo = trail.stops.length > 1 ? t('trail.fromTo', { a: esc(stopName(head)), b: esc(stopName(last)) }) : t('trail.loop', { a: esc(stopName(head)) });
-  const regular = storyLayout(trail) ? [] : trail.stops, story = trail.story || [];
+  const regular = storyLayout(trail) ? [] : trail.stops, story = storyLayout(trail) ? allStops(trail) : (trail.story || []), places = placesOf(trail);
   el.innerHTML = `
   <div class="album-hero"><div class="wrap">
     <div class="crumbs"><a href="#/trails">${t('trail.crumbs')}</a> / ${esc(trail.island)} / ${esc(trail.ref)}</div>
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
-        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>${trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
+        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${trail.id === 'larano' ? esc(EN({ en: 'Duration (full walk)', pt: 'Duração (percurso completo)' })) : t('quick.duration')}</span><strong>${trail.id === 'larano' ? '4 h' : trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
-        ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
+        ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warningShort')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
         ${trail.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(trail))}<span>${esc(t('tierDesc.' + bestTier(trail)))}</span></div>`}
         ${trail.accessNo ? `<div class="notice">${t('trail.closed')}</div>` : ''}
@@ -537,7 +565,7 @@ function renderTrail(id) {
   </div></div>
 
   <div class="wrap">
-    ${storyLayout(trail) ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
+    ${storyLayout(trail) ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div>${places.length ? `<div class="notice"><span>${t('places.onTrail', { n: places.length })} <a href="#/places">${t('places.open')}</a></span></div>` : ''}</section>` : ''}
     ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
@@ -558,6 +586,7 @@ function renderTrail(id) {
 
     <section class="section"><div class="info-grid">
       <div class="info-card"><h3>${t('info.before')}</h3><ul>
+        ${trail.unclassified ? `<li><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></li><li><span>${t('larano.routeInfo')}</span></li>` : ''}
         ${trail.fee ? `<li><span>${t('info.fee')}</span>${trail.tickets ? `<a href="${esc(trail.tickets)}" target="_blank" rel="noopener">${t('info.pay')}</a>` : ''}</li>` : ''}
         <li><span>${t(trail.unclassified ? 'larano.check' : 'info.check')}</span></li>
         ${trail.web ? `<li><a href="${esc(trail.web)}" target="_blank" rel="noopener">${t('info.sheet')}</a></li>` : ''}
@@ -577,10 +606,40 @@ function renderTrail(id) {
   if (storyLayout(trail)) initTrailDetailMap(trail);
 }
 
+/* ---------- Places: off-trail sites worth a visit, each with its own sticker ---------- */
+function renderPlaces() {
+  const items = TRAILS.flatMap(trail => placesOf(trail).map(s => ({ s, trail })));
+  const card = ({ s, trail }) => {
+    const c = s.info, owned = got(s.id);
+    const start = trail.stops[0];
+    const near = start ? fmtM(dist([s.lon, s.lat], [start.lon, start.lat])) : '';
+    const spots = s.pts.map(x => `<li><span>${esc(EN(x.label))}</span><a href="${mapsLink(x)}" target="_blank" rel="noopener">${t('places.directions')}</a></li>`).join('');
+    return `<article class="place">
+      <div class="place-sticker">${cromoHTML(s, trail)}</div>
+      <div class="info-card place-card">
+        <span class="eyebrow">${t('places.near', { ref: esc(trail.ref), name: esc(EN(trail.storyInfo.title)) })}${near ? ' · ' + t('places.away', { d: near }) : ''}</span>
+        <h3>${esc(EN(c.title))}</h3>
+        ${c.place ? `<p class="muted" style="margin-top:0">${esc(EN(c.place))}</p>` : ''}
+        <p>${esc(EN(c.story))}</p>
+        ${c.notice ? `<div class="notice">${esc(EN(c.notice))}</div>` : ''}
+        ${c.source ? `<p class="muted" style="font-size:13px">${t('sv.source')}: ${esc(EN(c.source))}</p>` : ''}
+        <ul>${spots}</ul>
+        <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:0"><b>${owned ? t('yoursTick') : t('sv.unlockGps', { r: s.radius })}</b>
+          <a class="btn btn-ghost btn-sm" href="#/trail/${trail.id}">${t('places.seeTrail')}</a></p>
+      </div>
+    </article>`;
+  };
+  $('#view-places').innerHTML = `<div class="wrap">
+    <div class="page-head"><span class="eyebrow">${t('places.eyebrow')}</span><h1>${t('places.title')}</h1>
+      <p class="lead">${t('places.lead')}</p></div>
+    <section class="section" style="padding-top:0">${items.length ? items.map(card).join('') : `<p>${t('places.empty')}</p>`}</section>
+  </div>`;
+}
+
 function renderAlbum() {
   const ids = Object.keys(album.stops).filter(id => STOPS.has(id));
   const secret = ids.filter(id => STOPS.get(id).s.tier === 'secret').length;
-  const groups = TRAILS.filter(x => gotCount(x) || (x.id === 'pr-22' && x.stops.some(s => got(s.id))));
+  const groups = TRAILS.filter(x => everyStop(x).some(s => got(s.id)) || (x.id === 'pr-22' && x.stops.some(s => got(s.id))));
   const recs = TRAILS.filter(x => !x.icon && x.island === 'Madeira').slice(0, 3);
   const goal = 500, pts = points();
   $('#view-album').innerHTML = `<div class="wrap">
@@ -598,7 +657,7 @@ function renderAlbum() {
       <div class="bar"><span style="width:${Math.min(100, (pts / goal) * 100)}%"></span></div>
       <small>${t('goal.small', { score: `<b>${pts} / ${goal}</b>` })}</small></div>
     ${groups.length ? groups.map(trail => `<div class="me-group"><h3>${badge(trail)} ${esc(trail.name)} <a href="#/trail/${trail.id}">${t('album.see', { n: gotCount(trail), m: allStops(trail).length })}</a></h3>
-      <div class="cromo-grid">${[...allStops(trail), ...(trail.id === 'pr-22' ? trail.stops : [])].filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
+      <div class="cromo-grid">${[...everyStop(trail), ...(trail.id === 'pr-22' ? trail.stops : [])].filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
       : `<div class="empty-state"><h2 style="font-size:26px;margin-bottom:8px">${t('album.empty')}</h2>
         <p>${t('album.start', { links: recs.map(x => `<a href="#/trail/${x.id}">${esc(x.ref)} ${esc(x.name)}</a>`).join(' · ') })}</p>
         <p class="muted">${t('album.try')}</p></div>`}
@@ -704,7 +763,7 @@ function locate() {
   });
 }
 function demoBox() {
-  const opts = TRAILS.map(trail => `<optgroup label="${esc(trail.ref)} · ${esc(trail.name)}">${allStops(trail).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(stopName(s))} (${tierLabel(s.tier)})</option>`).join('')}</optgroup>`).join('');
+  const opts = TRAILS.map(trail => `<optgroup label="${esc(trail.ref)} · ${esc(trail.name)}">${everyStop(trail).filter(s => !got(s.id)).map(s => `<option value="${s.id}">${esc(stopName(s))} (${tierLabel(s.tier)})</option>`).join('')}</optgroup>`).join('');
   return `<div class="demo-box"><b>${t('demo.title')}</b><p>${t('demo.text')}</p>
     <label class="sr-only" for="demo-stop">${t('demo.label')}</label><select id="demo-stop">${opts}</select>
     <button class="btn btn-sm" type="button" data-demo-select>${t('demo.btn')}</button></div>`;
@@ -946,6 +1005,7 @@ function saveCromo() {
 function rerenderCurrent() {
   const [name, arg] = hashParts();
   if (name === 'trail') renderTrail(arg);
+  if (name === 'places') renderPlaces();
   if (name === 'album') renderAlbum();
   if (name === 'trails') renderTrails();
   if (name === 'how') renderHow();

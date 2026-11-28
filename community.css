@@ -56,8 +56,8 @@
 .voucher h2 { margin: 8px 0 4px; }
 .v-code { font: 800 32px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; background: var(--ink); color: var(--cream); padding: 18px; border-radius: 14px; margin: 14px 0 8px; }
 
-/* Mobile tab bar now has five tabs */
-@media (max-width: 760px) { .tabbar { grid-template-columns: repeat(5, 1fr); } .tabbar a span { font-size: 10.5px; text-align: center; line-height: 1.1; } }
+/* Mobile tab bar now has six tabs */
+@media (max-width: 760px) { .tabbar { grid-template-columns: repeat(6, 1fr); } .tabbar a span { font-size: 10.5px; text-align: center; line-height: 1.1; } }
 .cm-grid > * { min-width: 0; }
 .cm-grid .rule-table td:nth-child(2) { white-space: nowrap; }
 @media (max-width: 560px) {
@@ -113,3 +113,8 @@
 .tb-msgs li.is-me { justify-self: end; background: var(--ink); color: var(--cream); border-radius: 14px 14px 4px 14px; }
 .sc-kinds { margin-bottom: 8px; }
 .tb-block .btn { white-space: normal; text-align: left; max-width: 100%; height: auto; }
+
+/* Places tab */
+.place { display: grid; grid-template-columns: minmax(160px, 220px) 1fr; gap: 24px; align-items: start; margin-bottom: 28px; }
+.place-card .eyebrow { display: block; }
+@media (max-width: 600px) { .place { grid-template-columns: 1fr; } .place-sticker { max-width: 220px; margin: 0 auto; width: 100%; } }
