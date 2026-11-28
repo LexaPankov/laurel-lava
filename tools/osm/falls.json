@@ -1,0 +1,684 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T09:49:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 333732579,
+  "lat": 32.7656440,
+  "lon": -17.1251314,
+  "tags": {
+    "image": "https://photos.app.goo.gl/VqEUZT3HeGHQPD9R7",
+    "name": "25 Fontes",
+    "tourism": "attraction",
+    "url": "https://youtu.be/eW9cAg-o8Rs?t=373",
+    "waterway": "waterfall",
+    "wikidata": "Q4632165"
+  }
+},
+{
+  "type": "node",
+  "id": 338773248,
+  "lat": 32.7523415,
+  "lon": -17.0350012,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 404556848,
+  "lat": 32.7602650,
+  "lon": -17.1229406,
+  "tags": {
+    "name": "Risco",
+    "tourism": "attraction",
+    "waterway": "waterfall",
+    "wikidata": "Q17029494"
+  }
+},
+{
+  "type": "node",
+  "id": 905143648,
+  "lat": 32.7585990,
+  "lon": -17.1224747,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 949538847,
+  "lat": 32.7599710,
+  "lon": -17.1217765,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1401140952,
+  "lat": 32.7556824,
+  "lon": -17.0535429,
+  "tags": {
+    "note": "small waterfall, drain from here on aside way",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1521657390,
+  "lat": 32.7526731,
+  "lon": -17.2229764,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1577459497,
+  "lat": 32.7521830,
+  "lon": -17.0413795,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1577459510,
+  "lat": 32.7601844,
+  "lon": -17.0492021,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1741074063,
+  "lat": 32.7569244,
+  "lon": -17.1117926,
+  "tags": {
+    "name": "Lagoa do Lajeado",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 1976414283,
+  "lat": 32.7611312,
+  "lon": -17.1359424,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2037260411,
+  "lat": 32.7647401,
+  "lon": -17.1237969,
+  "tags": {
+    "note": "removed fake name",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2319315497,
+  "lat": 32.7744500,
+  "lon": -16.9354954,
+  "tags": {
+    "ft_link": "www.freietonne.de?edit=10084",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2326741540,
+  "lat": 32.7798429,
+  "lon": -17.0510531,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2326741544,
+  "lat": 32.7799401,
+  "lon": -17.0509144,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2326741546,
+  "lat": 32.7800075,
+  "lon": -17.0508132,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2328969712,
+  "lat": 32.7702206,
+  "lon": -16.9492592,
+  "tags": {
+    "description": "Inferno levada waterfall",
+    "name": "Caldeirão do Inferno",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2463324360,
+  "lat": 32.6757154,
+  "lon": -16.9011816,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2558387159,
+  "lat": 32.7553183,
+  "lon": -17.2190155,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 2558387170,
+  "lat": 32.7554241,
+  "lon": -17.2195404,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 3261878210,
+  "lat": 32.7994042,
+  "lon": -17.1440986,
+  "tags": {
+    "tourism": "attraction",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 3419673814,
+  "lat": 32.7982237,
+  "lon": -17.0433850,
+  "tags": {
+    "name": "Pé do Passo",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 3887107913,
+  "lat": 32.7467168,
+  "lon": -17.0413043,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 3887108113,
+  "lat": 32.7548335,
+  "lon": -17.0529559,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 4355094070,
+  "lat": 32.7968238,
+  "lon": -16.9383225,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 4608578302,
+  "lat": 32.7794727,
+  "lon": -17.0575919,
+  "tags": {
+    "height": "40",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5135947458,
+  "lat": 32.7800581,
+  "lon": -17.0507517,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5877027999,
+  "lat": 32.7846092,
+  "lon": -17.0642687,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5879865967,
+  "lat": 32.7880547,
+  "lon": -17.0764486,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5879865968,
+  "lat": 32.7886297,
+  "lon": -17.0749292,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5887591144,
+  "lat": 32.7349482,
+  "lon": -16.8861771,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5894060451,
+  "lat": 32.7674134,
+  "lon": -16.9484161,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5894060455,
+  "lat": 32.7673878,
+  "lon": -16.9479219,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5894292994,
+  "lat": 32.7702653,
+  "lon": -16.9445470,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5894293001,
+  "lat": 32.7698334,
+  "lon": -16.9443440,
+  "tags": {
+    "description": "You might sneek by the waterfall on the south side but you will not stay completly dry.",
+    "foot": "yes",
+    "ford": "yes",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5894293002,
+  "lat": 32.7700500,
+  "lon": -16.9439824,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5897496407,
+  "lat": 32.7474278,
+  "lon": -17.0413949,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5904842051,
+  "lat": 32.7711821,
+  "lon": -16.9434017,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5909297659,
+  "lat": 32.7442508,
+  "lon": -17.0441079,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5909299403,
+  "lat": 32.7441425,
+  "lon": -17.0439591,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5909377333,
+  "lat": 32.7527408,
+  "lon": -17.0511541,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 5914108693,
+  "lat": 32.7985813,
+  "lon": -16.9371148,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 6304434389,
+  "lat": 32.7320660,
+  "lon": -16.8670918,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 6511213320,
+  "lat": 32.7828018,
+  "lon": -17.1399524,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 6513058893,
+  "lat": 32.7789972,
+  "lon": -16.9218614,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 6556491409,
+  "lat": 32.7828182,
+  "lon": -16.9135953,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 7148645231,
+  "lat": 32.7540526,
+  "lon": -17.1308841,
+  "tags": {
+    "height": "40",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 7148645244,
+  "lat": 32.7539353,
+  "lon": -17.1307218,
+  "tags": {
+    "height": "4",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 8413358799,
+  "lat": 32.8178944,
+  "lon": -17.2024017,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 9006949954,
+  "lat": 32.7793236,
+  "lon": -17.0588095,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 9769754718,
+  "lat": 32.7855502,
+  "lon": -17.0324717,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 10017864517,
+  "lat": 32.7368821,
+  "lon": -16.8767668,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 10790678421,
+  "lat": 32.8203466,
+  "lon": -17.2026815,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 10791185638,
+  "lat": 32.7544357,
+  "lon": -17.1358015,
+  "tags": {
+    "name": "Cascata da Lagoa do Rabaçal",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 11331928627,
+  "lat": 32.7881903,
+  "lon": -17.1378472,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 11880998032,
+  "lat": 32.8035034,
+  "lon": -17.1467174,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12084658330,
+  "lat": 32.7579628,
+  "lon": -17.1315935,
+  "tags": {
+    "height": "1",
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12398607501,
+  "lat": 32.7645580,
+  "lon": -17.0531470,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12422894932,
+  "lat": 32.8237898,
+  "lon": -17.2045872,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12422896442,
+  "lat": 32.8209510,
+  "lon": -17.2037823,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12468857237,
+  "lat": 32.8060480,
+  "lon": -17.1467051,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12468870417,
+  "lat": 32.7679763,
+  "lon": -17.1291369,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12651860901,
+  "lat": 32.7850242,
+  "lon": -17.0631842,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 12651861001,
+  "lat": 32.7831800,
+  "lon": -17.0603177,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13056087230,
+  "lat": 32.7668377,
+  "lon": -17.0566874,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13077729993,
+  "lat": 32.7567411,
+  "lon": -17.1141440,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13078063800,
+  "lat": 32.7584926,
+  "lon": -17.1223907,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13326395601,
+  "lat": 32.7608541,
+  "lon": -17.1267559,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13811222355,
+  "lat": 32.7550699,
+  "lon": -17.2202553,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 13811222359,
+  "lat": 32.7558058,
+  "lon": -17.2190919,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 14115263102,
+  "lat": 32.7621103,
+  "lon": -17.0570229,
+  "tags": {
+    "waterway": "waterfall"
+  }
+},
+{
+  "type": "node",
+  "id": 14115268102,
+  "lat": 32.7615196,
+  "lon": -17.0556854,
+  "tags": {
+    "waterway": "waterfall"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,6999 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T09:48:06Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 60780252,
+  "lat": 32.7489793,
+  "lon": -16.6976839,
+  "tags": {
+    "direction": "230-40",
+    "name": "São Lourenço",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 275681647,
+  "lat": 32.7588235,
+  "lon": -16.9426139,
+  "tags": {
+    "direction": "0-360",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 286796419,
+  "lat": 32.7413655,
+  "lon": -16.8440622,
+  "tags": {
+    "name": "Lamaceiros",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 288754616,
+  "lat": 32.7545560,
+  "lon": -17.0195202,
+  "tags": {
+    "direction": "330",
+    "name": "Boca da Encumeada",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 295425193,
+  "lat": 33.0806914,
+  "lon": -16.3339231,
+  "tags": {
+    "ele": "437",
+    "name": "Castelo",
+    "natural": "peak",
+    "wikidata": "Q10349549",
+    "wikimedia_commons": "Category:Pico do Castelo",
+    "wikipedia": "en:Pico do Castelo"
+  }
+},
+{
+  "type": "node",
+  "id": 298351865,
+  "lat": 32.7485912,
+  "lon": -16.6934512,
+  "tags": {
+    "access": "yes",
+    "check_date": "2025-09-04",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 299984803,
+  "lat": 32.7357336,
+  "lon": -16.9287131,
+  "tags": {
+    "direction": "0-360",
+    "name": "Pico do Arieiro",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 300016315,
+  "lat": 32.7581410,
+  "lon": -16.9386300,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 318025360,
+  "lat": 32.7665658,
+  "lon": -17.1290318,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 318027614,
+  "lat": 32.7669628,
+  "lon": -17.1331086,
+  "tags": {
+    "direction": "20",
+    "name": "Paul",
+    "name:fr": "cabane de Paul",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 318676421,
+  "lat": 32.7327727,
+  "lon": -17.0003381,
+  "tags": {
+    "direction": "210",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 318676446,
+  "lat": 32.7398223,
+  "lon": -17.0066639,
+  "tags": {
+    "direction": "50",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 321991597,
+  "lat": 32.7475483,
+  "lon": -16.6963737,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 333732564,
+  "lat": 32.7605709,
+  "lon": -17.1244201,
+  "tags": {
+    "direction": "310",
+    "name": "Risco",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 333732574,
+  "lat": 32.7616122,
+  "lon": -17.1348470,
+  "tags": {
+    "name": "Rabaçal Picnic",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 337869882,
+  "lat": 32.7535918,
+  "lon": -17.0460282,
+  "tags": {
+    "name": "Pináculo",
+    "natural": "peak",
+    "note": "'Zuckerhut Madeiras'"
+  }
+},
+{
+  "type": "node",
+  "id": 338764972,
+  "lat": 32.7543779,
+  "lon": -17.0193017,
+  "tags": {
+    "name": "Encumeada Picnic",
+    "note": "5 tables",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 439643028,
+  "lat": 32.7376996,
+  "lon": -16.8725629,
+  "tags": {
+    "direction": "285-30",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 443932299,
+  "lat": 32.7109551,
+  "lon": -16.9866684,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 520329997,
+  "lat": 32.7436438,
+  "lon": -16.9696860,
+  "tags": {
+    "direction": "170",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 552391460,
+  "lat": 32.8089948,
+  "lon": -17.1254370,
+  "tags": {
+    "direction": "0-180",
+    "name": "Fio",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 552391526,
+  "lat": 32.8103719,
+  "lon": -17.1389332,
+  "tags": {
+    "direction": "20",
+    "name": "Rocha dos Ingleses",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 558801395,
+  "lat": 32.7405391,
+  "lon": -17.2110770,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 775940200,
+  "lat": 32.7245381,
+  "lon": -16.9238301,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 775940203,
+  "lat": 32.7239047,
+  "lon": -16.9232021,
+  "tags": {
+    "name": "Madre da Levada do Barreiro",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 806429733,
+  "lat": 32.8026443,
+  "lon": -17.1300978,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "direction": "110",
+    "fee": "yes",
+    "name": "Vereda do Fanal",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 806431243,
+  "lat": 32.7921327,
+  "lon": -17.1285614,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 845137868,
+  "lat": 32.7483181,
+  "lon": -16.7955128,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 905143647,
+  "lat": 32.7589304,
+  "lon": -17.1212180,
+  "tags": {
+    "direction": "290",
+    "name": "Pico do Vento",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 905149929,
+  "lat": 32.7615230,
+  "lon": -17.1347378,
+  "tags": {
+    "amenity": "drinking_water",
+    "name": "Rabaçal",
+    "name:ru": "Рабасал",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 910977675,
+  "lat": 32.7557023,
+  "lon": -16.7989068,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 927152528,
+  "lat": 32.6766756,
+  "lon": -16.9025589,
+  "tags": {
+    "amenity": "drinking_water",
+    "historic": "wayside_shrine",
+    "name": "Fontenario de nossa Senhora do Monte",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 949538825,
+  "lat": 32.7601761,
+  "lon": -17.1222916,
+  "tags": {
+    "name": "Lagoa do Vento",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 949538905,
+  "lat": 32.7601989,
+  "lon": -17.1226155,
+  "tags": {
+    "direction": "290",
+    "name": "Risco",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 957080555,
+  "lat": 32.8093980,
+  "lon": -17.1407318,
+  "tags": {
+    "ele": "1236",
+    "name": "Fanal",
+    "natural": "peak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 957091451,
+  "lat": 32.7617991,
+  "lon": -17.1357216,
+  "tags": {
+    "barrier": "gate",
+    "direction": "320",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 970625540,
+  "lat": 32.7543354,
+  "lon": -17.0193790,
+  "tags": {
+    "direction": "150",
+    "name": "Encumeada",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 970641227,
+  "lat": 32.7600895,
+  "lon": -17.0169830,
+  "tags": {
+    "name": "Chão dos Louros",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 970727012,
+  "lat": 32.7518575,
+  "lon": -17.2179458,
+  "tags": {
+    "direction": "140",
+    "name": "Prazeres",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 970864705,
+  "lat": 32.7473274,
+  "lon": -16.8256649,
+  "tags": {
+    "check_date": "2026-03-03",
+    "name": "Portela",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 975690929,
+  "lat": 32.7434114,
+  "lon": -16.7010356,
+  "tags": {
+    "direction": "0-360",
+    "name": "São Lourenço",
+    "tourism": "viewpoint",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 979615254,
+  "lat": 32.7585902,
+  "lon": -17.1390397,
+  "tags": {
+    "name": "Rabaçal",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 996569135,
+  "lat": 32.7422552,
+  "lon": -16.6833598,
+  "tags": {
+    "fireplace": "yes",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1072900591,
+  "lat": 32.7415897,
+  "lon": -16.8903194,
+  "tags": {
+    "direction": "225-112",
+    "name": "Balcões",
+    "tourism": "viewpoint",
+    "wikidata": "Q19296457",
+    "wikimedia_commons": "Category:Balcões"
+  }
+},
+{
+  "type": "node",
+  "id": 1079701444,
+  "lat": 32.7396015,
+  "lon": -16.8470200,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1079810524,
+  "lat": 32.7525735,
+  "lon": -17.0157431,
+  "tags": {
+    "direction": "150",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1162456189,
+  "lat": 33.0936823,
+  "lon": -16.3033764,
+  "tags": {
+    "description": "Vértice geodésico de 2ª ordem; pilar prismático sobre rocha.",
+    "ele": "450",
+    "height": "1.1",
+    "man_made": "survey_point",
+    "name": "Branco",
+    "natural": "peak",
+    "note:en": "Survey Points are meant to be used to rectify aerial imagery and not the other way around. Please do not move nor delete them. Their position corresponds to official reference ground measures.",
+    "note:pt": "Os Vértices Geodésicos servem para melhorar o alinhamento da fotografia aérea e não o inverso. Por favor não os mova nem apague. A sua posição corresponde a medidas de referência oficiais, obtidas in loco.",
+    "ref": "971",
+    "source": "DGT - Rede Geodésica Nacional",
+    "source:pkey": "971",
+    "triangulation_point": "yes",
+    "website": "http://dev.igeo.pt/produtos/geodesia/vg/rgn/ficha.asp?num=971",
+    "width": "0.41",
+    "wikidata": "Q31797541",
+    "wikimedia_commons": "Category:Pico Branco"
+  }
+},
+{
+  "type": "node",
+  "id": 1162456214,
+  "lat": 33.0756524,
+  "lon": -16.3376772,
+  "tags": {
+    "description": "Vértice geodésico de 2ª ordem; pilar prismático sobre terreno.",
+    "ele": "143",
+    "height": "1.1",
+    "man_made": "survey_point",
+    "name": "Quebrada",
+    "natural": "peak",
+    "note:en": "Survey Points are meant to be used to rectify aerial imagery and not the other way around. Please do not move nor delete them. Their position corresponds to official reference ground measures.",
+    "note:pt": "Os Vértices Geodésicos servem para melhorar o alinhamento da fotografia aérea e não o inverso. Por favor não os mova nem apague. A sua posição corresponde a medidas de referência oficiais, obtidas in loco.",
+    "ref": "975",
+    "source": "DGT - Rede Geodésica Nacional",
+    "source:pkey": "975",
+    "triangulation_point": "yes",
+    "website": "http://dev.igeo.pt/produtos/geodesia/vg/rgn/ficha.asp?num=975",
+    "width": "0.40"
+  }
+},
+{
+  "type": "node",
+  "id": 1207114677,
+  "lat": 32.7392288,
+  "lon": -17.2107004,
+  "tags": {
+    "disused": "yes",
+    "fee": "no",
+    "man_made": "watermill"
+  }
+},
+{
+  "type": "node",
+  "id": 1312791295,
+  "lat": 32.6929113,
+  "lon": -16.9028630,
+  "tags": {
+    "name": "Pico Alto",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1357457877,
+  "lat": 32.7450158,
+  "lon": -17.2107141,
+  "tags": {
+    "direction": "230",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1493441621,
+  "lat": 32.8058979,
+  "lon": -16.9113597,
+  "tags": {
+    "information": "board",
+    "name": "Vereda da Ilha",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 1520265334,
+  "lat": 32.7484585,
+  "lon": -16.6936006,
+  "tags": {
+    "direction": "90-360",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1520265335,
+  "lat": 32.7505029,
+  "lon": -16.6938948,
+  "tags": {
+    "direction": "0-180",
+    "name": "Pedra Furada",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1520278526,
+  "lat": 32.6489784,
+  "lon": -16.9154070,
+  "tags": {
+    "amenity": "drinking_water",
+    "fountain": "drinking",
+    "historic": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1705521053,
+  "lat": 32.7427693,
+  "lon": -16.8423537,
+  "tags": {
+    "direction": "320",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1755775838,
+  "lat": 32.6841830,
+  "lon": -16.8988013,
+  "tags": {
+    "name": "Terreiro da Luta",
+    "tourism": "viewpoint",
+    "wikidata": "Q1318531",
+    "wikimedia_commons": "Category:Terreiro da Luta",
+    "wikipedia": "en:Terreiro da Luta"
+  }
+},
+{
+  "type": "node",
+  "id": 1767751521,
+  "lat": 32.7420128,
+  "lon": -16.6838630,
+  "tags": {
+    "board_type": "nature",
+    "check_date": "2025-06-16",
+    "information": "board",
+    "name": "Information birds",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 1767751526,
+  "lat": 32.7448340,
+  "lon": -16.6861740,
+  "tags": {
+    "board_type": "notice",
+    "check_date": "2025-11-22",
+    "information": "board",
+    "name": "Informação da reserva da Ponta de São Lourenço",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 1767751527,
+  "lat": 32.7429134,
+  "lon": -16.6818221,
+  "tags": {
+    "direction": "20-160",
+    "name": "Casa do Sardinha",
+    "tourism": "viewpoint",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1767751619,
+  "lat": 32.7434841,
+  "lon": -16.7001967,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1767751620,
+  "lat": 32.7434880,
+  "lon": -16.7001835,
+  "tags": {
+    "direction": "110",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1774208978,
+  "lat": 32.6947958,
+  "lon": -16.9039905,
+  "tags": {
+    "amenity": "shelter",
+    "fireplace": "yes",
+    "name": "Área de lazer do Pico Alto",
+    "shelter_type": "picnic_shelter"
+  }
+},
+{
+  "type": "node",
+  "id": 1787913722,
+  "lat": 32.7598884,
+  "lon": -17.0172925,
+  "tags": {
+    "fireplace": "yes",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1787913725,
+  "lat": 32.8101072,
+  "lon": -17.1410934,
+  "tags": {
+    "fireplace": "yes",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1787913727,
+  "lat": 32.8471677,
+  "lon": -17.1939085,
+  "tags": {
+    "fireplace": "yes",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1796581958,
+  "lat": 32.8515174,
+  "lon": -17.1660427,
+  "tags": {
+    "name": "Lamaçeiros",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1796584760,
+  "lat": 32.8514287,
+  "lon": -17.1659866,
+  "tags": {
+    "backrest": "yes",
+    "colour": "brown",
+    "material": "wood",
+    "seats": "2",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1810368851,
+  "lat": 32.6928585,
+  "lon": -16.9027755,
+  "tags": {
+    "ele": "1129",
+    "name": "Alto",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1813780053,
+  "lat": 32.6944286,
+  "lon": -16.9039241,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1813780056,
+  "lat": 32.6945169,
+  "lon": -16.9039212,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 1821463798,
+  "lat": 32.7539669,
+  "lon": -16.9852389,
+  "tags": {
+    "ele": "1691",
+    "name": "Jorge",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1832777796,
+  "lat": 32.7653257,
+  "lon": -16.9208519,
+  "tags": {
+    "alt_name": "Homem em Pé",
+    "direction": "45",
+    "ele": "1592",
+    "name": "Achada do Teixeira",
+    "natural": "peak",
+    "place": "locality",
+    "tourism": "viewpoint",
+    "wikidata": "Q9580033",
+    "wikimedia_commons": "Category:Achada do Teixeira",
+    "wikipedia": "en:Achada do Teixeira"
+  }
+},
+{
+  "type": "node",
+  "id": 1832777814,
+  "lat": 32.7588842,
+  "lon": -16.9427598,
+  "tags": {
+    "ele": "1862",
+    "importance": "national",
+    "name": "Ruivo",
+    "natural": "peak",
+    "prominence": "1862",
+    "source:prominence": "Highest peak on Madeira Island",
+    "wikidata": "Q473169",
+    "wikimedia_commons": "Category:Pico Ruivo",
+    "wikipedia": "pt:Pico Ruivo"
+  }
+},
+{
+  "type": "node",
+  "id": 1832777816,
+  "lat": 32.7355733,
+  "lon": -16.9286501,
+  "tags": {
+    "alt_name": "Arieiro",
+    "ele": "1818",
+    "importance": "regional",
+    "name": "Arieiro",
+    "natural": "peak",
+    "wikidata": "Q1192102",
+    "wikimedia_commons": "Category:Pico do Areeiro",
+    "wikipedia": "pt:Pico do Areeiro (Madeira)"
+  }
+},
+{
+  "type": "node",
+  "id": 1853205151,
+  "lat": 32.7590880,
+  "lon": -16.9431067,
+  "tags": {
+    "direction": "50",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 1893845300,
+  "lat": 32.7002491,
+  "lon": -16.9149860,
+  "tags": {
+    "note": "one table, two benches",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2145474918,
+  "lat": 32.8515929,
+  "lon": -17.1663729,
+  "tags": {
+    "name": "Parque de Merendas dos Lamaçeiros",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2264745661,
+  "lat": 32.7470283,
+  "lon": -16.6873056,
+  "tags": {
+    "direction": "0-270",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2354646574,
+  "lat": 32.7518591,
+  "lon": -17.0265093,
+  "tags": {
+    "name": "Lapa do Galho",
+    "name:pt": "Lapa do Galho",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2527016190,
+  "lat": 32.7346161,
+  "lon": -16.8856535,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 2710883353,
+  "lat": 32.7377346,
+  "lon": -16.8537442,
+  "tags": {
+    "ele": "1028",
+    "name": "Suna",
+    "natural": "peak",
+    "source": "http://www.cm-machico.pt/index.php?pag=vareda_pico_suna",
+    "wikidata": "Q19298573"
+  }
+},
+{
+  "type": "node",
+  "id": 2710901333,
+  "lat": 32.7413299,
+  "lon": -16.8552398,
+  "tags": {
+    "direction": "300-20",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 2832004553,
+  "lat": 32.7101630,
+  "lon": -16.9020200,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3210191244,
+  "lat": 32.6841618,
+  "lon": -16.8994964,
+  "tags": {
+    "access": "yes",
+    "amenity": "drinking_water",
+    "description": "Water not potable",
+    "drinking_water": "no",
+    "fee": "no",
+    "natural": "spring",
+    "seasonal": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3255379036,
+  "lat": 32.7429664,
+  "lon": -16.9396431,
+  "tags": {
+    "name": "Gato",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3261793859,
+  "lat": 32.7582185,
+  "lon": -17.1282290,
+  "tags": {
+    "historic": "boundary_stone",
+    "name": "MN"
+  }
+},
+{
+  "type": "node",
+  "id": 3261793860,
+  "lat": 32.7572406,
+  "lon": -17.1162092,
+  "tags": {
+    "historic": "boundary_stone",
+    "name": "NM"
+  }
+},
+{
+  "type": "node",
+  "id": 3261795167,
+  "lat": 32.7577399,
+  "lon": -17.1301587,
+  "tags": {
+    "historic": "boundary_stone"
+  }
+},
+{
+  "type": "node",
+  "id": 3261795168,
+  "lat": 32.7582571,
+  "lon": -17.1289679,
+  "tags": {
+    "historic": "boundary_stone"
+  }
+},
+{
+  "type": "node",
+  "id": 3261840467,
+  "lat": 32.7621999,
+  "lon": -17.1314963,
+  "tags": {
+    "drinking_water": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 3261877446,
+  "lat": 32.8053453,
+  "lon": -17.1486018,
+  "tags": {
+    "direction": "290",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3261988457,
+  "lat": 32.7513353,
+  "lon": -17.0282716,
+  "tags": {
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 3261989983,
+  "lat": 32.7602681,
+  "lon": -17.0164175,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3385076385,
+  "lat": 32.7533216,
+  "lon": -17.0183575,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3385076386,
+  "lat": 32.7538402,
+  "lon": -17.0185980,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3458291783,
+  "lat": 32.7798590,
+  "lon": -17.0503627,
+  "tags": {
+    "man_made": "water_works"
+  }
+},
+{
+  "type": "node",
+  "id": 3692882824,
+  "lat": 32.7840231,
+  "lon": -16.9161234,
+  "tags": {
+    "historic": "boundary_stone",
+    "name": "MNCMS"
+  }
+},
+{
+  "type": "node",
+  "id": 3692883102,
+  "lat": 32.7837631,
+  "lon": -16.9065830,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3692883136,
+  "lat": 32.7837208,
+  "lon": -16.9059539,
+  "tags": {
+    "check_date": "2024-05-06",
+    "ele": "883",
+    "information": "board",
+    "name": "Parque das Queimadas",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3692883142,
+  "lat": 32.7841426,
+  "lon": -16.9162495,
+  "tags": {
+    "historic": "plate",
+    "name": "6K"
+  }
+},
+{
+  "type": "node",
+  "id": 3692883143,
+  "lat": 32.7830522,
+  "lon": -16.9138611,
+  "tags": {
+    "historic": "boundary_stone",
+    "name": "MNCMS"
+  }
+},
+{
+  "type": "node",
+  "id": 3692883152,
+  "lat": 32.7830195,
+  "lon": -16.9166116,
+  "tags": {
+    "historic": "boundary_stone",
+    "name": "MNCMS"
+  }
+},
+{
+  "type": "node",
+  "id": 3692889548,
+  "lat": 32.7818874,
+  "lon": -16.9194517,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3692903736,
+  "lat": 32.7831701,
+  "lon": -16.9231885,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3692903758,
+  "lat": 32.7829654,
+  "lon": -16.9269785,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3694102142,
+  "lat": 32.7346932,
+  "lon": -16.8862977,
+  "tags": {
+    "direction": "160",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3851799827,
+  "lat": 32.7375746,
+  "lon": -17.2112767,
+  "tags": {
+    "covered": "no",
+    "leisure": "picnic_table",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3853329045,
+  "lat": 32.7377439,
+  "lon": -17.2113215,
+  "tags": {
+    "covered": "yes",
+    "leisure": "picnic_table",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3875123346,
+  "lat": 32.7603780,
+  "lon": -16.9425088,
+  "tags": {
+    "direction": "270-90",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3887106746,
+  "lat": 32.7654291,
+  "lon": -17.0604617,
+  "tags": {
+    "direction": "40",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3887106749,
+  "lat": 32.7427474,
+  "lon": -17.0447417,
+  "tags": {
+    "description": "PR17 Info board",
+    "information": "board",
+    "name": "PR17",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 3887108378,
+  "lat": 32.7645822,
+  "lon": -17.0489340,
+  "tags": {
+    "direction": "160",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3888307545,
+  "lat": 32.7322678,
+  "lon": -16.9850548,
+  "tags": {
+    "amenity": "shelter",
+    "natural": "cave_entrance",
+    "shelter_type": "rock_shelter"
+  }
+},
+{
+  "type": "node",
+  "id": 3921393991,
+  "lat": 32.7391717,
+  "lon": -16.9368891,
+  "tags": {
+    "direction": "0-360",
+    "name": "Pedra Rija",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399069,
+  "lat": 32.7484404,
+  "lon": -17.1254299,
+  "tags": {
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399070,
+  "lat": 32.7484440,
+  "lon": -17.1253776,
+  "tags": {
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399078,
+  "lat": 32.7539824,
+  "lon": -17.1351877,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399079,
+  "lat": 32.7539860,
+  "lon": -17.1346912,
+  "tags": {
+    "fireplace": "yes",
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399080,
+  "lat": 32.7539995,
+  "lon": -17.1353271,
+  "tags": {
+    "access": "yes",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399081,
+  "lat": 32.7540053,
+  "lon": -17.1352603,
+  "tags": {
+    "access": "yes",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399082,
+  "lat": 32.7540101,
+  "lon": -17.1351993,
+  "tags": {
+    "access": "no",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399083,
+  "lat": 32.7540108,
+  "lon": -17.1351340,
+  "tags": {
+    "access": "no",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399084,
+  "lat": 32.7540166,
+  "lon": -17.1346346,
+  "tags": {
+    "access": "no",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399085,
+  "lat": 32.7540184,
+  "lon": -17.1346985,
+  "tags": {
+    "access": "no",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399086,
+  "lat": 32.7540208,
+  "lon": -17.1347624,
+  "tags": {
+    "access": "no",
+    "description": "Not really caves but man-made rock caves",
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 3921399492,
+  "lat": 32.7836582,
+  "lon": -16.9074044,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 3995318917,
+  "lat": 32.7633249,
+  "lon": -16.9271139,
+  "tags": {
+    "ele": "1655",
+    "name": "Encumeada Baixa",
+    "natural": "peak",
+    "place": "locality"
+  }
+},
+{
+  "type": "node",
+  "id": 3995319492,
+  "lat": 32.7537590,
+  "lon": -17.0069394,
+  "tags": {
+    "ele": "1331",
+    "name": "Tapeiro",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3995319507,
+  "lat": 32.7594266,
+  "lon": -16.9519898,
+  "tags": {
+    "name": "Lapa da Cadela",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3995320550,
+  "lat": 32.7376060,
+  "lon": -17.2127613,
+  "tags": {
+    "name": "Ponta do Jardim",
+    "natural": "cape"
+  }
+},
+{
+  "type": "node",
+  "id": 4248140392,
+  "lat": 32.8517013,
+  "lon": -17.1664512,
+  "tags": {
+    "direction": "60",
+    "name": "Lamaçeiros",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4322888445,
+  "lat": 32.6498768,
+  "lon": -16.9088871,
+  "tags": {
+    "fee": "yes",
+    "name": "Torre da Igreja do Colégio",
+    "name:en": "Church Tower",
+    "name:nl": "Toren van de Collegekerk",
+    "opening_hours": "Mo-Fr 10:00-16:00",
+    "tourism": "viewpoint",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4360303599,
+  "lat": 32.7422574,
+  "lon": -16.6833910,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 4404645639,
+  "lat": 32.7425223,
+  "lon": -16.6859434,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 4466141408,
+  "lat": 32.8047154,
+  "lon": -17.0468503,
+  "tags": {
+    "name": "Vigia",
+    "tourism": "viewpoint",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4472947980,
+  "lat": 32.7593413,
+  "lon": -17.1139188,
+  "tags": {
+    "ele": "1403",
+    "name": "Fernandes",
+    "natural": "peak",
+    "place": "locality",
+    "wikidata": "Q31797342"
+  }
+},
+{
+  "type": "node",
+  "id": 4758410566,
+  "lat": 32.7374009,
+  "lon": -16.8753805,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4764647539,
+  "lat": 32.6719485,
+  "lon": -16.9797516,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "wayside_cross",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 4764668297,
+  "lat": 32.7130858,
+  "lon": -16.9883586,
+  "tags": {
+    "direction": "180",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4764668307,
+  "lat": 32.7110682,
+  "lon": -16.9869163,
+  "tags": {
+    "building": "yes",
+    "denomination": "roman_catholic",
+    "historic": "wayside_shrine",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 4764686047,
+  "lat": 32.7166475,
+  "lon": -16.9900032,
+  "tags": {
+    "direction": "90",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4767797688,
+  "lat": 32.7392331,
+  "lon": -16.9335460,
+  "tags": {
+    "direction": "60",
+    "name": "Ninho da Manta",
+    "name:de": "\"Bussardnest\"",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 4853931284,
+  "lat": 32.6489502,
+  "lon": -16.9092073,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "bust",
+    "name": "Baden Powell"
+  }
+},
+{
+  "type": "node",
+  "id": 5119500868,
+  "lat": 32.7465746,
+  "lon": -16.9690415,
+  "tags": {
+    "direction": "50-165",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5119500945,
+  "lat": 32.7536273,
+  "lon": -16.9730629,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5119501007,
+  "lat": 32.7463807,
+  "lon": -16.9689246,
+  "tags": {
+    "direction": "30-160",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5570887707,
+  "lat": 32.7575088,
+  "lon": -17.1213155,
+  "tags": {
+    "direction": "310",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5582200628,
+  "lat": 32.7552289,
+  "lon": -17.0007288,
+  "tags": {
+    "description": "Tiny puddle",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 5902385186,
+  "lat": 32.7733792,
+  "lon": -17.1325208,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5902385585,
+  "lat": 32.7731144,
+  "lon": -17.1274296,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 5948490938,
+  "lat": 32.7838053,
+  "lon": -16.9062196,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 6044321765,
+  "lat": 32.7644379,
+  "lon": -17.1267273,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6054272430,
+  "lat": 32.7416717,
+  "lon": -16.8555725,
+  "tags": {
+    "direction": "0",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6054272484,
+  "lat": 32.7384830,
+  "lon": -16.8567120,
+  "tags": {
+    "direction": "265-330",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6057919964,
+  "lat": 32.7355307,
+  "lon": -16.8650465,
+  "tags": {
+    "direction": "350",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6057919967,
+  "lat": 32.7347986,
+  "lon": -16.8655100,
+  "tags": {
+    "direction": "310",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6060719992,
+  "lat": 32.7329307,
+  "lon": -16.8672024,
+  "tags": {
+    "direction": "17",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6335838386,
+  "lat": 32.7466314,
+  "lon": -16.6905830,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6335843385,
+  "lat": 32.7484809,
+  "lon": -16.6960770,
+  "tags": {
+    "check_date": "2025-01-23",
+    "direction": "0-360",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6338382388,
+  "lat": 32.7771421,
+  "lon": -16.9345386,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6338392390,
+  "lat": 32.7817434,
+  "lon": -16.9287070,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6338392391,
+  "lat": 32.7793873,
+  "lon": -16.9337522,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6340721186,
+  "lat": 32.8089308,
+  "lon": -17.1559677,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6343506486,
+  "lat": 32.7614872,
+  "lon": -17.1254219,
+  "tags": {
+    "direction": "320",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6343506487,
+  "lat": 32.7602174,
+  "lon": -17.1234145,
+  "tags": {
+    "direction": "340",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6343525785,
+  "lat": 32.7622648,
+  "lon": -17.1276155,
+  "tags": {
+    "direction": "320",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6343525885,
+  "lat": 32.7643076,
+  "lon": -17.1267542,
+  "tags": {
+    "direction": "280",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6343525985,
+  "lat": 32.7624010,
+  "lon": -17.1333671,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6358987445,
+  "lat": 32.8040644,
+  "lon": -17.0459397,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "war_memorial",
+    "name": "Monumento aos combatantes da Guerra da Ultramar"
+  }
+},
+{
+  "type": "node",
+  "id": 6447462150,
+  "lat": 32.8066845,
+  "lon": -16.9396473,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 6459185549,
+  "lat": 32.7785377,
+  "lon": -16.9275507,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 6511213071,
+  "lat": 32.7852803,
+  "lon": -17.1388708,
+  "tags": {
+    "historic": "memorial",
+    "inscription": "Andrea - 26-08-2007",
+    "material": "wood",
+    "memorial": "cross"
+  }
+},
+{
+  "type": "node",
+  "id": 6511213072,
+  "lat": 32.7877025,
+  "lon": -17.1390520,
+  "tags": {
+    "direction": "270",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6511213074,
+  "lat": 32.7869445,
+  "lon": -17.1361297,
+  "tags": {
+    "direction": "270",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6511256511,
+  "lat": 32.7730741,
+  "lon": -17.1273668,
+  "tags": {
+    "ele": "1341",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6513852789,
+  "lat": 32.7461744,
+  "lon": -16.8368261,
+  "tags": {
+    "direction": "15",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 6814919504,
+  "lat": 32.7368096,
+  "lon": -16.7978872,
+  "tags": {
+    "disused:watermill": "yes",
+    "man_made": "watermill",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 7008791777,
+  "lat": 32.7415485,
+  "lon": -16.8902815,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "Observação de aves na floresta Laurissilva",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7179936604,
+  "lat": 32.6949804,
+  "lon": -16.9117676,
+  "tags": {
+    "direction": "360",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7343007810,
+  "lat": 32.7106693,
+  "lon": -16.9861027,
+  "tags": {
+    "name": "Boca da Corrida",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7343007813,
+  "lat": 32.7559405,
+  "lon": -17.1301980,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7344248088,
+  "lat": 32.7466204,
+  "lon": -16.6905822,
+  "tags": {
+    "board_type": "notice",
+    "check_date": "2024-10-19",
+    "information": "board",
+    "name": "Life Recover Natura",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7344248089,
+  "lat": 32.7469685,
+  "lon": -16.6980165,
+  "tags": {
+    "board_type": "nature",
+    "check_date": "2024-10-19",
+    "information": "board",
+    "name": "Ponta de São Lourenço",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7344248092,
+  "lat": 32.7524234,
+  "lon": -17.2241183,
+  "tags": {
+    "building": "wayside_shrine",
+    "denomination": "catholic",
+    "historic": "wayside_shrine",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 7826814098,
+  "lat": 32.7349470,
+  "lon": -16.9287160,
+  "tags": {
+    "board_type": "nature",
+    "information": "board",
+    "name": "PR 1",
+    "note": "Höhenangabe:  1810 m Pico do Arieiro",
+    "operator": "IFCN",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 7836020374,
+  "lat": 32.7587849,
+  "lon": -17.1116845,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7836048117,
+  "lat": 32.7594294,
+  "lon": -17.1139335,
+  "tags": {
+    "direction": "190-20",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 7859223529,
+  "lat": 32.7605555,
+  "lon": -16.9414578,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 8963538947,
+  "lat": 32.7437634,
+  "lon": -17.0718653,
+  "tags": {
+    "name": "Rabaças",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9174155317,
+  "lat": 32.7844047,
+  "lon": -16.9106041,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 9727105289,
+  "lat": 32.7729989,
+  "lon": -17.1194995,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10013522417,
+  "lat": 32.6741856,
+  "lon": -16.9803180,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10110916517,
+  "lat": 32.7419869,
+  "lon": -16.8544555,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10110916518,
+  "lat": 32.7395455,
+  "lon": -16.8528326,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10204339060,
+  "lat": 32.6767671,
+  "lon": -16.9027342,
+  "tags": {
+    "historic": "memorial",
+    "memorial": "bust",
+    "name": "José Marques Jardim"
+  }
+},
+{
+  "type": "node",
+  "id": 10557323921,
+  "lat": 32.8037342,
+  "lon": -17.1479495,
+  "tags": {
+    "direction": "263",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10735063005,
+  "lat": 32.7641636,
+  "lon": -17.0592498,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 10896173267,
+  "lat": 32.7617928,
+  "lon": -17.1356577,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 11257438387,
+  "lat": 32.7432845,
+  "lon": -16.9682510,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11331944431,
+  "lat": 32.7839233,
+  "lon": -17.1415378,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11331962563,
+  "lat": 32.7703404,
+  "lon": -17.1242787,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11339464053,
+  "lat": 32.7604063,
+  "lon": -16.9435440,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11402874064,
+  "lat": 32.7540748,
+  "lon": -17.1282039,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402876915,
+  "lat": 32.7567516,
+  "lon": -17.1154408,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402887042,
+  "lat": 32.7565105,
+  "lon": -17.1302894,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402889882,
+  "lat": 32.7567634,
+  "lon": -17.1171628,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402900404,
+  "lat": 32.7540700,
+  "lon": -17.1285098,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402905516,
+  "lat": 32.7581796,
+  "lon": -17.1257175,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402907780,
+  "lat": 32.7565049,
+  "lon": -17.1146387,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402909148,
+  "lat": 32.7572937,
+  "lon": -17.1196043,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11402909528,
+  "lat": 32.7561954,
+  "lon": -17.1302145,
+  "tags": {
+    "drinking_water:signed": "no",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 11494522223,
+  "lat": 32.7549966,
+  "lon": -16.9820590,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 11516320423,
+  "lat": 32.7551037,
+  "lon": -16.9783092,
+  "tags": {
+    "name": "Torrinhas",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11638814458,
+  "lat": 32.7640031,
+  "lon": -17.1233536,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11869213418,
+  "lat": 33.0907726,
+  "lon": -16.3273751,
+  "tags": {
+    "board_type": "map",
+    "information": "board",
+    "name": "PR2 - Vereda do Pico do Castelo",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11879317715,
+  "lat": 32.8554391,
+  "lon": -17.1776393,
+  "tags": {
+    "board_type": "map",
+    "information": "board",
+    "name": "PR 7 - Levada do Moinho",
+    "tourism": "information"
+  }
+},
+{
+  "type": "node",
+  "id": 11888640198,
+  "lat": 32.7621543,
+  "lon": -17.1329469,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11896662342,
+  "lat": 32.7373435,
+  "lon": -16.8749310,
+  "tags": {
+    "direction": "290-55",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11896674645,
+  "lat": 32.7374182,
+  "lon": -16.8733439,
+  "tags": {
+    "direction": "352",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 11904322383,
+  "lat": 32.7594172,
+  "lon": -16.9656851,
+  "tags": {
+    "ele": "1535",
+    "name": "Eirinhas",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11916132454,
+  "lat": 33.0930823,
+  "lon": -16.3039280,
+  "tags": {
+    "name": "Branco",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 11923936295,
+  "lat": 32.7199575,
+  "lon": -16.9173722,
+  "tags": {
+    "name": "Lagoa",
+    "natural": "peak",
+    "source": "https://www.davidrumsey.com/luna/servlet/detail/RUMSEY~8~1~359551~90126352:Physical-Map-of-the-Island-of-Madei"
+  }
+},
+{
+  "type": "node",
+  "id": 12007165589,
+  "lat": 32.7375251,
+  "lon": -17.2116917,
+  "tags": {
+    "denomination": "catholic",
+    "historic": "church",
+    "name": "Igreja de Nossa Senhora do Rosário",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 12157978801,
+  "lat": 32.7463379,
+  "lon": -16.6975856,
+  "tags": {
+    "name:en": "Viewpoint",
+    "outdoor_seating": "no",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12176433169,
+  "lat": 32.7543582,
+  "lon": -17.1358073,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12292045069,
+  "lat": 32.6943278,
+  "lon": -16.9038738,
+  "tags": {
+    "name": "Pico Alto",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12339198524,
+  "lat": 32.7805052,
+  "lon": -17.0592334,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12391542307,
+  "lat": 32.7229632,
+  "lon": -16.9165668,
+  "tags": {
+    "direction": "30",
+    "name": "Astronomia",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12396558519,
+  "lat": 32.7859477,
+  "lon": -16.9257146,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 12422815750,
+  "lat": 32.8281336,
+  "lon": -17.2032961,
+  "tags": {
+    "intermittent": "yes",
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 12468982142,
+  "lat": 32.7582312,
+  "lon": -17.1203671,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12882878648,
+  "lat": 32.7665029,
+  "lon": -17.1418090,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 12882878649,
+  "lat": 32.7610285,
+  "lon": -17.1374158,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13052222515,
+  "lat": 32.7659233,
+  "lon": -17.0545826,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13052222516,
+  "lat": 32.7714518,
+  "lon": -17.0654827,
+  "tags": {
+    "natural": "spring"
+  }
+},
+{
+  "type": "node",
+  "id": 13056080968,
+  "lat": 32.7617511,
+  "lon": -16.9334388,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13057669543,
+  "lat": 32.7717490,
+  "lon": -16.9303127,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13074162361,
+  "lat": 32.7602875,
+  "lon": -17.0190378,
+  "tags": {
+    "direction": "N",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13078063782,
+  "lat": 32.7599037,
+  "lon": -17.1218809,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 13144334137,
+  "lat": 32.7463636,
+  "lon": -16.6875761,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13146810423,
+  "lat": 32.7411832,
+  "lon": -16.9388231,
+  "tags": {
+    "natural": "cave_entrance"
+  }
+},
+{
+  "type": "node",
+  "id": 13244302398,
+  "lat": 32.7543652,
+  "lon": -17.0201365,
+  "tags": {
+    "direction": "180",
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13342392865,
+  "lat": 32.7468411,
+  "lon": -17.0684233,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13394292631,
+  "lat": 32.8035861,
+  "lon": -17.1465115,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "node",
+  "id": 13462308103,
+  "lat": 32.6947806,
+  "lon": -16.9040514,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 13573974119,
+  "lat": 32.7925333,
+  "lon": -16.9204656,
+  "tags": {
+    "name": "Alto",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13573974123,
+  "lat": 32.7581322,
+  "lon": -16.9716090,
+  "tags": {
+    "name": "Lage",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13599416480,
+  "lat": 32.7424826,
+  "lon": -16.6858777,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 14115268103,
+  "lat": 32.7518057,
+  "lon": -17.0266052,
+  "tags": {
+    "tourism": "picnic_site"
+  }
+},
+{
+  "type": "node",
+  "id": 14125269601,
+  "lat": 32.7541222,
+  "lon": -17.1304921,
+  "tags": {
+    "tourism": "viewpoint"
+  }
+},
+{
+  "type": "way",
+  "id": 26783662,
+  "center": {
+    "lat": 32.7443071,
+    "lon": -16.8131287
+  },
+  "tags": {
+    "bicycle": "yes",
+    "foot": "no",
+    "hazmat": "no",
+    "headlight": "required",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "length": "2097",
+    "lit": "yes",
+    "maxspeed": "80",
+    "maxspeed:conditional": "90 @ sun",
+    "motor_vehicle": "yes",
+    "name": "Via Expresso 1",
+    "operator": "Via Expresso",
+    "ref": "VE1",
+    "shoulder": "no",
+    "smoothness": "excellent",
+    "start_date": "2001",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel do Norte",
+    "tunnel:name:en": "Norte Tunnel",
+    "website": "https://www.viaexpresso.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 27329499,
+  "center": {
+    "lat": 32.7458851,
+    "lon": -16.9375545
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Vereda do Areeiro",
+    "note": "one way",
+    "oneway": "yes",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 27329502,
+  "center": {
+    "lat": 32.7489716,
+    "lon": -16.9391385
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Vereda do Areeiro",
+    "note": "one way",
+    "oneway": "yes",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 30195683,
+  "center": {
+    "lat": 32.7550675,
+    "lon": -17.0443967
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 30195686,
+  "center": {
+    "lat": 32.7524779,
+    "lon": -17.0307531
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "description": "low ceiling; no barrier to levada",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes",
+    "width": "0.3"
+  }
+},
+{
+  "type": "way",
+  "id": 30280983,
+  "center": {
+    "lat": 32.7620870,
+    "lon": -17.1341015
+  },
+  "tags": {
+    "alt_name": "Levada Velha do Rabaçal",
+    "layer": "-1",
+    "name": "Levada do Risco",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 30280984,
+  "center": {
+    "lat": 32.7630162,
+    "lon": -17.1326064
+  },
+  "tags": {
+    "alt_name": "Levada Velha do Rabaçal",
+    "layer": "-1",
+    "name": "Levada do Risco",
+    "service": "irrigation",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 30280994,
+  "center": {
+    "lat": 32.7625808,
+    "lon": -17.1295958
+  },
+  "tags": {
+    "alt_name": "Levada Nova do Rabaçal",
+    "layer": "-1",
+    "name": "Levada das Vinte e Cinco Fontes",
+    "short_name": "Levada das 25 Fontes",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 30629883,
+  "center": {
+    "lat": 32.7518406,
+    "lon": -17.0400286
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31483146,
+  "center": {
+    "lat": 32.7398021,
+    "lon": -17.0577397
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada das Rabaças",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 32455562,
+  "center": {
+    "lat": 32.6503064,
+    "lon": -16.9406182
+  },
+  "tags": {
+    "foot": "no",
+    "headlight": "required",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "mapillary": "740228726653205",
+    "maxspeed": "50",
+    "name": "Avenida Dom Teodoro Faria",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "survey:date": "2018-05-26",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 37617251,
+  "center": {
+    "lat": 32.7396668,
+    "lon": -16.8470885
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain"
+  }
+},
+{
+  "type": "way",
+  "id": 39503521,
+  "center": {
+    "lat": 32.7586268,
+    "lon": -17.1392626
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Túnel do Rabaçal",
+    "name:de": "Reitertunnel",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel do Monte das Levadinhas",
+    "width": "0.5",
+    "wikidata": "Q98956660"
+  }
+},
+{
+  "type": "way",
+  "id": 43941280,
+  "center": {
+    "lat": 32.7454880,
+    "lon": -17.2159654
+  },
+  "tags": {
+    "headlight": "required",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "-1",
+    "length": "2511",
+    "lit": "yes",
+    "name": "Túnel Jardim do Mar / Paul do Mar",
+    "oneway": "no",
+    "ref": "VE 7",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel Jardim do Mar - Paúl do Mar"
+  }
+},
+{
+  "type": "way",
+  "id": 48583020,
+  "center": {
+    "lat": 32.7461306,
+    "lon": -17.2052648
+  },
+  "tags": {
+    "foot": "no",
+    "headlight": "required",
+    "highway": "primary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "24/7",
+    "maxheight:signed": "no",
+    "maxspeed": "80",
+    "name": "Via Expresso 3",
+    "ref": "VE3",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel do Jardim Pelado"
+  }
+},
+{
+  "type": "way",
+  "id": 50677200,
+  "center": {
+    "lat": 32.7586182,
+    "lon": -17.1392538
+  },
+  "tags": {
+    "alt_name": "Levada Nova do Rabaçal",
+    "layer": "-1",
+    "name": "Levada das Vinte e Cinco Fontes",
+    "short_name": "Levada das 25 Fontes",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 53048878,
+  "center": {
+    "lat": 32.6516569,
+    "lon": -16.9265171
+  },
+  "tags": {
+    "foot": "no",
+    "headlight": "required",
+    "highway": "secondary",
+    "lanes": "1",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "Estrada Regional 116",
+    "oneway": "yes",
+    "ref": "ER116",
+    "sidewalk": "no",
+    "smoothness": "excellent",
+    "source": "GPS",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Levada do Cavalo"
+  }
+},
+{
+  "type": "way",
+  "id": 68728725,
+  "center": {
+    "lat": 32.7035516,
+    "lon": -16.9154380
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Barreiro",
+    "surface": "unpaved",
+    "trail_visibility": "intermediate",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 79190909,
+  "center": {
+    "lat": 32.7558868,
+    "lon": -17.1422742
+  },
+  "tags": {
+    "alt_name": "Levada Nova do Rabaçal",
+    "layer": "-1",
+    "name": "Levada das Vinte e Cinco Fontes",
+    "short_name": "Levada das 25 Fontes",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 81475169,
+  "center": {
+    "lat": 32.7600446,
+    "lon": -17.1219279
+  },
+  "tags": {
+    "name": "Lagoa do Vento",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 82206632,
+  "center": {
+    "lat": 32.7592679,
+    "lon": -17.1394320
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Rocha Vermelha",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 84722067,
+  "center": {
+    "lat": 32.7632999,
+    "lon": -16.9339370
+  },
+  "tags": {
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Pico Ruivo",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 93143785,
+  "center": {
+    "lat": 32.7495199,
+    "lon": -17.0159514
+  },
+  "tags": {
+    "basin:capacity": "12360",
+    "basin:useful_capacity": "9410",
+    "ele:max": "992",
+    "name": "Câmara de Carga da Central Hidroelétrica da Serra de Água",
+    "natural": "water",
+    "usage": "power",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 104647918,
+  "center": {
+    "lat": 32.7343944,
+    "lon": -16.8869026
+  },
+  "tags": {
+    "name": "Posto Aquícola do Ribeiro Frio",
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 110400116,
+  "center": {
+    "lat": 32.6504663,
+    "lon": -16.9149415
+  },
+  "tags": {
+    "check_date:smoothness": "2025-09-20",
+    "foot": "no",
+    "headlight": "required",
+    "highway": "secondary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "50",
+    "name": "Via 25 de Abril",
+    "old_ref": "Via Cota 40",
+    "sidewalk:both": "no",
+    "smoothness": "excellent",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Cruzes"
+  }
+},
+{
+  "type": "way",
+  "id": 129413018,
+  "center": {
+    "lat": 32.7343126,
+    "lon": -16.8868852
+  },
+  "tags": {
+    "name": "Posto Aquícola do Ribeiro Frio",
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 131098497,
+  "center": {
+    "lat": 32.8525474,
+    "lon": -17.1657936
+  },
+  "tags": {
+    "basin:capacity": "14000",
+    "basin:useful_capacity": "11100",
+    "ele:max": "410",
+    "name": "Lagoa dos Lamaçeiros",
+    "natural": "water",
+    "usage": "power",
+    "water": "basin"
+  }
+},
+{
+  "type": "way",
+  "id": 131423599,
+  "center": {
+    "lat": 32.6475536,
+    "lon": -16.9531592
+  },
+  "tags": {
+    "headlight": "required",
+    "highway": "residential",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Caminho do Arieiro",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 131903339,
+  "center": {
+    "lat": 32.7505282,
+    "lon": -16.8121382
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "no",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 132037125,
+  "center": {
+    "lat": 32.7483354,
+    "lon": -17.1253726
+  },
+  "tags": {
+    "alt_name": "Levada do Paul",
+    "layer": "-1",
+    "name": "Levada do Paul 2",
+    "tunnel": "culvert",
+    "usage": "headrace",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 132037578,
+  "center": {
+    "lat": 32.7542549,
+    "lon": -17.1339127
+  },
+  "tags": {
+    "alt_name": "Câmara de Acumulação do Paul da Serra",
+    "ele:max": "1280",
+    "name": "Lagoa do Rabaçal",
+    "natural": "water",
+    "reservoir:capacity": "13745",
+    "reservoir:useful_capacity": "10065",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 132042888,
+  "center": {
+    "lat": 32.7877354,
+    "lon": -17.1397942
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Rocha Vermelha",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 132859035,
+  "center": {
+    "lat": 32.8512770,
+    "lon": -17.1664564
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Ribeira da Janela",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 132862598,
+  "center": {
+    "lat": 32.7339878,
+    "lon": -16.8707416
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Poço do Bezerra",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 138362195,
+  "center": {
+    "lat": 32.7602387,
+    "lon": -17.1228609
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Risco",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 138363587,
+  "center": {
+    "lat": 32.7616389,
+    "lon": -17.1353748
+  },
+  "tags": {
+    "alt_name": "Levada Velha do Rabaçal",
+    "layer": "-1",
+    "name": "Levada do Risco",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 144170148,
+  "center": {
+    "lat": 32.7635388,
+    "lon": -17.0515314
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 144170163,
+  "center": {
+    "lat": 32.7635517,
+    "lon": -17.0514880
+  },
+  "tags": {
+    "access": "permissive",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "sac_scale": "hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 162168345,
+  "center": {
+    "lat": 32.7568820,
+    "lon": -17.1118845
+  },
+  "tags": {
+    "name": "Lagoa da Dona Beja",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 172368961,
+  "center": {
+    "lat": 32.6473075,
+    "lon": -16.9205511
+  },
+  "tags": {
+    "foot": "yes",
+    "headlight": "required",
+    "highway": "tertiary",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Estrada Engenheiro Jaime Ornelas Camacho",
+    "oneway": "no",
+    "sidewalk:both": "separate",
+    "smoothness": "excellent",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Engenheiro Jaime Ornelas Camacho"
+  }
+},
+{
+  "type": "way",
+  "id": 174667092,
+  "center": {
+    "lat": 32.7426011,
+    "lon": -16.9386697
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Vereda do Areeiro",
+    "note": "one way",
+    "oneway": "yes",
+    "sac_scale": "demanding_mountain_hiking",
+    "tunnel": "yes",
+    "tunnel:name": "Gato"
+  }
+},
+{
+  "type": "way",
+  "id": 174668472,
+  "center": {
+    "lat": 32.7528945,
+    "lon": -16.9382407
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Vereda do Areeiro",
+    "note": "added one way. will reopend the route on the end of april 2026",
+    "oneway": "yes",
+    "sac_scale": "demanding_mountain_hiking",
+    "surface": "ground",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 174842414,
+  "center": {
+    "lat": 32.7706733,
+    "lon": -16.9435181
+  },
+  "tags": {
+    "bicycle": "no",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde superior",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 174842416,
+  "center": {
+    "lat": 32.7704562,
+    "lon": -16.9435549
+  },
+  "tags": {
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Pico Ruivo",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 174842418,
+  "center": {
+    "lat": 32.7697882,
+    "lon": -16.9445432
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 174842423,
+  "center": {
+    "lat": 32.7691887,
+    "lon": -16.9453109
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 174842427,
+  "center": {
+    "lat": 32.7678460,
+    "lon": -16.9476803
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 174842428,
+  "center": {
+    "lat": 32.7675011,
+    "lon": -16.9482870
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 174842429,
+  "center": {
+    "lat": 32.7678277,
+    "lon": -16.9483130
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 174842430,
+  "center": {
+    "lat": 32.7684328,
+    "lon": -16.9481842
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 175410495,
+  "center": {
+    "lat": 32.6502525,
+    "lon": -16.9407036
+  },
+  "tags": {
+    "foot": "no",
+    "headlight": "required",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "50",
+    "name": "Avenida Dom Teodoro Faria",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 186893874,
+  "center": {
+    "lat": 32.7592762,
+    "lon": -17.1394513
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada da Rocha Vermelha",
+    "tunnel": "yes",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 187908122,
+  "center": {
+    "lat": 32.7867818,
+    "lon": -17.0695078
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada Fajã da Ama",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada Fajã do Rodrigues",
+    "oneway": "no",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 188755164,
+  "center": {
+    "lat": 32.7650930,
+    "lon": -16.9201731
+  },
+  "tags": {
+    "access": "no",
+    "layer": "-1",
+    "name": "Levada dos Tornos",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 190644685,
+  "center": {
+    "lat": 32.7842443,
+    "lon": -16.9088242
+  },
+  "tags": {
+    "name": "Lagoa",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 193325310,
+  "center": {
+    "lat": 32.7799991,
+    "lon": -16.9316850
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde",
+    "note": "Need a light for the tunnels. Can't stand up straight in tunnels",
+    "sac_scale": "mountain_hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 193325313,
+  "center": {
+    "lat": 32.7828182,
+    "lon": -16.9269412
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde",
+    "note": "Need a torche for the tunnels. Can't stand up straight in tunnels",
+    "sac_scale": "mountain_hiking",
+    "surface": "concrete",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 193325316,
+  "center": {
+    "lat": 32.7840542,
+    "lon": -16.9263946
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde",
+    "note": "Need a light for the tunnels. Can't stand up straight in tunnels",
+    "sac_scale": "mountain_hiking",
+    "surface": "concrete",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 214794990,
+  "center": {
+    "lat": 32.7789913,
+    "lon": -17.0492243
+  },
+  "tags": {
+    "alt_name": "Levada Fajã da Ama",
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "source": "bing",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 222697759,
+  "center": {
+    "lat": 32.7694821,
+    "lon": -17.1552571
+  },
+  "tags": {
+    "highway": "path",
+    "layer": "-1",
+    "name": "Túnel das Estrebarias (Levada do Furado Velho)",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 223056649,
+  "center": {
+    "lat": 32.7733764,
+    "lon": -17.1222877
+  },
+  "tags": {
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Seixal",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 223803745,
+  "center": {
+    "lat": 32.7538310,
+    "lon": -17.0240096
+  },
+  "tags": {
+    "access": "no",
+    "alt_name": "Levada Fajã da Ama",
+    "layer": "-2",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "yes",
+    "tunnel:name": "Encumeada",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 244998025,
+  "center": {
+    "lat": 32.6533645,
+    "lon": -16.9732258
+  },
+  "tags": {
+    "headlight": "required",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "Estrada Regional 113",
+    "ref": "ER113",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Câmara de Lobos"
+  }
+},
+{
+  "type": "way",
+  "id": 254626016,
+  "center": {
+    "lat": 32.7796912,
+    "lon": -16.8966741
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 266000222,
+  "center": {
+    "lat": 32.7717358,
+    "lon": -16.9419170
+  },
+  "tags": {
+    "bicycle": "no",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde superior",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 266451172,
+  "center": {
+    "lat": 32.8533230,
+    "lon": -17.1734420
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 307276320,
+  "center": {
+    "lat": 32.6484714,
+    "lon": -16.9108747
+  },
+  "tags": {
+    "access": "customers",
+    "highway": "footway",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "Arcadas de São Francisco",
+    "surface": "concrete",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 314323542,
+  "center": {
+    "lat": 32.7419705,
+    "lon": -16.8544559
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 314323543,
+  "center": {
+    "lat": 32.7419797,
+    "lon": -16.8544653
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 319586028,
+  "center": {
+    "lat": 32.8533427,
+    "lon": -17.1732517
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 319635871,
+  "center": {
+    "lat": 32.7704419,
+    "lon": -16.9435655
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 319723934,
+  "center": {
+    "lat": 32.7649756,
+    "lon": -17.1315444
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Rocha Vermelha",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 319739131,
+  "center": {
+    "lat": 32.7512992,
+    "lon": -17.0282110
+  },
+  "tags": {
+    "layer": "-2",
+    "name": "Levada das Rabaças",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 319739132,
+  "center": {
+    "lat": 32.7542006,
+    "lon": -17.0192049
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "type": "Drucktunnel unter der Straße durch",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 319739135,
+  "center": {
+    "lat": 32.7513760,
+    "lon": -17.0282123
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 365043363,
+  "center": {
+    "lat": 32.8259322,
+    "lon": -17.1579193
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Cedros",
+    "tunnel": "yes",
+    "waterway": "drain"
+  }
+},
+{
+  "type": "way",
+  "id": 366045729,
+  "center": {
+    "lat": 32.7542310,
+    "lon": -17.0218401
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 366045733,
+  "center": {
+    "lat": 32.7543185,
+    "lon": -17.0232384
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 366045734,
+  "center": {
+    "lat": 32.7542261,
+    "lon": -17.0250812
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 385356697,
+  "center": {
+    "lat": 32.7670400,
+    "lon": -17.0566994
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 385356708,
+  "center": {
+    "lat": 32.7665736,
+    "lon": -17.0561257
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 385608079,
+  "center": {
+    "lat": 32.7451334,
+    "lon": -16.8297354
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "surface": "ground",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain"
+  }
+},
+{
+  "type": "way",
+  "id": 385628549,
+  "center": {
+    "lat": 32.7163505,
+    "lon": -16.9097008
+  },
+  "tags": {
+    "access": "no",
+    "layer": "-1",
+    "name": "Levada dos Tornos",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 388966745,
+  "center": {
+    "lat": 32.7809180,
+    "lon": -16.9070363
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 388966755,
+  "center": {
+    "lat": 32.7839774,
+    "lon": -16.9067768
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 388966761,
+  "center": {
+    "lat": 32.7536930,
+    "lon": -17.1332456
+  },
+  "tags": {
+    "alt_name": "Levada do Paul",
+    "layer": "-1",
+    "name": "Levada do Paul 2",
+    "tunnel": "yes",
+    "usage": "headrace",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 388966764,
+  "center": {
+    "lat": 32.7500804,
+    "lon": -16.9390560
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Vereda do Areeiro",
+    "note": "one way",
+    "oneway": "yes",
+    "sac_scale": "demanding_mountain_hiking",
+    "surface": "ground",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 388966787,
+  "center": {
+    "lat": 32.7798726,
+    "lon": -16.8999702
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "note": "yes, the levada flows around a rock; the path goes straight through the rock by a later created cutting",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 431417874,
+  "center": {
+    "lat": 32.6690049,
+    "lon": -16.9764810
+  },
+  "tags": {
+    "highway": "path",
+    "layer": "-1",
+    "name": "Vereda do Ernesto",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 441945290,
+  "center": {
+    "lat": 32.7460985,
+    "lon": -16.8152423
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.2"
+  }
+},
+{
+  "type": "way",
+  "id": 448375353,
+  "center": {
+    "lat": 32.7874701,
+    "lon": -17.0350596
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira dos Agriões",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 450743720,
+  "center": {
+    "lat": 32.6811258,
+    "lon": -16.9896015
+  },
+  "tags": {
+    "access": "no",
+    "layer": "-1",
+    "name": "Túnel do Covão",
+    "tunnel": "yes",
+    "tunnel:name": "Covao",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 451257594,
+  "center": {
+    "lat": 32.7827821,
+    "lon": -17.0602966
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada Fajã da Ama",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada Fajã do Rodrigues",
+    "oneway": "no",
+    "tunnel": "yes",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 451257595,
+  "center": {
+    "lat": 32.7837789,
+    "lon": -17.0606277
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada Fajã da Ama",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada Fajã do Rodrigues",
+    "oneway": "no",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 451560447,
+  "center": {
+    "lat": 32.7635410,
+    "lon": -17.0530245
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 451615700,
+  "center": {
+    "lat": 32.7209739,
+    "lon": -16.9919202
+  },
+  "tags": {
+    "access": "no",
+    "foot": "no",
+    "layer": "-1",
+    "name": "Túnel do Pico Grande",
+    "name:en": "Tunnel of Pico Grande",
+    "oneway": "yes",
+    "tunnel": "yes",
+    "tunnel:name": "Pico Grande",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 483081430,
+  "center": {
+    "lat": 32.7352540,
+    "lon": -16.8857476
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 483081431,
+  "center": {
+    "lat": 32.7351242,
+    "lon": -16.8859521
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 526275189,
+  "center": {
+    "lat": 32.6531832,
+    "lon": -16.8432472
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Azenha",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 537269752,
+  "center": {
+    "lat": 32.7586223,
+    "lon": -17.1392502
+  },
+  "tags": {
+    "layer": "1",
+    "location": "overground",
+    "man_made": "pipeline",
+    "name": "Túnel do Monte das Levadinhas",
+    "substance": "water",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 564825050,
+  "center": {
+    "lat": 32.6520540,
+    "lon": -16.9265003
+  },
+  "tags": {
+    "foot": "no",
+    "headlight": "required",
+    "highway": "secondary",
+    "lanes": "1",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "60",
+    "name": "Estrada Regional 116",
+    "oneway": "yes",
+    "ref": "ER116",
+    "sidewalk": "no",
+    "smoothness": "excellent",
+    "source:maxspeed": "sign",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Levada do Cavalo"
+  }
+},
+{
+  "type": "way",
+  "id": 564847692,
+  "center": {
+    "lat": 32.6470197,
+    "lon": -16.9224329
+  },
+  "tags": {
+    "highway": "residential",
+    "lanes": "1",
+    "layer": "-1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Bairro do Hospital",
+    "oneway": "yes",
+    "sidewalk": "both",
+    "source:maxspeed": "PT:zone30",
+    "surface": "asphalt",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 577542445,
+  "center": {
+    "lat": 32.6520905,
+    "lon": -16.9265843
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-2",
+    "name": "Ribeiro Seco",
+    "source": "Bing",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 577542447,
+  "center": {
+    "lat": 32.6533969,
+    "lon": -16.9276970
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeiro Seco",
+    "source": "Bing",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 620861508,
+  "center": {
+    "lat": 32.6861380,
+    "lon": -16.9027346
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Tornos",
+    "source": "survey",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 622146360,
+  "center": {
+    "lat": 32.7846099,
+    "lon": -17.0641490
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada Fajã da Ama",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada Fajã do Rodrigues",
+    "oneway": "no",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 623421207,
+  "center": {
+    "lat": 32.7350801,
+    "lon": -16.8862843
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Juncal",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 623591265,
+  "center": {
+    "lat": 32.8156554,
+    "lon": -16.9253078
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 623591267,
+  "center": {
+    "lat": 32.8151924,
+    "lon": -16.9258181
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 623591268,
+  "center": {
+    "lat": 32.8156741,
+    "lon": -16.9254618
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624175445,
+  "center": {
+    "lat": 32.7744915,
+    "lon": -16.9354406
+  },
+  "tags": {
+    "name": "Caldeirão Verde",
+    "natural": "water",
+    "water": "pond"
+  }
+},
+{
+  "type": "way",
+  "id": 624192415,
+  "center": {
+    "lat": 32.7849894,
+    "lon": -16.9230360
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "description": "Need a lamp for the tunnels. Can't stand up straight in tunnels",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 624196702,
+  "center": {
+    "lat": 32.7696356,
+    "lon": -16.9477959
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 624196707,
+  "center": {
+    "lat": 32.7690953,
+    "lon": -16.9475788
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 624484462,
+  "center": {
+    "lat": 32.7399086,
+    "lon": -16.8529958
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484470,
+  "center": {
+    "lat": 32.7392706,
+    "lon": -16.8517818
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484472,
+  "center": {
+    "lat": 32.7393004,
+    "lon": -16.8517777
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 624484474,
+  "center": {
+    "lat": 32.7393704,
+    "lon": -16.8514432
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484476,
+  "center": {
+    "lat": 32.7393657,
+    "lon": -16.8514405
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 624484478,
+  "center": {
+    "lat": 32.7392897,
+    "lon": -16.8522799
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484480,
+  "center": {
+    "lat": 32.7392151,
+    "lon": -16.8522577
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 624484482,
+  "center": {
+    "lat": 32.7392047,
+    "lon": -16.8505628
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 624484484,
+  "center": {
+    "lat": 32.7391854,
+    "lon": -16.8505893
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484486,
+  "center": {
+    "lat": 32.7390010,
+    "lon": -16.8503458
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484488,
+  "center": {
+    "lat": 32.7390331,
+    "lon": -16.8499757
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 624484490,
+  "center": {
+    "lat": 32.7389663,
+    "lon": -16.8499637
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 624520017,
+  "center": {
+    "lat": 32.7634596,
+    "lon": -17.0533099
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "cutting": "yes",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "sac_scale": "mountain_hiking",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 626449809,
+  "center": {
+    "lat": 32.8041455,
+    "lon": -16.9341156
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 626449811,
+  "center": {
+    "lat": 32.8041401,
+    "lon": -16.9341025
+  },
+  "tags": {
+    "access": "permissive",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "surface": "ground",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 693429096,
+  "center": {
+    "lat": 32.7535448,
+    "lon": -17.1327094
+  },
+  "tags": {
+    "alt_name": "Levada do Paul 1",
+    "layer": "-1",
+    "name": "Levada do Alecrim",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693717665,
+  "center": {
+    "lat": 32.7796466,
+    "lon": -16.8996469
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "note": "yes, the levada flows around a rock; the path goes straight through the rock by a later created cutting",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693717667,
+  "center": {
+    "lat": 32.7810098,
+    "lon": -16.9005465
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693717672,
+  "center": {
+    "lat": 32.7817314,
+    "lon": -16.9023081
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693717673,
+  "center": {
+    "lat": 32.7815387,
+    "lon": -16.9015126
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693724395,
+  "center": {
+    "lat": 32.7790271,
+    "lon": -16.9218485
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 693732693,
+  "center": {
+    "lat": 32.7400936,
+    "lon": -16.8543353
+  },
+  "tags": {
+    "alt_name": "Levada da Serra do Faial",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "service": "irrigation",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.6"
+  }
+},
+{
+  "type": "way",
+  "id": 693754662,
+  "center": {
+    "lat": 32.7411488,
+    "lon": -16.8445239
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain"
+  }
+},
+{
+  "type": "way",
+  "id": 693754665,
+  "center": {
+    "lat": 32.7435088,
+    "lon": -16.8413324
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain"
+  }
+},
+{
+  "type": "way",
+  "id": 693794336,
+  "center": {
+    "lat": 32.7836454,
+    "lon": -16.9058868
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698103144,
+  "center": {
+    "lat": 32.7799937,
+    "lon": -16.9316835
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698103146,
+  "center": {
+    "lat": 32.7840370,
+    "lon": -16.9263676
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698103147,
+  "center": {
+    "lat": 32.7828199,
+    "lon": -16.9269215
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132249,
+  "center": {
+    "lat": 32.7674728,
+    "lon": -16.9479794
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132253,
+  "center": {
+    "lat": 32.7696271,
+    "lon": -16.9478091
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "stream",
+    "width": "0.2"
+  }
+},
+{
+  "type": "way",
+  "id": 698132255,
+  "center": {
+    "lat": 32.7691006,
+    "lon": -16.9475912
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "stream",
+    "width": "0.2"
+  }
+},
+{
+  "type": "way",
+  "id": 698132257,
+  "center": {
+    "lat": 32.7678235,
+    "lon": -16.9483296
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132258,
+  "center": {
+    "lat": 32.7684361,
+    "lon": -16.9482001
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "stream",
+    "width": "0.2"
+  }
+},
+{
+  "type": "way",
+  "id": 698132260,
+  "center": {
+    "lat": 32.7675324,
+    "lon": -16.9478889
+  },
+  "tags": {
+    "access": "permissive",
+    "bicycle": "no",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão do Inferno",
+    "note:access": "this part is accessible via the tunnel (Pico Ruivo tunnel)",
+    "sac_scale": "hiking",
+    "surface": "concrete",
+    "trail_visibility": "excellent",
+    "tunnel": "yes",
+    "website:access": "https://www.alltrails.com/trail/portugal/madeira--2/levada-do-caldeirao-verde-caldeirao-do-inferno"
+  }
+},
+{
+  "type": "way",
+  "id": 698132264,
+  "center": {
+    "lat": 32.7678307,
+    "lon": -16.9476904
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132267,
+  "center": {
+    "lat": 32.7691832,
+    "lon": -16.9453053
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132268,
+  "center": {
+    "lat": 32.7697823,
+    "lon": -16.9445429
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132270,
+  "center": {
+    "lat": 32.7698394,
+    "lon": -16.9443232
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132273,
+  "center": {
+    "lat": 32.7704248,
+    "lon": -16.9435488
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132276,
+  "center": {
+    "lat": 32.7706741,
+    "lon": -16.9435110
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde superior",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132278,
+  "center": {
+    "lat": 32.7756275,
+    "lon": -16.9356855
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132282,
+  "center": {
+    "lat": 32.7849827,
+    "lon": -16.9230727
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698132284,
+  "center": {
+    "lat": 32.7845015,
+    "lon": -16.9253790
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698929364,
+  "center": {
+    "lat": 32.7704438,
+    "lon": -16.9450014
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698929368,
+  "center": {
+    "lat": 32.7708008,
+    "lon": -16.9434341
+  },
+  "tags": {
+    "bicycle": "no",
+    "highway": "steps",
+    "incline": "up",
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde superior",
+    "sac_scale": "hiking",
+    "surface": "concrete",
+    "trail_visibility": "excellent",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 698929371,
+  "center": {
+    "lat": 32.7700803,
+    "lon": -16.9485444
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "stream",
+    "width": "0.1"
+  }
+},
+{
+  "type": "way",
+  "id": 698929379,
+  "center": {
+    "lat": 32.7681804,
+    "lon": -16.9483285
+  },
+  "tags": {
+    "boat": "no",
+    "layer": "-1",
+    "name": "Levada do Caldeirão do Inferno",
+    "source:width": "estimated",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 698929384,
+  "center": {
+    "lat": 32.7836644,
+    "lon": -16.9061865
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 712084923,
+  "center": {
+    "lat": 32.6781172,
+    "lon": -16.9813696
+  },
+  "tags": {
+    "headlight": "required",
+    "highway": "secondary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "-1",
+    "lit": "yes",
+    "motor_vehicle": "yes",
+    "name": "ER 117",
+    "ref": "ER117",
+    "start_date": "2023-05-28",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel do Foro"
+  }
+},
+{
+  "type": "way",
+  "id": 784331420,
+  "center": {
+    "lat": 32.7524936,
+    "lon": -17.0383862
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 784331421,
+  "center": {
+    "lat": 32.7525890,
+    "lon": -17.0375705
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 784331426,
+  "center": {
+    "lat": 32.7550446,
+    "lon": -17.0444195
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 784331427,
+  "center": {
+    "lat": 32.7518251,
+    "lon": -17.0400224
+  },
+  "tags": {
+    "layer": "-2",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 784331430,
+  "center": {
+    "lat": 32.7524869,
+    "lon": -17.0307473
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 784331433,
+  "center": {
+    "lat": 32.7536474,
+    "lon": -17.0334494
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 954955007,
+  "center": {
+    "lat": 32.7972836,
+    "lon": -17.0440253
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Ribeira do Passo",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 973130672,
+  "center": {
+    "lat": 32.7867749,
+    "lon": -17.0695125
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130673,
+  "center": {
+    "lat": 32.7886796,
+    "lon": -17.0749262
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130677,
+  "center": {
+    "lat": 32.7846193,
+    "lon": -17.0642351
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130678,
+  "center": {
+    "lat": 32.7845998,
+    "lon": -17.0641510
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130679,
+  "center": {
+    "lat": 32.7828855,
+    "lon": -17.0603736
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130680,
+  "center": {
+    "lat": 32.7837769,
+    "lon": -17.0606466
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130683,
+  "center": {
+    "lat": 32.7793344,
+    "lon": -17.0587910
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 973130684,
+  "center": {
+    "lat": 32.7794618,
+    "lon": -17.0576238
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada Fajã do Rodrigues",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1047497672,
+  "center": {
+    "lat": 32.7820976,
+    "lon": -16.9062414
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Ribeira da Silveira",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1047497675,
+  "center": {
+    "lat": 32.7823707,
+    "lon": -16.9019804
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1090838431,
+  "center": {
+    "lat": 32.7517845,
+    "lon": -17.0402712
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1090838432,
+  "center": {
+    "lat": 32.7522729,
+    "lon": -17.0410315
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1093331478,
+  "center": {
+    "lat": 32.7836955,
+    "lon": -16.9064459
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1095223440,
+  "center": {
+    "lat": 32.8153704,
+    "lon": -16.9254692
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1095223442,
+  "center": {
+    "lat": 32.8169444,
+    "lon": -16.9247050
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1108191562,
+  "center": {
+    "lat": 32.7544157,
+    "lon": -17.1357955
+  },
+  "tags": {
+    "ele:max": "1280",
+    "name": "Câmara de Carga do Paul",
+    "natural": "water",
+    "water": "basin"
+  }
+},
+{
+  "type": "way",
+  "id": 1159624621,
+  "center": {
+    "lat": 32.7471859,
+    "lon": -16.8243438
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1159635815,
+  "center": {
+    "lat": 32.7493572,
+    "lon": -16.8112800
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1159635816,
+  "center": {
+    "lat": 32.7493020,
+    "lon": -16.8113941
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "no",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1159635817,
+  "center": {
+    "lat": 32.7467593,
+    "lon": -16.8144355
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.2"
+  }
+},
+{
+  "type": "way",
+  "id": 1160250065,
+  "center": {
+    "lat": 32.8359281,
+    "lon": -17.2071733
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "source": "http://www.visitmadeira.pt/images/originals/pdfs/Passeios%20a%20P%C3%A9/PR7%20-%20Levada%20do%20Moinho/PR7-LevadaMoinho_PT.pdf",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160250066,
+  "center": {
+    "lat": 32.8399182,
+    "lon": -17.2049159
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160250067,
+  "center": {
+    "lat": 32.8375056,
+    "lon": -17.2052186
+  },
+  "tags": {
+    "covered": "yes",
+    "disused": "yes",
+    "intermittent": "no",
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160571626,
+  "center": {
+    "lat": 32.7541331,
+    "lon": -17.0213710
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160571627,
+  "center": {
+    "lat": 32.7541250,
+    "lon": -17.0212825
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160719894,
+  "center": {
+    "lat": 32.8066655,
+    "lon": -16.9395770
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1160719899,
+  "center": {
+    "lat": 32.8151675,
+    "lon": -16.9258017
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Rei",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1172734194,
+  "center": {
+    "lat": 32.7519844,
+    "lon": -17.0498289
+  },
+  "tags": {
+    "alt_name": "Levada do Pico Medonho",
+    "layer": "-1",
+    "name": "Levada da Serra",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1172734196,
+  "center": {
+    "lat": 32.7546217,
+    "lon": -17.0521877
+  },
+  "tags": {
+    "alt_name": "Levada do Pico Medonho",
+    "layer": "-1",
+    "name": "Levada da Serra",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1172734198,
+  "center": {
+    "lat": 32.7548574,
+    "lon": -17.0527795
+  },
+  "tags": {
+    "alt_name": "Levada do Pico Medonho",
+    "layer": "-1",
+    "name": "Levada da Serra",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1187891166,
+  "center": {
+    "lat": 32.6488311,
+    "lon": -16.9075709
+  },
+  "tags": {
+    "highway": "footway",
+    "indoor": "yes",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "Beco de San Sebastião",
+    "smoothness": "intermediate",
+    "surface": "sett",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1209245315,
+  "center": {
+    "lat": 32.7562804,
+    "lon": -17.0244289
+  },
+  "tags": {
+    "alt_name": "ER 102",
+    "foot": "no",
+    "headlight": "required",
+    "highway": "primary",
+    "lanes": "2",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "layer": "-1",
+    "lit": "yes",
+    "maxheight": "default",
+    "maxspeed": "70",
+    "minspeed": "50",
+    "name": "Via Expresso 4",
+    "ref": "VE4",
+    "sidewalk": "both",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "tunnel:name": "Túnel da Encumeada",
+    "wikidata": "Q98929949"
+  }
+},
+{
+  "type": "way",
+  "id": 1218002458,
+  "center": {
+    "lat": 32.6485809,
+    "lon": -16.9106157
+  },
+  "tags": {
+    "highway": "footway",
+    "layer": "-1",
+    "lit": "yes",
+    "name": "Beco Joaquim Sanches",
+    "surface": "concrete",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1228680680,
+  "center": {
+    "lat": 32.7387758,
+    "lon": -16.7970725
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Maroços 3",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1228714126,
+  "center": {
+    "lat": 32.7252650,
+    "lon": -16.9190488
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Blandy",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1228884398,
+  "center": {
+    "lat": 32.7568890,
+    "lon": -17.1119929
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Ribeira Grande",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1228941905,
+  "center": {
+    "lat": 32.7769021,
+    "lon": -17.0323489
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira da Vargem",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1234357399,
+  "center": {
+    "lat": 32.8531652,
+    "lon": -17.1799954
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "source": "http://www.visitmadeira.pt/images/originals/pdfs/Passeios%20a%20P%C3%A9/PR7%20-%20Levada%20do%20Moinho/PR7-LevadaMoinho_PT.pdf",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1234357402,
+  "center": {
+    "lat": 32.8548427,
+    "lon": -17.1764901
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1251694480,
+  "center": {
+    "lat": 32.8333806,
+    "lon": -17.1567979
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Cedros",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1251694481,
+  "center": {
+    "lat": 32.8300003,
+    "lon": -17.1577960
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Cedros",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1251694483,
+  "center": {
+    "lat": 32.8291962,
+    "lon": -17.1579816
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Cedros",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1251726852,
+  "center": {
+    "lat": 32.7632965,
+    "lon": -16.9339405
+  },
+  "tags": {
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Pico Ruivo",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1251726853,
+  "center": {
+    "lat": 32.7704531,
+    "lon": -16.9435576
+  },
+  "tags": {
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde superior",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252556424,
+  "center": {
+    "lat": 32.6759887,
+    "lon": -16.9809069
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252825885,
+  "center": {
+    "lat": 32.7733717,
+    "lon": -17.1222859
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Seixal",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252827487,
+  "center": {
+    "lat": 32.7717337,
+    "lon": -16.9419131
+  },
+  "tags": {
+    "layer": "-1",
+    "lit": "no",
+    "name": "Levada do Caldeirão Verde superior",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252958885,
+  "center": {
+    "lat": 32.7023600,
+    "lon": -16.9894148
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Corrida ou da Rouca",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252958886,
+  "center": {
+    "lat": 32.7022161,
+    "lon": -16.9893734
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Corrida ou da Rouca East",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1252958888,
+  "center": {
+    "lat": 32.7017054,
+    "lon": -16.9892436
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Corrida ou da Rouca East",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1263863829,
+  "center": {
+    "lat": 32.7532201,
+    "lon": -17.0262405
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1263863834,
+  "center": {
+    "lat": 32.7543861,
+    "lon": -17.0229423
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Norte",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1266926837,
+  "center": {
+    "lat": 32.7386873,
+    "lon": -16.7977534
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caniçal",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1316918081,
+  "center": {
+    "lat": 32.6488077,
+    "lon": -16.9288596
+  },
+  "tags": {
+    "highway": "proposed",
+    "name": "“Nova Ligação Amparo/Lazareto",
+    "source": "https://joram.madeira.gov.pt/joram/1serie/Ano%20de%202024/ISerie-142-2024-09-11sup5.pdf",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1340611848,
+  "center": {
+    "lat": 32.8376423,
+    "lon": -17.2048483
+  },
+  "tags": {
+    "covered": "yes",
+    "disused": "yes",
+    "intermittent": "no",
+    "layer": "-1",
+    "name": "Levada do Moinho",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1415410486,
+  "center": {
+    "lat": 32.8514110,
+    "lon": -17.1661087
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Ribeira da Janela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1422491941,
+  "center": {
+    "lat": 32.7832465,
+    "lon": -16.9236999
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1424037092,
+  "center": {
+    "lat": 32.6506821,
+    "lon": -16.9596855
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Piornais",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1424037093,
+  "center": {
+    "lat": 32.6495847,
+    "lon": -16.9584985
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada dos Piornais",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1429801165,
+  "center": {
+    "lat": 32.7518477,
+    "lon": -17.1316592
+  },
+  "tags": {
+    "alt_name": "Levada do Paul",
+    "layer": "-1",
+    "name": "Levada do Paul 2",
+    "tunnel": "culvert",
+    "usage": "headrace",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1429801167,
+  "center": {
+    "lat": 32.7506406,
+    "lon": -17.1283192
+  },
+  "tags": {
+    "alt_name": "Levada do Paul",
+    "layer": "-1",
+    "name": "Levada do Paul 2",
+    "tunnel": "yes",
+    "usage": "headrace",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1430192733,
+  "center": {
+    "lat": 32.7437487,
+    "lon": -16.8395248
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1430634548,
+  "center": {
+    "lat": 32.7634756,
+    "lon": -17.0531571
+  },
+  "tags": {
+    "disused": "yes",
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1430634574,
+  "center": {
+    "lat": 32.7670391,
+    "lon": -17.0567100
+  },
+  "tags": {
+    "disused": "yes",
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1430634578,
+  "center": {
+    "lat": 32.7665648,
+    "lon": -17.0561267
+  },
+  "tags": {
+    "disused": "yes",
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1430634580,
+  "center": {
+    "lat": 32.7635330,
+    "lon": -17.0530196
+  },
+  "tags": {
+    "disused": "yes",
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Levada da Ribeira do Inferno",
+    "tunnel": "yes",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1431690924,
+  "center": {
+    "lat": 32.7387013,
+    "lon": -16.7976686
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caniçal",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1436919362,
+  "center": {
+    "lat": 33.0762680,
+    "lon": -16.3308706
+  },
+  "tags": {
+    "name": "IGA",
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 1441953484,
+  "center": {
+    "lat": 32.6533508,
+    "lon": -16.8432121
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Azenha",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "ditch",
+    "width": "0.3"
+  }
+},
+{
+  "type": "way",
+  "id": 1462347452,
+  "center": {
+    "lat": 32.6475251,
+    "lon": -16.9071159
+  },
+  "tags": {
+    "covered": "yes",
+    "highway": "pedestrian",
+    "lit": "yes",
+    "name": "Travessa dos Varadouros",
+    "smoothness": "good",
+    "surface": "sett",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1473924473,
+  "center": {
+    "lat": 32.7853468,
+    "lon": -16.9073546
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada do Caldeirão Verde",
+    "source:width": "estimated",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1482518796,
+  "center": {
+    "lat": 32.8296138,
+    "lon": -17.1573711
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira da Lage",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1482518798,
+  "center": {
+    "lat": 32.8288877,
+    "lon": -17.1576270
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira da Lage",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1482518800,
+  "center": {
+    "lat": 32.8321381,
+    "lon": -17.1574653
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira da Lage",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1482518804,
+  "center": {
+    "lat": 32.8325265,
+    "lon": -17.1578377
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira da Lage",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1509282681,
+  "center": {
+    "lat": 32.7460237,
+    "lon": -16.8369774
+  },
+  "tags": {
+    "layer": "-1",
+    "name": "Levada da Portela",
+    "tunnel": "culvert",
+    "usage": "irrigation",
+    "waterway": "drain",
+    "width": "0.5"
+  }
+},
+{
+  "type": "way",
+  "id": 1523960369,
+  "center": {
+    "lat": 32.7796469,
+    "lon": -16.8982193
+  },
+  "tags": {
+    "intermittent": "yes",
+    "layer": "-1",
+    "name": "Ribeira do Seixal",
+    "tunnel": "culvert",
+    "waterway": "stream"
+  }
+},
+{
+  "type": "way",
+  "id": 1571976522,
+  "center": {
+    "lat": 32.7419499,
+    "lon": -16.8544092
+  },
+  "tags": {
+    "access": "permissive",
+    "alt_name": "Levada da Serra do Faial",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "highway": "path",
+    "layer": "-1",
+    "name": "Levada do Furado",
+    "sac_scale": "hiking",
+    "surface": "ground",
+    "tunnel": "yes",
+    "width": "1"
+  }
+}
+
+  ]
+}

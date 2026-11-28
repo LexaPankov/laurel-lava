@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173d22">
+<title>Laurel &amp; Lava</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="brand" id="home" aria-label="Madeira Trail Tales home">Madeira <span>Trail Tales</span></button>
+    <span class="sp"></span>
+    <span class="pts" title="Points to spend"><span id="ptsval">0</span> pts</span>
+    <label class="switch"><input type="checkbox" id="demo"> Demo mode</label>
+  </div>
+  <div class="demo-ribbon" role="status">
+    <span>Demo mode is on: arrivals, codes and crowd levels are simulated for judging.</span>
+    <label>Day: <select id="simday"><option value="auto">Real date</option><option value="weekday">Simulate weekday</option><option value="weekend">Simulate weekend</option></select></label>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<nav class="tabs hidden" aria-label="Experience">
+  <button data-tab="route"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Route</button>
+  <button data-tab="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</button>
+  <button data-tab="storybook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h6v18H6a2 2 0 01-2-2zM12 3h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"/><path d="M7 8h2M15 8h2"/></svg>Storybook</button>
+  <button data-tab="community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg>Community</button>
+  <button data-tab="rewards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>Rewards</button>
+</nav>
+<template id="scene-tpl"><svg class="scene" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16351f"></stop><stop offset=".5" stop-color="#3f6e48"></stop><stop offset="1" stop-color="#c9b77a"></stop></linearGradient>
+<linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a36"></stop><stop offset="1" stop-color="#0f2a16"></stop></linearGradient>
+<radialGradient id="glow" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#ff7a2a" stop-opacity=".85"></stop><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#173d22" stop-opacity="0"></stop><stop offset=".62" stop-color="#173d22" stop-opacity=".75"></stop><stop offset="1" stop-color="#173d22" stop-opacity=".96"></stop></linearGradient>
+<g id="tree"><rect x="-6" y="0" width="12" height="120" fill="#2b1d12"></rect><circle cx="0" cy="-10" r="48" fill="#24502d"></circle><circle cx="-34" cy="14" r="34" fill="#2e6238"></circle><circle cx="34" cy="10" r="36" fill="#1f4627"></circle></g>
+</defs>
+<rect width="1440" height="820" fill="url(#sky)"></rect>
+<path d="M0 360 C220 300 360 330 520 420 L720 560 L920 420 C1080 330 1220 300 1440 350 V820 H0Z" fill="url(#val)"></path>
+<path d="M560 470 L720 600 L880 470 C820 520 620 520 560 470Z" fill="#1d4a6a" opacity=".7"></path>
+<rect x="690" y="520" width="60" height="48" fill="#3b3a36"></rect><rect x="700" y="490" width="40" height="30" fill="#f1ece0"></rect><path d="M696 490 l24 -20 24 20z" fill="#b8492a"></path>
+<g fill="#efe7d6"><rect x="600" y="520" width="34" height="26"></rect><rect x="800" y="516" width="38" height="28"></rect><rect x="640" y="540" width="30" height="22"></rect></g>
+<rect y="560" width="1440" height="260" fill="url(#glow)"></rect>
+<g opacity=".16" fill="#ffffff"><ellipse cx="300" cy="300" rx="260" ry="26"></ellipse><ellipse cx="1150" cy="280" rx="240" ry="24"></ellipse></g>
+<use href="#tree" x="120" y="420"></use><use href="#tree" x="260" y="470"></use><use href="#tree" x="1210" y="430"></use><use href="#tree" x="1340" y="470"></use><use href="#tree" x="40" y="520"></use>
+<g fill="#3f8a4a"><ellipse cx="1080" cy="140" rx="34" ry="12" transform="rotate(-25 1080 140)"></ellipse><ellipse cx="1120" cy="120" rx="34" ry="12" transform="rotate(15 1120 120)"></ellipse><ellipse cx="1150" cy="160" rx="30" ry="11" transform="rotate(-50 1150 160)"></ellipse></g>
+<rect width="1440" height="820" fill="url(#fade)"></rect>
+</svg></template>
+<footer class="wrap foot">Madeira Trail Tales prototype · i-DEMO Hackathon 2026, Team 3 Play Madeira · Cards C08 Over-Tourism, A07 Social Filters, B23 Gift to the Community. Crowd levels, community totals and rewards are simulated. Waypoints are estimates except the São Vicente caves. Map data © OpenStreetMap contributors.</footer>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/registry.js"></script>
+<script src="js/services.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/experiences/laurel-lava.js"></script>
+<script src="js/experiences/team-drafts.js"></script>
+<script src="js/community-demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

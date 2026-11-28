@@ -1,0 +1,1848 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-28T09:47:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "relation",
+  "id": 1354532,
+  "tags": {
+    "fee": "no",
+    "name": "Levada da Serra do Faial",
+    "network": "lwn",
+    "ref": "LSF",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2223213,
+  "tags": {
+    "alt_name": "Promenade",
+    "name": "Passeio Público Marítimo",
+    "network": "lwn",
+    "ref": "PPM",
+    "route": "hiking",
+    "type": "route",
+    "wikidata": "Q138498737"
+  }
+},
+{
+  "type": "relation",
+  "id": 2232229,
+  "tags": {
+    "from": "Praia Formosa",
+    "name": "Passeio Marítimo (Praia Formosa - Câmara de Lobos)",
+    "network": "lwn",
+    "ref": "PPM",
+    "route": "hiking",
+    "to": "Câmara de Lobos",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235095,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "4.3",
+    "fee": "yes",
+    "from": "Rabaçal (ER 105)",
+    "name": "PR 6 - Levada das 25 Fontes",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6:black",
+    "ref": "PR 6",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "25 Fontes",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-6-levada-das-25-fontes/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-6-levada-das-25-fontes/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235097,
+  "tags": {
+    "alt_name": "Levada do Rei",
+    "charge": "3 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "5.3",
+    "fee": "yes",
+    "from": "Quebradas",
+    "name": "PR 18 - Levada do Rei",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "osmc:symbol": "red:yellow:red_lower:PR 18:black",
+    "ref": "PR 18",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Ribeiro Bonito",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-18-levada-do-rei/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-18-levada-do-rei/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235098,
+  "tags": {
+    "charge": "3 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3",
+    "fee": "yes",
+    "from": "Rabaçal (ER 105)",
+    "name": "PR 6.1 - Levada do Risco",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.1:black",
+    "ref": "PR 6.1",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Risco",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-61-levada-do-risco/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-61-levada-do-risco/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235099,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "description": "O percurso de 2,1Km, com a duração de 45 minutos, oferece às pessoas com incapacidade motora e visual usufruírem do contato direto com a Natureza, desenrolando-se ao longo da levada do Caldeirão Verde.",
+    "description:en": "The thematic \"A walk for all\" offers people with physical disabilities the possibility to enjoy direct contact with nature and in particular with pedestrianism.",
+    "distance": "1.9",
+    "fee": "yes",
+    "from": "Queimadas",
+    "name": "PR 9.1 Levada do Caldeirão Verde - Um Caminho para todos",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 9.1:black",
+    "ref": "PR 9.1",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Pico das Pedras",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/queimadas/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/queimadas/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235101,
+  "tags": {
+    "access": "customers",
+    "alt_name": "Vereda da Ponta de São Lourenço",
+    "charge": "3.00 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3",
+    "fee": "yes",
+    "from": "Baia D'Abra",
+    "name": "PR 8 - Vereda da Ponta de São Lourenço",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR 8:black",
+    "ref": "PR 8",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Casa do Sardinha",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-8-vereda-da-ponta-de-sao-lourenco/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-8-vereda-da-ponta-de-sao-lourenco/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235102,
+  "tags": {
+    "alt_name": "Vereda do Arieiro",
+    "charge": "10.50 EUR",
+    "colour": "#038080",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "6.1",
+    "fee": "yes",
+    "from": "Pico do Arieiro",
+    "name": "PR 1 - Vereda do Areeiro",
+    "name:en": "PR1 - Vereda do Areeiro",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR1:black",
+    "ref": "PR 1",
+    "route": "hiking",
+    "to": "Pico Ruivo",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-1-vereda-do-areeiro/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr1-vereda-do-areeiro/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235103,
+  "tags": {
+    "charge": "3 EUR",
+    "colour": "#018080",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "2.8",
+    "fee": "yes",
+    "from": "Achada do Teixeira",
+    "name": "PR 1.2 - Vereda do Pico Ruivo",
+    "network": "rwn",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR 1.2:black",
+    "ref": "PR 1.2",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Pico Ruivo",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-12-vereda-do-pico-ruivo/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-12-vereda-do-pico-ruivo/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2235104,
+  "tags": {
+    "alt_name": "Vereda dos Balcões",
+    "charge": "3 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "1.5",
+    "fee": "yes",
+    "from": "Ribeiro Frio",
+    "name": "PR 11 - Vereda dos Balcões",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR 11:black",
+    "ref": "PR 11",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Balcões",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-11-vereda-dos-balcoes/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-11-vereda-dos-balcoes/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2239198,
+  "tags": {
+    "alt_name": "Caminho Real da Encumeada",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "12.5",
+    "fee": "yes",
+    "from": "Miradouro da Boca da Corrida",
+    "name": "PR 12 - Caminho Real da Encumeada",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 12:black",
+    "ref": "PR 12",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Encumeada",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-12-caminho-real-da-encumeada/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-12-caminho-real-da-encumeada/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2239199,
+  "tags": {
+    "alt_name": "Levada dos Cedros",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "7.2",
+    "fee": "yes",
+    "from": "Fanal",
+    "name": "PR 14 - Levada dos Cedros",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 14:black",
+    "ref": "PR 14",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Curral Falso",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-14-levada-dos-cedros/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-14-levada-dos-cedros/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2754584,
+  "tags": {
+    "alt_name": "Vereda das Funduras",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "8.7",
+    "fee": "yes",
+    "from": "Portela",
+    "name": "PR 5 - Vereda das Funduras",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 5:black",
+    "ref": "PR 5",
+    "route": "hiking",
+    "to": "Maroços",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-5-vereda-das-funduras/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-5-vereda-das-funduras/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2754642,
+  "tags": {
+    "alt_name": "Levada do Moinho",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "10.3",
+    "fee": "yes",
+    "from": "Ribeira da Cruz (ER 101)",
+    "name": "PR 7 - Levada do Moinho",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 7:black",
+    "ref": "PR 7",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Junqueira",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-7-levada-do-moinho/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-7-levada-do-moinho/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2754660,
+  "tags": {
+    "alt_name": "Levada do Furado",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "11",
+    "fee": "yes",
+    "from": "Ribeiro Frio",
+    "name": "PR 10 - Levada do Furado",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 10:black",
+    "ref": "PR 10",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Portela",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-10-levada-do-furado/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-10-levada-do-furado/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2754724,
+  "tags": {
+    "alt_name": "Vereda do Fanal",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "10.8",
+    "fee": "yes",
+    "from": "Assobiadores",
+    "name": "PR 13 - Vereda do Fanal",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 13:black",
+    "ref": "PR 13",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Fanal",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-13-vereda-do-fanal/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-13-vereda-do-fanal/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2754808,
+  "tags": {
+    "alt_name": "Caminho Real do Paúl do Mar",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "1.8",
+    "fee": "yes",
+    "from": "Prazeres",
+    "name": "PR 19 - Caminho Real do Paúl do Mar",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 19:black",
+    "ref": "PR 19",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Paúl do Mar",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-19-caminho-real-do-paul-do-mar/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-19-caminho-real-do-paul-do-mar/",
+    "wikidata": "Q5026764"
+  }
+},
+{
+  "type": "relation",
+  "id": 2755770,
+  "tags": {
+    "alt_name": "Vereda do Chão dos Louros",
+    "distance": "1.9",
+    "name": "PR 22 - Vereda do Chão dos Louros",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 22:black",
+    "ref": "PR 22",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-22-vereda-do-chao-dos-louros/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-22-vereda-do-chao-dos-louros/"
+  }
+},
+{
+  "type": "relation",
+  "id": 2755826,
+  "tags": {
+    "alt_name": "Caminho do Norte",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3.2",
+    "fee": "yes",
+    "from": "Encumeada",
+    "name": "PR 21 - Caminho do Norte",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 21:black",
+    "ref": "PR 21",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Ribeira Grande",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-21-caminho-do-norte/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-21-caminho-do-norte/"
+  }
+},
+{
+  "type": "relation",
+  "id": 3285943,
+  "tags": {
+    "fee": "no",
+    "name": "Levada dos Tornos - Sul",
+    "network": "lwn",
+    "ref": "LTS",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4298335,
+  "tags": {
+    "alt_name": "Vereda da Ilha",
+    "colour": "#008080",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "8.2",
+    "fee": "yes",
+    "from": "Casa de Abrigo do Pico Ruivo",
+    "name": "PR 1.1 - Vereda da Ilha",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 1.1:black",
+    "ref": "PR 1.1",
+    "route": "hiking",
+    "to": "Ilha",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-11-vereda-da-ilha/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-11-vereda-da-ilha/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4298398,
+  "tags": {
+    "alt_name": "Vereda do Urzal",
+    "charge": "4.5 EUR",
+    "colour": "#058080",
+    "distance": "10.3",
+    "fee": "yes",
+    "from": "Curral das Freiras",
+    "name": "PR 2 - Vereda do Urzal",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 2:black",
+    "ref": "PR 2",
+    "route": "hiking",
+    "to": "Lombo do Urzal",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-2-vereda-do-urzal/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-2-vereda-do-urzal/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441613,
+  "tags": {
+    "alt_name": "Levada Fajã do Rodrigues",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3.9",
+    "fee": "yes",
+    "from": "Ginjas",
+    "name": "PR 16 - Levada Fajã do Rodrigues",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 16:black",
+    "ref": "PR 16",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Ribeira do u",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-16-levada-faja-do-rodrigues/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-16-levada-faja-do-rodrigues/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441615,
+  "tags": {
+    "alt_name": "Vereda do Jardim do Mar",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "1.9",
+    "fee": "yes",
+    "from": "Prazeres",
+    "name": "PR 20 - Vereda do Jardim do Mar",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 20:black",
+    "ref": "PR 20",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Jardim do Mar",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-20-vereda-do-jardim-do-mar/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-20-vereda-do-jardim-do-mar/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441701,
+  "tags": {
+    "charge": "3 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "description:en": "Tunnels en route, carry a torch. The path may be slippery, wear anti-slip footwear.",
+    "description:pt": "Existência de túneis, leve lanterna. O piso pode estar escorregadio, leve calçado antiderrapante.",
+    "distance": "8.7",
+    "fee": "yes",
+    "from": "Parque Florestal das Queimadas",
+    "name": "PR 9 - Levada do Caldeirão Verde",
+    "network": "rwn",
+    "note": "Law that sets the fee https://ifcn.madeira.gov.pt/images/Doc_Artigos/Servicos/precoseservicos/ISerie-168-2024-10-22.pdf",
+    "operator": "IFCN",
+    "osmc:symbol": "red:yellow:red_lower:PR 9:black",
+    "ref": "PR 9",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Caldeirão do Inferno",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-9-levada-do-caldeirao-verde/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-9-levada-do-caldeirao-verde/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441702,
+  "tags": {
+    "colour": "#028080",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "11.2",
+    "fee": "yes",
+    "from": "Casa de Abrigo do Pico Ruivo",
+    "name": "PR 1.3 - Vereda da Encumeada",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 1.3:black",
+    "ref": "PR 1.3",
+    "route": "hiking",
+    "to": "Encumeada",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-13-vereda-da-encumeada/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-13-vereda-da-encumeada/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441703,
+  "tags": {
+    "alt_name": "Caminho do Pináculo e Folhadal",
+    "charge": "4.5 EUR",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "15",
+    "fee": "yes",
+    "from": "Lombo do Mouro",
+    "name": "PR 17 - Caminho do Pináculo e Folhadal",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 17:black",
+    "ref": "PR 17",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Encumeada",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-17-caminho-do-pinaculo-e-folhadal/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-17-caminho-do-pinaculo-e-folhadal/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4441705,
+  "tags": {
+    "alt_name": "Vereda da Ribeira da Janela",
+    "from": "Lamaçeiros",
+    "name": "Levada da Ribeira da Janela",
+    "network": "lwn",
+    "operator": "SRA",
+    "ref": "LRJ",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "to": "Origem",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442858,
+  "tags": {
+    "from": "Eira do Serrado",
+    "name": "Vereda das Voltas",
+    "ref": "VV",
+    "route": "hiking",
+    "to": "Curral das Freiras",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442859,
+  "tags": {
+    "from": "Poço da Neve",
+    "name": "Levada da Negra",
+    "ref": "LVN",
+    "route": "hiking",
+    "to": "Curral Velho",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442860,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3.5",
+    "fee": "yes",
+    "from": "Rabaçal (ER 105)",
+    "name": "PR 6.2 - Levada do Alecrim",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.2:black",
+    "ref": "PR 6.2",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Nascente da Levada",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-62-levada-do-alecrim/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-62-levada-do-alecrim/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442861,
+  "tags": {
+    "from": "ER 105",
+    "name": "Levada do Blandy",
+    "network": "lwn",
+    "ref": "LB",
+    "route": "hiking",
+    "to": "Poço",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442863,
+  "tags": {
+    "name": "Vereda da Levada do Caniçal",
+    "network": "lwn",
+    "ref": "LC",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442864,
+  "tags": {
+    "name": "Levada do Moinho",
+    "network": "lwn",
+    "ref": "LM",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442865,
+  "tags": {
+    "from": "Levada do Pico Ruivo",
+    "name": "Vereda da Fajã da Nogueira",
+    "network": "lwn",
+    "ref": "VFN",
+    "route": "hiking",
+    "to": "Fajã da Nogueira",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442866,
+  "tags": {
+    "distance": "1.8",
+    "from": "Rabaçal",
+    "name": "PR 6.3 - Vereda da Lagoa do Vento",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.3:black",
+    "ref": "PR 6.3",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Lagoa do Vento",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-63-vereda-da-lagoa-do-vento/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-63-vereda-da-lagoa-do-vento/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442867,
+  "tags": {
+    "name": "Vereda da Rocha do Navio",
+    "ref": "VRN",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442868,
+  "tags": {
+    "from": "Boca da Corrida",
+    "name": "Vereda da Trompica",
+    "network": "lwn",
+    "ref": "VT",
+    "route": "hiking",
+    "to": "Trompica",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4442869,
+  "tags": {
+    "from": "Boca do Risco",
+    "name": "Vereda do Larano",
+    "ref": "VL",
+    "route": "hiking",
+    "sac_scale": "mountain_hiking",
+    "to": "Larano",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4443090,
+  "tags": {
+    "access": "no",
+    "alt_name": "Levada da Azenha",
+    "from": "Azenha",
+    "name": "PR 23 - Levada da Azenha",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 23:black",
+    "ref": "PR 23",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Caminho Velho do Castelo",
+    "type": "route",
+    "website:de": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-28-levada-da-rocha-vermelha/"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444452,
+  "tags": {
+    "from": "PR 13",
+    "name": "Vereda da Cavaca",
+    "ref": "Cavaca",
+    "route": "hiking",
+    "to": "Caminho Idelfonso de Castro",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444453,
+  "tags": {
+    "from": "Pombais",
+    "incline": "down",
+    "name": "Vereda da Ladeira",
+    "network": "lwn",
+    "ref": "VL",
+    "route": "hiking",
+    "to": "Calhau das Achadas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444454,
+  "tags": {
+    "from": "ER 209",
+    "name": "Terra Chã",
+    "ref": "VTR",
+    "route": "hiking",
+    "to": "ER 221",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444455,
+  "tags": {
+    "alt_name": "Vereda das Cruzinhas",
+    "from": "ER 209",
+    "name": "Vereda das Voltas",
+    "ref": "VC",
+    "route": "hiking",
+    "to": "ER 221",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444456,
+  "tags": {
+    "from": "Achadas da Cruz",
+    "incline": "down",
+    "name": "Vereda do Calhau",
+    "network": "lwn",
+    "ref": "VC",
+    "route": "hiking",
+    "to": "Calhau das Achadas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444477,
+  "tags": {
+    "from": "ER 105",
+    "name": "Vereda do Galhano",
+    "ref": "VG",
+    "route": "hiking",
+    "sac_scale": "mountain_hiking",
+    "to": "PR 15 Levada da Ribeira da Janela",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444478,
+  "tags": {
+    "from": "PR 12 Caminho Real da Encumeada",
+    "name": "Vereda do Pico Grande",
+    "ref": "VPG",
+    "route": "hiking",
+    "sac_scale": "demanding_mountain_hiking",
+    "to": "Pico Grande",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444479,
+  "tags": {
+    "from": "Relvinha",
+    "name": "Vereda da Fajã Escura",
+    "ref": "VFE",
+    "route": "hiking",
+    "to": "Fajã Escura",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444577,
+  "tags": {
+    "from": "Santo Amaro",
+    "name": "Levada do Curral",
+    "network": "lwn",
+    "ref": "LC",
+    "route": "hiking",
+    "to": "Curral das Freiras",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444578,
+  "tags": {
+    "from": "ER 110",
+    "name": "Vereda da Penha D'Águia ao Faial",
+    "ref": "VPDAF",
+    "route": "hiking",
+    "to": "Faial",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444579,
+  "tags": {
+    "from": "ER 110",
+    "name": "Vereda da Penha D'Aguia",
+    "ref": "VPDA",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "to": "Penha D'Aguia",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444580,
+  "tags": {
+    "from": "Campanário",
+    "name": "Vereda do Calhau da Lapa",
+    "ref": "VCL",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "to": "Calhau da Lapa",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4444583,
+  "tags": {
+    "from": "Rua Dr Antonino Costa",
+    "name": "Levada do Bom Sucesso",
+    "ref": "LBS",
+    "route": "hiking",
+    "to": "Babosas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4451073,
+  "tags": {
+    "from": "Fajã",
+    "name": "Vereda da Eira do Mourão",
+    "ref": "VEM",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "to": "Eira do Mourão",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4451074,
+  "tags": {
+    "from": "Meia Légua",
+    "name": "Vereda do Espigão",
+    "ref": "Espigão",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "to": "Espigão",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4462224,
+  "tags": {
+    "from": "Meia Légua",
+    "incline": "up",
+    "name": "Vereda das Furnas",
+    "ref": "Furnas",
+    "route": "hiking",
+    "to": "Furnas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4745247,
+  "tags": {
+    "name": "Levada do Poço do Bezerro",
+    "network": "lwn",
+    "ref": "LPB",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4745248,
+  "tags": {
+    "name": "Levada dos Piornais",
+    "network": "lwn",
+    "ref": "PIORNAIS",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4752386,
+  "tags": {
+    "alt_name": "Levada da Fajã",
+    "fee": "no",
+    "from": "Central Hidroelectrica da Calheta",
+    "name": "Levada Nova da Calheta",
+    "network": "lwn",
+    "ref": "LNCalheta",
+    "route": "hiking",
+    "to": "Ponta do Pargo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4752465,
+  "tags": {
+    "from": "Chão da Ribeira",
+    "name": "Vereda do Lombo Barbinhas",
+    "network": "lwn",
+    "ref": "VLB",
+    "route": "hiking",
+    "sac_scale": "demanding_mountain_hiking",
+    "to": "Paúl da Serra",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 4752515,
+  "tags": {
+    "from": "VE2",
+    "name": "Caminho dos Pessegueiros",
+    "network": "lwn",
+    "ref": "CP",
+    "route": "hiking",
+    "to": "Paúl da Serra",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562105,
+  "tags": {
+    "name": "Vereda da Fajã Grande",
+    "network": "lwn",
+    "ref": "VFG",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562106,
+  "tags": {
+    "from": "Amparo",
+    "name": "Vereda do Pesqueiro",
+    "network": "lwn",
+    "ref": "VP",
+    "roundtrip": "yes",
+    "route": "hiking",
+    "sac_scale": "demanding_mountain_hiking",
+    "to": "sea shore",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562195,
+  "tags": {
+    "name": "Levada do Castelejo",
+    "network": "lwn",
+    "ref": "LC",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562196,
+  "tags": {
+    "name": "Vereda da Terra Baptista",
+    "network": "lwn",
+    "ref": "VTB",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562216,
+  "tags": {
+    "name": "Levada das Faias",
+    "network": "lwn",
+    "note": "Levada in bad condition, especially in the northern part of it.",
+    "ref": "LF",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562217,
+  "tags": {
+    "name": "Levada de Santana",
+    "network": "lwn",
+    "ref": "LS",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562218,
+  "tags": {
+    "name": "Levada dos Tornos - Norte",
+    "network": "lwn",
+    "ref": "LTN",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562363,
+  "tags": {
+    "name": "Levada das Rabaças",
+    "network": "lwn",
+    "ref": "LdR",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562365,
+  "tags": {
+    "name": "Vereda da Atalaia",
+    "network": "lwn",
+    "ref": "VdA",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5562366,
+  "tags": {
+    "from": "Massapez",
+    "name": "Vereda dos Zimbreiros",
+    "network": "lwn",
+    "ref": "VdZ",
+    "route": "hiking",
+    "sac_scale": "mountain_hiking",
+    "to": "Paúl do Mar",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5563074,
+  "tags": {
+    "name": "Levada do Norte (South)",
+    "network": "lwn",
+    "ref": "LNS",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5573596,
+  "tags": {
+    "from": "Fanal",
+    "name": "Vereda da Ribeira Funda",
+    "network": "lwn",
+    "ref": "VRF",
+    "route": "hiking",
+    "to": "Ribeira Funda",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5610434,
+  "tags": {
+    "from": "Boca dos Namorados",
+    "name": "Vereda da Boca dos Namorados",
+    "network": "lwn",
+    "ref": "VBN",
+    "route": "hiking",
+    "to": "Corticeiras",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5626092,
+  "tags": {
+    "name": "Levada da Rocha Vermelha",
+    "network": "lwn",
+    "ref": "LRV",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5633403,
+  "tags": {
+    "name": "Vereda Boca do Risco - Caniçal",
+    "network": "lwn",
+    "ref": "VBRC",
+    "route": "hiking",
+    "type": "route",
+    "wikidata": "Q108290177"
+  }
+},
+{
+  "type": "relation",
+  "id": 5633861,
+  "tags": {
+    "from": "Achada do Teixeira",
+    "name": "Vereda Achada do Teixeira - Queimadas",
+    "network": "lwn",
+    "ref": "VATQ",
+    "route": "hiking",
+    "to": "Queimadas",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5659105,
+  "tags": {
+    "from": "Achada do Teixeira",
+    "name": "Vereda Achada do Teixeira - Fajã do Penedo",
+    "network": "lwn",
+    "note": "trail visibility from Pico Coelho to Pico Canário is bad",
+    "ref": "VATFB",
+    "route": "hiking",
+    "to": "Fajã do Penedo",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5659111,
+  "tags": {
+    "from": "Achada do Teixeira",
+    "name": "Vereda Achada do Teixeira - Arco de São Jorge",
+    "network": "lwn",
+    "note": "trail visibility from Pico Coelho to Pico Canário is bad",
+    "ref": "VATASJ",
+    "route": "hiking",
+    "to": "Arco de São Jorge",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5716148,
+  "tags": {
+    "name": "Caminho Real nº23 Achada do Gramacho",
+    "network": "lwn",
+    "ref": "CR23",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5721350,
+  "tags": {
+    "name": "Caminho Real Boaventura",
+    "network": "lwn",
+    "ref": "CRB",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5726642,
+  "tags": {
+    "from": "Machico",
+    "name": "Machico - Ribeira do Natal",
+    "network": "lwn",
+    "ref": "MRN",
+    "route": "hiking",
+    "to": "Ribeira do Natal",
+    "trail_visibility": "good",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5740533,
+  "tags": {
+    "alt_name": "Vereda do Pico Branco e Terra Chã",
+    "alt_ref": "PS PR1",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "2.7",
+    "fee": "yes",
+    "from": "ER120",
+    "name": "PR1 - Vereda do Pico Branco e Terra Chã",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR1:black",
+    "ref": "PR1",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Terra Chã",
+    "type": "route",
+    "website": "https://www.visitmadeira.pt/pt-pt/o-que-fazer/atividades/pesquisa/ps-pr1-vereda-do-pico-branco-e-terra-cha--1",
+    "website:en": "https://www.visitmadeira.pt/en-gb/what-to-do/activities/search/ps-pr1-vereda-do-pico-branco-e-terra-cha--2"
+  }
+},
+{
+  "type": "relation",
+  "id": 5740534,
+  "tags": {
+    "alt_name": "Vereda do Pico do Castelo",
+    "alt_ref": "PS PR2",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "3.2",
+    "fee": "yes",
+    "from": "Moledo",
+    "name": "PR 2 - Vereda do Pico do Castelo (Oeste)",
+    "name:en": "PR 2 - Vereda do Pico do Castelo (West)",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 2:black",
+    "ref": "PR 2 VO",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Miradouro do Canhão",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/ps-pr-2-vereda-do-pico-do-castelo/"
+  }
+},
+{
+  "type": "relation",
+  "id": 5740536,
+  "tags": {
+    "alt_name": "Vereda do Pico do Castelo",
+    "alt_ref": "PS PR2",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "4.6",
+    "fee": "yes",
+    "from": "Moledo",
+    "name": "PR 2 - Vereda do Pico do Castelo (Este)",
+    "name:en": "PR 2 - Vereda do Pico do Castelo (East)",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 2:black",
+    "ref": "PR 2 VE",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Miradouro do Canhão",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5742678,
+  "tags": {
+    "from": "ER 211",
+    "name": "Levada da Rocha Vermelha A",
+    "network": "lwn",
+    "ref": "LRV A",
+    "route": "hiking",
+    "to": "Rocha Vermelha",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 5742679,
+  "tags": {
+    "distance": "2.3",
+    "from": "Est. Dr. Roberto Monteiro (ER 211)",
+    "name": "PR 6.6 - Vereda do Túnel do Cavalo",
+    "network": "lwn",
+    "network:type": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.6:black",
+    "ref": "PR 6.6",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Casa do Rabaçal",
+    "type": "route",
+    "website": "https://ifcn.madeira.gov.pt/images/FotosArtigos/ActivNatureza/PercPedRecom/paineis/pr6.6.jpg"
+  }
+},
+{
+  "type": "relation",
+  "id": 6193460,
+  "tags": {
+    "name": "Levada do Paul 2",
+    "network": "lwn",
+    "ref": "LP2",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6224972,
+  "tags": {
+    "name": "Levada dos Pombais",
+    "network": "lwn",
+    "ref": "Lev Pom",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6224973,
+  "tags": {
+    "name": "Vereda da Fajã do Barro",
+    "network": "lwn",
+    "ref": "VFB",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6224974,
+  "tags": {
+    "name": "Vereda do Pico",
+    "network": "lwn",
+    "ref": "V Pico",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 6224990,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "2.7",
+    "fee": "yes",
+    "from": "Curral Falso",
+    "name": "PR 15 - Vereda da Ribeira da Janela",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 15:black",
+    "ref": "PR 15",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Ribeira da Janela",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-15-vereda-da-ribeira-da-janela/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-15-vereda-da-ribeira-da-janela/"
+  }
+},
+{
+  "type": "relation",
+  "id": 10750040,
+  "tags": {
+    "from": "Ponta do Sol",
+    "name": "Caminho Real 28",
+    "network": "lwn",
+    "operator": "none",
+    "ref": "CR28",
+    "route": "hiking",
+    "to": "Ginjas",
+    "type": "route",
+    "website": "http://www.caminhoreal.pt/index.php/documentacao/caminho-real-28"
+  }
+},
+{
+  "type": "relation",
+  "id": 11088599,
+  "tags": {
+    "contact:website": "https://www.caminhoreal.pt/index.php/documentacao/caminho-real-24",
+    "name": "Caminho Real 24",
+    "network": "lwn",
+    "ref": "CR24",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 11548686,
+  "tags": {
+    "from": "Estanquinhos",
+    "name": "Estanquinhos - Pico Ruivo do Paul",
+    "network": "lwn",
+    "ref": "EPRP",
+    "route": "hiking",
+    "to": "Pico Ruivo do Paul",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13562443,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "7.2",
+    "fee": "yes",
+    "from": "Pico do Areeiro",
+    "name": "PR 3 - Vereda do Burro",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 3:black",
+    "ref": "PR 3",
+    "route": "hiking",
+    "to": "Ribeira das Cales",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-3-vereda-do-burro/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-3-vereda-do-burro/"
+  }
+},
+{
+  "type": "relation",
+  "id": 13562536,
+  "tags": {
+    "distance": "4.2",
+    "from": "Ribeira das Cales",
+    "name": "PR 3.1 - Caminho Real do Monte",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 3.1:black",
+    "ref": "PR 3.1",
+    "route": "hiking",
+    "to": "Monte",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-31-caminho-real-do-monte/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-31-caminho-real-do-monte/"
+  }
+},
+{
+  "type": "relation",
+  "id": 13562619,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "5.2",
+    "fee": "yes",
+    "from": "Poço da Neve",
+    "name": "PR 4 - Levada do Barreiro",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 4:black",
+    "ref": "PR 4",
+    "route": "hiking",
+    "to": "Casa do Barreiro",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-4-levada-do-barreiro/",
+    "website:pt": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/pr-4-levada-do-barreiro/"
+  }
+},
+{
+  "type": "relation",
+  "id": 13602876,
+  "tags": {
+    "name": "Ligação PR 21-PR 22",
+    "name:en": "PR 21-PR 22 Connection",
+    "network": "lwn",
+    "osmc:symbol": "red:yellow:red_lower::black",
+    "ref": "PR 21 <-> PR 22",
+    "roundtrip": "no",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 13603089,
+  "tags": {
+    "alt_name": "Levada do Pico do Castelo",
+    "alt_ref": "PS PR 3",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "4.1",
+    "fee": "yes",
+    "from": "Camacha",
+    "name": "PR 3 - Levada do Pico do Castelo",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 3:black",
+    "ref": "PR 3",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "Capela da Graça",
+    "type": "route",
+    "website": "https://visitmadeira.com/pt/o-que-fazer/exploradores-da-natureza/atividades/caminhadas/ps-pr-3-levada-do-pico-do-castelo/",
+    "website:de": "https://visitmadeira.com/de/ausfluege/naturliebhaber/aktivitaeten/wandern/ps-pr-3-levada-do-pico-do-castelo/",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/ps-pr-3-levada-do-pico-do-castelo/"
+  }
+},
+{
+  "type": "relation",
+  "id": 15635292,
+  "tags": {
+    "distance": "15.9",
+    "from": "Central Hidroelétrica da Calheta",
+    "name": "Levada Nova do Arco da Calheta",
+    "network": "lwn",
+    "ref": "LNAC",
+    "route": "hiking",
+    "to": "Lombo de São João",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 16619208,
+  "tags": {
+    "from": "Louro da Gota",
+    "length": "1.8",
+    "name": "PR 13.1",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 13.1:black",
+    "ref": "PR 13.1",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "25 Fontes",
+    "type": "route",
+    "website:de": "https://visitmadeira.com/de/ausfluege/naturliebhaber/aktivitaeten/wandern/pr-131-vereda-da-palha-carga/"
+  }
+},
+{
+  "type": "relation",
+  "id": 16664890,
+  "tags": {
+    "alt_name": "Levada da Rocha Vermelha",
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "10.8",
+    "fee": "yes",
+    "from": "Fanal (ER 209)",
+    "name": "PR 28 - Levada da Rocha Vermelha",
+    "network": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 28:black",
+    "ref": "PR 28",
+    "route": "hiking",
+    "to": "Lombo do Atouguia",
+    "type": "route",
+    "website": "https://ifcn.madeira.gov.pt/images/FotosArtigos/ActivNatureza/PercPedRecom/paineis/pr28.jpg",
+    "website:de": "https://visitmadeira.com/de/ausfluege/naturliebhaber/aktivitaeten/wandern/pr-28-levada-da-rocha-vermelha/"
+  }
+},
+{
+  "type": "relation",
+  "id": 16685858,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "from": "Rabaçal (ER105)",
+    "name": "PR 6.7 - Vereda da Câmara Carga",
+    "network": "rwn",
+    "network:type": "rwn",
+    "operator": "SRA",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.7:black",
+    "ref": "PR 6.7",
+    "route": "hiking",
+    "to": "PR 6.6 (Tunel)",
+    "type": "route",
+    "website": "https://ifcn.madeira.gov.pt/images/FotosArtigos/ActivNatureza/PercPedRecom/paineis/pr6.6.jpg"
+  }
+},
+{
+  "type": "relation",
+  "id": 19150803,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "from": "Bica da Cana",
+    "name": "PR 27 - Glaciar de Planalto",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 27:black",
+    "ref": "PR 27",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "ER 105",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19282964,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "distance": "5",
+    "fee": "yes",
+    "from": "Casa do Rabaçal",
+    "name": "PR 6.4 - Levada Velha do Rabaçal",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.4:black",
+    "ref": "PR 6.4",
+    "route": "hiking",
+    "to": "Pico Gordo (ER105)",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19514649,
+  "tags": {
+    "distance": "0.238",
+    "name": "Rota da Banana: Vereda da Vargem",
+    "network": "lwn",
+    "osmc:symbol": "blue:blue:RB 3:white",
+    "ref": "RB 3",
+    "roundtrip": "no",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19601952,
+  "tags": {
+    "contact:website:tickets": "https://simplifica.madeira.gov.pt/services/78-82-259",
+    "fee": "yes",
+    "name": "PR 6.8 - Levada do Paul II",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.8:black",
+    "ref": "PR 6.8",
+    "roundtrip": "no",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19604085,
+  "tags": {
+    "from": "Ribeira Seca",
+    "name": "Vereda Boca do Risco",
+    "network": "lwn",
+    "ref": "VBR",
+    "route": "hiking",
+    "to": "Boca do Risco",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19604129,
+  "tags": {
+    "name": "Levada do Poiso - Levada do Pico Furão",
+    "network": "lwn",
+    "ref": "LP-LPC",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19607947,
+  "tags": {
+    "name": "Caminho da Degolada",
+    "network": "lwn",
+    "ref": "CD",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19609007,
+  "tags": {
+    "name": "Levada do Norte (Nord)",
+    "network": "lwn",
+    "ref": "LNN",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19661598,
+  "tags": {
+    "distance": "38",
+    "from": "São Vicente",
+    "name": "Caminho Real 25",
+    "network": "rwn",
+    "ref": "CR25",
+    "route": "hiking",
+    "to": "Funchal",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19679626,
+  "tags": {
+    "name": "Levada Nova dos Canhas",
+    "network": "lwn",
+    "ref": "LNC",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 19938186,
+  "tags": {
+    "name": "Levada do Caniço",
+    "network": "lwn",
+    "ref": "LC",
+    "route": "hiking",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 20019057,
+  "tags": {
+    "name": "Levada Nova Tabua",
+    "network": "lwn",
+    "ref": "LNT",
+    "route": "hiking",
+    "type": "route",
+    "website": "https://www.freguesiatabua.pt/index.php/afreguesia/roteiros-turisticos/levada-nova"
+  }
+},
+{
+  "type": "relation",
+  "id": 20439931,
+  "tags": {
+    "distance": "2.8",
+    "fee": "yes",
+    "from": "Paul da Serra",
+    "name": "PR 6.5 - Vereda do Pico Fernandes",
+    "network": "rwn",
+    "osmc:symbol": "red:yellow:red_lower:PR 6.5:black",
+    "ref": "PR 6.5",
+    "roundtrip": "no",
+    "route": "hiking",
+    "to": "25 Fontes",
+    "type": "route",
+    "website:en": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/hiking/pr-65-vereda-do-pico-fernandes/"
+  }
+},
+{
+  "type": "relation",
+  "id": 20820577,
+  "tags": {
+    "name": "Lombada da Ponta do Sol",
+    "network": "lwn",
+    "route": "hiking",
+    "source": "https://visitmadeira.com/en/what-to-do/nature-seekers/activities/trail-running/lombada-da-ponta-do-sol/",
+    "type": "route"
+  }
+}
+
+  ]
+}
