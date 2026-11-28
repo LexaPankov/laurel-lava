@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Raleway:wght@400;500;600;700;800&display=swap');
 
-/* Paleta acordada: fondos verdes, resaltados crema, texto verde oscuro.
-   Contraste del texto oscuro: 6,0 sobre --g1 · 9,3 sobre --cream · 4,0 sobre --g2 · 3,5 sobre --g3
-   (en --g2 y --g3 solo títulos grandes o bloques decorativos). */
+/* Agreed palette: green backgrounds, cream highlights, dark green text.
+   Contrast of the dark text: 6.0 on --g1 · 9.3 on --cream · 4.0 on --g2 · 3.5 on --g3
+   (on --g2 and --g3 only large titles or decorative blocks). --sea is only for the sea on the map. */
 :root {
   --g1: #9abea5;
   --g2: #799b84;
@@ -10,6 +10,7 @@
   --cream: #e7e0d2;
   --ink: #0d3c35;
   --paper: #f2eee5;
+  --sea: #9fc3d1;
   --line: rgba(13, 60, 53, .16);
   --line-strong: rgba(13, 60, 53, .45);
   --shadow: 0 1px 0 rgba(13, 60, 53, .08), 0 12px 30px -18px rgba(13, 60, 53, .55);
@@ -36,7 +37,7 @@ button { cursor: pointer; }
 h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: -.005em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- Cabecera ---------- */
+/* ---------- Header ---------- */
 .header {
   position: sticky; top: 0; z-index: 30;
   height: var(--header);
@@ -80,7 +81,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .btn-sm { min-height: 36px; padding: 6px 14px; font-size: 13px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
-/* ---------- Vistas ---------- */
+/* ---------- Views ---------- */
 .view { min-height: calc(100dvh - var(--header)); }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 .eyebrow { font-weight: 800; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
@@ -92,8 +93,8 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 }
 .chip-outline { background: transparent; border: 1.5px solid var(--ink); }
 
-/* ---------- Mapa ---------- */
-.view-map { position: relative; height: calc(100dvh - var(--header)); min-height: 0; overflow: hidden; background: var(--g2); }
+/* ---------- Map ---------- */
+.view-map { position: relative; height: calc(100dvh - var(--header)); min-height: 0; overflow: hidden; background: var(--sea); }
 #map { position: absolute; inset: 0; }
 .map-fallback {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center;
@@ -147,14 +148,14 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .notice svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .notice.on-g1 { background: var(--cream); }
 
-/* MapLibre: ventanas y atribución con la paleta */
+/* MapLibre: popups and attribution in the palette */
 .maplibregl-ctrl-attrib { background: rgba(231, 224, 210, .9) !important; font: 600 11px var(--body); }
 .maplibregl-ctrl-attrib a { color: var(--ink) !important; }
 .maplibregl-popup-content { background: var(--cream); color: var(--ink); border-radius: 12px; padding: 12px 14px; font: 600 13px var(--body); box-shadow: var(--shadow); }
 .maplibregl-popup-tip { border-top-color: var(--cream) !important; border-bottom-color: var(--cream) !important; }
 .user-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid var(--cream); box-shadow: 0 0 0 6px rgba(13, 60, 53, .25); }
 
-/* ---------- Página de senderos ---------- */
+/* ---------- Trails page ---------- */
 .page-head { padding: 44px 0 24px; }
 .page-head h1 { font-size: clamp(34px, 5vw, 52px); margin: 10px 0 12px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 26px; }
@@ -191,13 +192,13 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .badge b { font: 400 20px var(--display); margin-top: 3px; }
 .badge.ps { border-style: dashed; }
 
-/* Rareza: puntos de «tranquilidad» */
+/* Rarity: "quietness" dots */
 .tier { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 12px; white-space: nowrap; }
 .tier i { display: inline-flex; gap: 2px; }
 .tier i b { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--ink); }
 .tier i b.on { background: var(--ink); }
 
-/* ---------- Álbum de un sendero ---------- */
+/* ---------- Album of a trail ---------- */
 .album-hero { background: var(--g2); padding: 30px 0 34px; }
 .crumbs { font-size: 13px; font-weight: 700; margin-bottom: 18px; }
 .crumbs a { text-decoration: none; border-bottom: 1.5px solid currentColor; }
@@ -218,7 +219,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .section-title h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: 6px; }
 .cromo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
 
-/* ---------- Cromo ---------- */
+/* ---------- Sticker ---------- */
 .cromo {
   --art: var(--g1);
   position: relative; display: flex; flex-direction: column; text-align: left; padding: 10px; border: 0;
@@ -232,10 +233,10 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
   mask-composite: intersect;
 }
 .cromo:hover { transform: translateY(-3px) rotate(-.4deg); }
-.cromo[data-tier="concurrido"] { --art: var(--paper); }
-.cromo[data-tier="tranquilo"] { --art: var(--g1); }
-.cromo[data-tier="escondido"] { --art: var(--g2); }
-.cromo[data-tier="secreto"] { --art: var(--g3); }
+.cromo[data-tier="busy"] { --art: var(--paper); }
+.cromo[data-tier="quiet"] { --art: var(--g1); }
+.cromo[data-tier="hidden"] { --art: var(--g2); }
+.cromo[data-tier="secret"] { --art: var(--g3); }
 .cromo-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; letter-spacing: .06em; padding: 2px 4px 8px; }
 .cromo-art { position: relative; aspect-ratio: 4 / 5; border-radius: 8px; background: var(--art); overflow: hidden; display: grid; place-items: center; }
 .cromo-art svg.emblem { width: 62%; height: auto; }
@@ -257,7 +258,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .cromo.is-story .cromo-art img { filter: saturate(.9); }
 .cromo.is-story.is-empty .cromo-art img { filter: grayscale(1) contrast(.8) opacity(.45); }
 
-/* Cromo de recompensa: bordado de Madeira */
+/* Reward sticker: Madeira embroidery */
 .reward {
   display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: center;
   background: var(--cream); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
@@ -291,7 +292,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .story-copy h2 { font-size: 30px; margin: 6px 0 12px; }
 .story-cromos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
-/* ---------- Mi álbum ---------- */
+/* ---------- My album ---------- */
 .me-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 30px; }
 .me-stats div { background: var(--cream); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
 .me-stats b { display: block; font: 400 34px/1 var(--display); }
@@ -300,7 +301,7 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.1
 .me-group h3 { font-size: 22px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .me-group h3 a { font: 700 13px var(--body); }
 
-/* ---------- Cómo se juega ---------- */
+/* ---------- How to play ---------- */
 .how-band { background: var(--g2); padding: 40px 0; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .step { background: var(--cream); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
@@ -318,7 +319,7 @@ footer.site-footer { background: var(--g3); padding: 28px 0; font-size: 13px; fo
 footer.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
 footer.site-footer .foot-note { background: var(--cream); padding: 10px 14px; border-radius: 12px; }
 
-/* ---------- Diálogos ---------- */
+/* ---------- Dialogs ---------- */
 dialog {
   border: 0; padding: 0; border-radius: 18px; width: min(94vw, 520px); max-height: 92dvh;
   background: var(--cream); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(13, 60, 53, .7);
@@ -364,7 +365,7 @@ dialog::backdrop { background: rgba(13, 60, 53, .55); }
   box-shadow: var(--shadow); max-width: calc(100vw - 32px);
 }
 
-/* ---------- Navegación inferior en móvil ---------- */
+/* ---------- Bottom navigation on mobile ---------- */
 .tabbar { display: none; }
 
 @media (max-width: 900px) {

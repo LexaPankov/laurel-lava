@@ -1,92 +1,93 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e7e0d2">
-  <title>Madeira Trail Tales · Álbum de senderos</title>
-  <meta name="description" content="Colecciona cromos de los senderos de Madeira y Porto Santo visitándolos de verdad. Cuanto menos concurrido el sitio, más vale el cromo.">
+  <title>Madeira Trail Tales · Trail sticker album</title>
+  <meta name="description" data-i18n-content="meta.desc" content="Collect stickers of the hiking trails of Madeira and Porto Santo by actually walking them. The quieter the place, the more the sticker is worth.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%239abea5' stroke='%230d3c35' stroke-width='2'/%3E%3Cpath d='M6 27 15 15l5 6 4-5 10 11' fill='none' stroke='%230d3c35' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="header">
-    <a class="logo" href="#/mapa" aria-label="Madeira Trail Tales, inicio">
+    <a class="logo" href="#/map" data-i18n-aria="logo.home" aria-label="Madeira Trail Tales, home">
       <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#9abea5" stroke="#0d3c35" stroke-width="2"/><path d="M6 27 15 15l5 6 4-5 10 11" fill="none" stroke="#0d3c35" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 31c5-3 9 1 13-1s7-3 10-1" fill="none" stroke="#0d3c35" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round"/></svg>
       <span class="logo-text">Madeira<small>TRAIL TALES</small></span>
     </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#/mapa" data-nav="mapa">Mapa</a>
-      <a href="#/senderos" data-nav="senderos">Senderos</a>
-      <a href="#/album" data-nav="album">Mi álbum</a>
-      <a href="#/como" data-nav="como">Cómo se juega</a>
+    <nav class="nav" data-i18n-aria="nav.main" aria-label="Main">
+      <a href="#/map" data-nav="map" data-i18n="nav.map">Map</a>
+      <a href="#/trails" data-nav="trails" data-i18n="nav.trails">Trails</a>
+      <a href="#/album" data-nav="album" data-i18n="nav.album">My album</a>
+      <a href="#/how" data-nav="how" data-i18n="nav.how">How to play</a>
     </nav>
     <div class="header-tools">
-      <a class="points-pill" href="#/album" title="Tus puntos"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.4l-4.1 2.5 1.2-4.6-3.6-3L6.2 6z" fill="#0d3c35"/></svg><span id="points">0</span><span class="sr-only"> puntos</span></a>
-      <button class="btn btn-collect" type="button" data-action="collect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg><span>Conseguir cromo</span></button>
+      <a class="points-pill" href="#/album" data-i18n-title="points.title" title="Your points"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.8 6l4.7.3-3.6 3 1.2 4.6L8 11.4l-4.1 2.5 1.2-4.6-3.6-3L6.2 6z" fill="#0d3c35"/></svg><span id="points">0</span><span class="sr-only" data-i18n="points.sr"> points</span></a>
+      <button class="btn btn-collect" type="button" data-action="collect" data-i18n-aria="collect" aria-label="Collect sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg><span data-i18n="collect">Collect sticker</span></button>
     </div>
   </header>
 
   <main>
-    <section class="view view-map" id="view-mapa" aria-label="Mapa de senderos">
-      <div id="map" role="region" aria-label="Mapa de Madeira y Porto Santo con los senderos"></div>
+    <section class="view view-map" id="view-map" data-i18n-aria="map.section" aria-label="Trail map">
+      <div id="map" role="region" data-i18n-aria="map.region" aria-label="Map of Madeira and Porto Santo with the trails"></div>
       <div class="map-fallback" id="map-fallback" hidden>
         <div>
-          <h2>No se ha podido cargar el mapa</h2>
-          <p>Puede que no haya conexión o que el navegador no admita mapas 3D (WebGL). Puedes seguir usando el álbum.</p>
-          <a class="btn" href="#/senderos">Ver los senderos</a>
+          <h2 data-i18n="map.failTitle">The map could not be loaded</h2>
+          <p data-i18n="map.failText">There may be no connection, or the browser may not support 3D maps (WebGL). You can keep using the album.</p>
+          <a class="btn" href="#/trails" data-i18n="map.failLink">See the trails</a>
         </div>
       </div>
       <aside class="map-intro" id="map-intro">
-        <button class="btn btn-ghost btn-sm map-intro-toggle" type="button" id="intro-toggle" aria-expanded="true">Ocultar</button>
-        <span class="eyebrow">Álbum de senderos · Madeira</span>
-        <h1>Camina la isla.<br>Llena tu álbum.</h1>
+        <button class="btn btn-ghost btn-sm map-intro-toggle" type="button" id="intro-toggle" aria-expanded="true">Hide</button>
+        <span class="eyebrow" data-i18n="intro.eyebrow">Trail album · Madeira</span>
+        <h1 data-i18n-html="intro.title">Walk the island.<br>Fill your album.</h1>
         <div class="map-intro-more">
-          <p>Cada parada de un sendero oficial es un cromo. Solo se consigue estando allí y haciéndote una foto. Cuanto más tranquilo el sitio, más vale.</p>
+          <p data-i18n="intro.text">Every stop on an official trail is a sticker. You only get it by being there and taking a photo. The quieter the place, the more it is worth.</p>
           <div class="stats" id="map-stats"></div>
           <ul class="legend">
-            <li><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h30" stroke="#e7e0d2" stroke-width="7" stroke-linecap="round"/><path d="M2 5h30" stroke="#0d3c35" stroke-width="3.5" stroke-linecap="round"/></svg> Sendero recomendado</li>
-            <li><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h30" stroke="#e7e0d2" stroke-width="7" stroke-linecap="round"/><path d="M2 5h30" stroke="#0d3c35" stroke-width="3" stroke-dasharray="3 4" opacity=".7"/></svg> Icono muy visitado</li>
-            <li><svg viewBox="0 0 34 10" aria-hidden="true"><circle cx="17" cy="5" r="4" fill="#e7e0d2" stroke="#0d3c35" stroke-width="2"/></svg> Cromo por conseguir</li>
-            <li><svg viewBox="0 0 34 10" aria-hidden="true"><circle cx="17" cy="5" r="4" fill="#0d3c35" stroke="#e7e0d2" stroke-width="1.5"/></svg> Cromo conseguido</li>
+            <li><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h30" stroke="#e7e0d2" stroke-width="7" stroke-linecap="round"/><path d="M2 5h30" stroke="#0d3c35" stroke-width="3.5" stroke-linecap="round"/></svg> <span data-i18n="legend.recommended">Recommended trail</span></li>
+            <li><svg viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h30" stroke="#e7e0d2" stroke-width="7" stroke-linecap="round"/><path d="M2 5h30" stroke="#0d3c35" stroke-width="3" stroke-dasharray="3 4" opacity=".7"/></svg> <span data-i18n="legend.icon">Very busy icon</span></li>
+            <li><svg viewBox="0 0 34 10" aria-hidden="true"><circle cx="17" cy="5" r="4" fill="#e7e0d2" stroke="#0d3c35" stroke-width="2"/></svg> <span data-i18n="legend.todo">Sticker to collect</span></li>
+            <li><svg viewBox="0 0 34 10" aria-hidden="true"><circle cx="17" cy="5" r="4" fill="#0d3c35" stroke="#e7e0d2" stroke-width="1.5"/></svg> <span data-i18n="legend.done">Sticker collected</span></li>
           </ul>
           <div class="map-intro-actions">
-            <a class="btn btn-sm" href="#/senderos">Ver todos los senderos</a>
-            <a class="btn btn-ghost btn-sm" href="#/como">Cómo se juega</a>
+            <a class="btn btn-sm" href="#/trails" data-i18n="intro.allTrails">See all trails</a>
+            <a class="btn btn-ghost btn-sm" href="#/how" data-i18n="nav.how">How to play</a>
           </div>
         </div>
       </aside>
       <div class="map-controls">
-        <button type="button" id="btn-locate" aria-label="Mostrar mi ubicación" title="Mi ubicación"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-        <button type="button" id="btn-3d" aria-pressed="false" aria-label="Vista en relieve 3D" title="Relieve 3D">3D</button>
+        <button type="button" id="btn-locate" data-i18n-aria="map.locate" data-i18n-title="map.locateTitle" aria-label="Show my location" title="My location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <button type="button" id="btn-3d" aria-pressed="false" data-i18n-aria="map.relief" data-i18n-title="map.reliefTitle" aria-label="3D relief view" title="3D relief">3D</button>
       </div>
-      <div class="island-switch" role="group" aria-label="Ir a una isla">
-        <button type="button" data-fly="all">Archipiélago</button>
+      <div class="island-switch" role="group" data-i18n-aria="map.islands" aria-label="Go to an island">
+        <button type="button" data-fly="all" data-i18n="map.archipelago">Archipelago</button>
         <button type="button" data-fly="madeira">Madeira</button>
         <button type="button" data-fly="ps">Porto Santo</button>
       </div>
       <aside class="trail-panel" id="trail-panel" hidden aria-live="polite"></aside>
     </section>
 
-    <section class="view" id="view-senderos" hidden></section>
-    <section class="view" id="view-sendero" hidden></section>
+    <section class="view" id="view-trails" hidden></section>
+    <section class="view" id="view-trail" hidden></section>
     <section class="view" id="view-album" hidden></section>
-    <section class="view" id="view-como" hidden></section>
+    <section class="view" id="view-how" hidden></section>
   </main>
 
   <footer class="site-footer" id="site-footer" hidden>
     <div class="wrap">
       <b>Madeira Trail Tales</b>
-      <span>Prototipo para el hackathon i-DEMO · Madeira 2026</span>
-      <span class="foot-note">Trazados y puntos: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Comprueba siempre el estado oficial de cada sendero antes de ir.</span>
+      <span data-i18n="footer.proto">Prototype for the i-DEMO hackathon · Madeira 2026</span>
+      <span class="foot-note" data-i18n-html="footer.note">Routes and points: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL). Always check the official status of each trail before you go.</span>
     </div>
   </footer>
 
-  <nav class="tabbar" aria-label="Principal (móvil)">
-    <a href="#/mapa" data-nav="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Mapa</a>
-    <a href="#/senderos" data-nav="senderos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 8l4 6 2-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Senderos</a>
-    <a href="#/album" data-nav="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Mi álbum</a>
-    <a href="#/como" data-nav="como"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Cómo</a>
+  <nav class="tabbar" data-i18n-aria="nav.mobile" aria-label="Main (mobile)">
+    <a href="#/map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.map">Map</span></a>
+    <a href="#/trails" data-nav="trails"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 8l4 6 2-3 4 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-i18n="nav.trails">Trails</span></a>
+    <a href="#/album" data-nav="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="tab.album">Album</span></a>
+    <a href="#/how" data-nav="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="tab.how">How to play</span></a>
   </nav>
 
   <dialog id="dlg-cromo" aria-labelledby="dlg-cromo-title"><div class="dialog-inner" id="dlg-cromo-body"></div></dialog>
@@ -95,6 +96,7 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="data/trails.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
