@@ -518,17 +518,17 @@ function renderTrail(id) {
       <div class="cromo-grid">${regular.map(s => cromoHTML(s, trail)).join('')}</div>
     </section>` : ''}
 
-    ${story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
+    ${trail.id === 'pr-15' ? '' : story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
       <div class="story-copy"><span class="eyebrow">${t('story.eyebrow')}</span><h2>${t('story.title')}</h2>
         <p>${t('story.text')}</p>
         <p class="muted" style="font-size:13px">${t('story.note')}</p></div>
       <div class="story-cromos">${story.map(s => cromoHTML(s, trail)).join('')}</div></div></section>` : ''}
 
-    <section class="section"><div class="reward">
+    ${trail.id !== 'pr-15' ? `<section class="section"><div class="reward">
       <div class="reward-card ${done ? 'unlocked' : 'locked'}">${bordadoSVG()}</div>
       <div><span class="eyebrow">${t('reward.eyebrow')}</span><h3>${t(done ? 'reward.done' : 'reward.todo')}</h3>
         <p>${done ? t('reward.doneText', { date: esc(fmtDate(album.bonus[trail.id] || Date.now())), b: BONUS }) : t('reward.todoText', { n: stops.length, b: BONUS })}</p></div>
-    </div></section>
+    </div></section>` : ''}
 
     <section class="section"><div class="info-grid">
       <div class="info-card"><h3>${t('info.before')}</h3><ul>
@@ -624,7 +624,11 @@ function openCromo(id) {
       <button class="dialog-close" type="button" data-close aria-label="${esc(t('close'))}">×</button></div>
     <div class="cromo-detail">${cromoHTML(s, trail, { tag: 'div' })}
       <div>
-        ${s.info ? `<p style="margin-top:0">${esc(EN(s.info.story))}</p>` : ''}
+        ${s.info?.place ? `<p class="muted" style="margin-top:0">${esc(EN(s.info.place))}</p>` : ''}
+        ${s.info ? `<p>${esc(EN(s.info.story))}</p>` : ''}
+        ${s.info?.quote ? `<blockquote class="story-quote">${esc(EN(s.info.quote))}</blockquote>` : ''}
+        ${s.info ? `<p><b>${t('sv.unlock')}</b> ${esc(s.unlock === 'qr' ? t('sv.unlockQr') : t('sv.unlockGps', { r: s.radius }) + (s.pts.length > 1 ? ' ' + t('sv.nearest') : ''))}</p><ul>${s.pts.map(x => `<li>${esc(EN(x.label))} <small>${t(x.status === 'confirmed' ? 'sv.confirmed' : 'sv.estimate')}</small></li>`).join('')}</ul>` : ''}
+        ${s.info?.filter ? `<p>${esc(EN(s.info.filter))}</p>` : ''}
         <ul class="facts">
           <li>${t('f.type')} <b>${esc(kindLabel(s.kind))}</b></li>
           ${s.km != null ? `<li>${t('f.point')} <b>${t('km', { n: fmtNum(s.km) })}</b></li>` : ''}
