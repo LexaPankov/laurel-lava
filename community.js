@@ -1,0 +1,312 @@
+'use strict';
+/* Madeira Trail Tales · Social Corner, points ledger and "Give back to the community".
+   Rules, partners, rewards and texts: data/community.js. Loaded after app.js and uses its helpers
+   (album, points, t, esc, $, STOPS, stopName, toast, fmtDate, REST, trailById, photoOf, rerenderCurrent).
+   Saved on this device only (localStorage, key mtt2-community), like the album. */
+
+const CM_KEY = 'mtt2-community';
+const CMD = window.COMMUNITY;
+let CM = { ledger: [], posts: [], likes: {} };
+try { CM = Object.assign(CM, JSON.parse(localStorage.getItem(CM_KEY) || '{}')); } catch { /* no storage */ }
+function cmSave() {
+  try { localStorage.setItem(CM_KEY, JSON.stringify(CM)); return true; }
+  catch { toast(t('persist.fail')); return false; }
+}
+const L = o => (o ? (o[LANG] ?? o.en ?? '') : '');
+const rule = id => CMD.earn.find(r => r.id === id);
+const partnerById = id => CMD.partners.find(p => p.id === id);
+const dayOf = ts => new Date(ts).toLocaleDateString('en-CA');
+const today = () => dayOf(Date.now());
+
+/* ---------- Points ---------- */
+// Quiet-time visit: weekday, or outside the busy hours (REST in app.js)
+function quietTime(ts) {
+  const d = new Date(ts), wd = d.getDay(), h = d.getHours();
+  return (wd >= 1 && wd <= 5) || h < REST.from || h >= REST.to;
+}
+function quietCount() { return Object.entries(album.stops).filter(([id, e]) => STOPS.has(id) && e.t && quietTime(e.t)).length; }
+const sum = kind => CM.ledger.filter(e => e.kind === kind).reduce((a, e) => a + e.pts, 0);
+// Extra balance on top of stickers and albums (added to points() in app.js)
+function communityBalance() { return quietCount() * rule('quiet-time').pts + sum('earn') - sum('spend') - sum('give'); }
+
+// Can this rule award points now? Returns the points, or 0.
+function canEarn(id, ref) {
+  const r = rule(id), d = today();
+  const same = CM.ledger.filter(e => e.kind === 'earn' && e.rule === id);
+  if (r.limit === 'perStop' && same.some(e => e.ref === ref)) return 0;
+  if (r.limit === 'perDay' && same.some(e => dayOf(e.t) === d)) return 0;
+  if (r.limit === 'perPartnerDay' && same.some(e => e.ref === ref && dayOf(e.t) === d)) return 0;
+  if (r.limit === 'threePerDay' && same.filter(e => dayOf(e.t) === d).length >= 3) return 0;
+  const todaySocial = CM.ledger.filter(e => e.kind === 'earn' && dayOf(e.t) === d).reduce((a, e) => a + e.pts, 0);
+  return todaySocial + r.pts <= CMD.dailyCap ? r.pts : 0;
+}
+function earn(id, ref) {
+  const n = canEarn(id, ref);
+  if (n) CM.ledger.push({ t: Date.now(), kind: 'earn', rule: id, ref, pts: n });
+  return n;
+}
+
+/* ---------- Social Corner ---------- */
+function postCard(p) {
+  const s = p.stop && STOPS.get(p.stop), trail = p.trail ? trailById(p.trail) : s?.trail;
+  const place = s ? `${esc(trail.ref)} · ${esc(stopName(s.s))}` : trail ? `${esc(trail.ref)} · ${esc(trail.name)}` : '';
+  const ph = p.example ? photoOf(trail) : null;
+  const img = p.photo || ph?.file;
+  const liked = CM.likes[p.id];
+  return `<article class="post ${p.kind === 'care' ? 'is-care' : ''}">
+    ${img ? `<div class="post-photo"><img src="${img}" alt="${esc(place)}" loading="lazy">${p.kind === 'care' ? `<span class="post-tag">${t('sc.care')}</span>` : ''}</div>` : ''}
+    <div class="post-body">
+      <div class="post-head"><b>${esc(p.example ? p.name : t('sc.you'))}</b>${p.example ? `<span class="pill-ex">${t('sc.example')}</span>` : ''}<small>${place} · ${fmtDate(p.t)}</small></div>
+      <p>${esc(p.text)}</p>
+      ${ph ? `<small class="credit">${esc(ph.author)} · ${esc(ph.license)}</small>` : ''}
+      <div class="post-actions">
+        <button class="btn btn-ghost btn-sm ${liked ? 'is-on' : ''}" type="button" data-cm="like" data-id="${p.id}" aria-pressed="${!!liked}">♥ ${t('sc.like')}</button>
+        ${p.example ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-cm="share" data-id="${p.id}">${t('sc.share')}</button>`}
+      </div>
+    </div></article>`;
+}
+function examplePosts() {
+  return CMD.examples.filter(e => trailById(e.trail)).map((e, i) => ({ id: 'ex' + i, example: true, trail: e.trail, name: e.name, t: Date.now() - e.days * 864e5, text: L(e.text) }));
+}
+function renderSocial() {
+  const mine = [...CM.posts].sort((a, b) => b.t - a.t);
+  const owned = Object.keys(album.stops).filter(id => STOPS.has(id)).length;
+  $('#view-social').innerHTML = `<div class="wrap">
+    <div class="page-head"><span class="eyebrow">${t('sc.eyebrow')}</span><h1>${t('sc.title')}</h1><p class="lead">${t('sc.lead')}</p>
+      <p style="margin:16px 0 0"><button class="btn" type="button" data-cm="new" ${owned ? '' : 'disabled'}>${t('sc.new')}</button>
+      <a class="btn btn-ghost" href="#/points">${t('nav.points')}: ${points()}</a></p>
+      ${owned ? '' : `<p class="muted" style="margin-top:10px">${t('sc.empty')}</p>`}</div>
+    <div class="feed">${mine.concat(examplePosts()).map(postCard).join('')}</div>
+    <p class="muted" style="margin:18px 0 40px">${t('sc.local')}</p></div>`;
+}
+
+let draft = null;
+function ownedStops() {
+  return Object.entries(album.stops).filter(([id]) => STOPS.has(id)).sort((a, b) => b[1].t - a[1].t).map(([id, e]) => ({ id, e, ...STOPS.get(id) }));
+}
+function openComposer() {
+  const list = ownedStops();
+  if (!list.length) { toast(t('sc.empty')); return; }
+  draft = { kind: 'post', stop: list[0].id, photo: list[0].e.photo || null, text: '' };
+  drawComposer();
+  $('#dlg-community').showModal();
+}
+function draftEarns() {
+  if (draft.kind === 'care') return draft.photo ? canEarn('care') : 0;
+  let n = draft.photo ? canEarn('photo', draft.stop) : 0;
+  if (draft.text.trim().length >= CMD.storyMin) n += canEarn('story', draft.stop);
+  return n;
+}
+function drawComposer() {
+  const list = ownedStops(), s = STOPS.get(draft.stop);
+  $('#dlg-community-body').innerHTML = `<h2 id="dlg-community-title">${t('sc.form.title')}</h2>
+    <form class="cm-form" onsubmit="return false">
+      <fieldset><legend>${t('sc.form.kind')}</legend>
+        <label><input type="radio" name="kind" value="post" ${draft.kind === 'post' ? 'checked' : ''}> ${t('sc.form.post')}</label>
+        <label><input type="radio" name="kind" value="care" ${draft.kind === 'care' ? 'checked' : ''}> ${t('sc.form.careOpt')}</label></fieldset>
+      <label>${t('sc.form.stop')}<select name="stop">${list.map(x => `<option value="${x.id}" ${x.id === draft.stop ? 'selected' : ''}>${esc(x.trail.ref)} · ${esc(stopName(x.s))}</option>`).join('')}</select></label>
+      <div class="cm-photo">${draft.photo ? `<img src="${draft.photo}" alt="">` : `<span>${t('sc.form.photo')}</span>`}
+        <div>${album.stops[draft.stop]?.photo ? `<button class="btn btn-ghost btn-sm" type="button" data-cm="use-sticker">${t('sc.form.usePhoto')}</button>` : ''}
+        <label class="btn btn-ghost btn-sm">${t('sc.form.pick')}<input type="file" accept="image/*" name="file" hidden></label></div></div>
+      <label>${t('sc.form.text')}<textarea name="text" rows="5" placeholder="${esc(draft.kind === 'care' ? t('sc.form.careHint') : '')}">${esc(draft.text)}</textarea></label>
+      <small class="muted" id="cm-count">${draft.kind === 'post' ? t('sc.form.hint', { n: draft.text.trim().length, min: CMD.storyMin }) : ''}</small>
+      <p class="cm-earn">${t('sc.form.earn')}: <b id="cm-earn">+${draftEarns()}</b></p>
+      <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('sc.form.cancel')}</button>
+        <button class="btn" type="button" data-cm="publish">${t('sc.form.publish')}</button></div>
+    </form>`;
+  if (s) $('#dlg-community-body select').title = stopName(s.s);
+}
+function shrink(file) {
+  return new Promise((ok, fail) => {
+    const r = new FileReader();
+    r.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, 720 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.78)); };
+      im.onerror = fail; im.src = r.result; };
+    r.onerror = fail; r.readAsDataURL(file);
+  });
+}
+function publish() {
+  if (draft.kind === 'care' && !draft.photo) { toast(t('sc.form.needPhoto')); return; }
+  const post = { id: 'p' + Date.now().toString(36), t: Date.now(), kind: draft.kind, stop: draft.stop, photo: draft.photo, text: draft.text.trim() };
+  let n = 0;
+  if (draft.kind === 'care') n += earn('care', post.id);
+  else {
+    if (post.photo) n += earn('photo', post.stop);
+    if (post.text.length >= CMD.storyMin) n += earn('story', post.stop);
+  }
+  CM.posts.push(post);
+  if (!cmSave()) { CM.posts.pop(); return; }
+  $('#dlg-community').close(); refreshPoints();
+  toast(n ? t('sc.posted', { n }) : t('sc.postedNone'));
+  rerenderCurrent();
+}
+async function sharePost(id) {
+  const p = CM.posts.find(x => x.id === id); if (!p) return;
+  const s = STOPS.get(p.stop), url = location.origin + location.pathname + (s ? '#/trail/' + s.trail.id : '#/social');
+  const data = { title: 'Madeira Trail Tales', text: p.text || (s ? stopName(s.s) : ''), url };
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(`${data.text}\n${url}`); toast(t('sc.copied')); }
+  } catch { return; } // cancelled: no points
+  const n = earn('share', id);
+  if (n) { cmSave(); refreshPoints(); toast(t('sc.shared', { n })); }
+}
+
+/* ---------- Points page ---------- */
+function renderPoints() {
+  const stickerPts = points() - communityBalance();
+  const given = sum('give'), match = Math.floor(sum('spend') * CMD.partnerMatch), goal = CMD.goal.target;
+  const earned = stickerPts + quietCount() * rule('quiet-time').pts + sum('earn');
+  const bal = points();
+  const lim = r => t('lim.' + r.limit);
+  const hist = [...CM.ledger].sort((a, b) => b.t - a.t).slice(0, 30).map(e => {
+    const label = e.kind === 'earn' ? L(rule(e.rule)?.title) : e.kind === 'give' ? t('pt.give') : `${L(CMD.rewards.find(r => r.id === e.ref)?.title)} · ${esc(L(partnerById(e.partner)?.name))}`;
+    return `<li><span>${esc(label)}<small class="muted"> · ${fmtDate(e.t)}</small></span><b class="${e.kind === 'earn' ? 'plus' : 'minus'}">${e.kind === 'earn' ? '+' : '−'}${e.pts}</b></li>`;
+  }).join('');
+  $('#view-points').innerHTML = `<div class="wrap">
+    <div class="page-head"><span class="eyebrow">${t('pt.eyebrow')}</span><h1>${t('pt.title')}</h1><p class="lead">${t('pt.lead')}</p></div>
+    <div class="me-stats">
+      <div class="is-main"><b>${bal}</b><span>${t('pt.balance')}</span></div>
+      <div><b>${earned}</b><span>${t('pt.earnedT')}</span></div>
+      <div><b>${sum('spend')}</b><span>${t('pt.spentT')}</span></div>
+      <div><b>${given}</b><span>${t('pt.givenT')}</span></div>
+    </div>
+    <div class="cm-grid">
+      <div class="info-card"><h3>${t('pt.earn')}</h3><table class="rule-table"><thead><tr><th>${t('pt.thAction')}</th><th>${t('pt.thPts')}</th><th>${t('pt.thLimit')}</th></tr></thead><tbody>
+        <tr><td><b>${t('pt.sticker')}</b></td><td>${t('pt.stickerPts')}</td><td>${t('pt.stickerLimit')}</td></tr>
+        <tr><td><b>${t('pt.album')}</b></td><td>+${BONUS}</td><td>${t('pt.albumLimit')}</td></tr>
+        ${CMD.earn.map(r => `<tr><td><b>${esc(L(r.title))}</b><br><small class="muted">${esc(L(r.how))}</small></td><td>+${r.pts}</td><td>${lim(r)}</td></tr>`).join('')}
+      </tbody></table><p class="muted" style="margin:10px 0 0">${t('pt.cap', { n: CMD.dailyCap })}</p></div>
+      <div>
+        <div class="info-card"><h3>${t('pt.spend')}</h3><p class="muted" style="margin-top:0">${t('pt.spendLead')}</p>
+          <ul class="rewards">${CMD.rewards.map(r => `<li><span><b>${esc(L(r.title))}</b><small class="muted">${r.partner === 'any' ? t('pt.anyPartner') : esc(L(partnerById(r.partner).name)) + ' · ' + esc(partnerById(r.partner).area)}</small></span>
+            <span class="cost">${r.cost}</span><button class="btn btn-sm" type="button" data-cm="redeem" data-id="${r.id}" ${bal >= r.cost ? '' : `disabled title="${esc(t('pt.short'))}"`}>${t('pt.redeem')}</button></li>`).join('')}</ul>
+          <div class="cm-buy"><div><b>${t('pt.scanBuy')}</b><small class="muted">${t('pt.scanBuyText')}</small></div><button class="btn btn-ghost btn-sm" type="button" data-cm="buy">QR · NFC</button></div></div>
+        <div class="info-card goal" style="margin-top:18px"><span class="eyebrow">${t('pt.give')}</span><h3 style="margin-top:6px">${esc(L(CMD.goal.title))}</h3>
+          <p style="margin:0">${esc(L(CMD.goal.text))}</p>
+          <div class="bar"><span style="width:${Math.min(100, ((given + match) / goal) * 100)}%"></span></div>
+          <small>${t('pt.goalSmall', { a: `<b>${given}</b>`, b: `<b>${match}</b>`, g: goal })}</small>
+          <p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap">${[10, 25, 50].map(n => `<button class="btn btn-sm ${n === 10 ? '' : 'btn-ghost'}" type="button" data-cm="give" data-n="${n}" ${bal >= n ? '' : 'disabled'}>${t('pt.giveBtn', { n })}</button>`).join('')}</p>
+          <p class="muted" style="margin:10px 0 0">${t('pt.match')}</p></div>
+      </div>
+    </div>
+    <div class="info-card" style="margin:18px 0"><h3>${t('pt.history')}</h3><ul class="history">
+      ${stickerPts ? `<li><span>${t('h.sticker')}</span><b class="plus">+${stickerPts}</b></li>` : ''}
+      ${quietCount() ? `<li><span>${t('h.quiet')}</span><b class="plus">+${quietCount() * rule('quiet-time').pts}</b></li>` : ''}
+      ${hist || (stickerPts ? '' : `<li><span class="muted">${t('pt.noHistory')}</span></li>`)}</ul></div>
+    <p class="muted">${t('pt.demo')}</p>
+    <p style="margin:10px 0 40px"><button class="btn btn-ghost btn-sm" type="button" data-cm="reset">${t('pt.reset')}</button></p>
+  </div>`;
+}
+
+/* ---------- Partner scan (QR with the camera, or NFC) ---------- */
+let scan = null; // { mode: 'buy' | 'redeem', reward, stream, timer, nfc }
+function stopScan() {
+  if (!scan) return;
+  clearInterval(scan.timer); scan.stream?.getTracks().forEach(tr => tr.stop()); scan.nfc?.abort();
+  scan = null;
+}
+async function openScan(mode, rewardId) {
+  stopScan();
+  scan = { mode, reward: rewardId ? CMD.rewards.find(r => r.id === rewardId) : null };
+  const qr = 'BarcodeDetector' in window, nfc = 'NDEFReader' in window;
+  $('#dlg-community-body').innerHTML = `<h2 id="dlg-community-title">${t('scan.title')}</h2>
+    ${scan.reward ? `<p><b>${esc(L(scan.reward.title))}</b> · ${scan.reward.cost}</p>` : ''}
+    <p class="muted">${qr || nfc ? t('scan.text') : t('scan.noCamera')}</p>
+    ${qr ? '<div class="cm-cam"><video id="cm-cam" playsinline muted autoplay></video><span class="cm-frame"></span></div>' : ''}
+    <p class="muted" id="cm-scan-status">${nfc ? t('scan.nfc') : ''}</p>
+    <p class="cm-demo"><small>${t('scan.demo')}</small>${CMD.partners.map(p => `<button class="btn btn-ghost btn-sm" type="button" data-cm="scan-demo" data-id="${p.id}">${esc(L(p.name))}</button>`).join('')}</p>
+    <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('sc.form.cancel')}</button></div>`;
+  $('#dlg-community').showModal();
+  if (qr) {
+    try {
+      scan.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      const v = $('#cm-cam'); v.srcObject = scan.stream;
+      const det = new BarcodeDetector({ formats: ['qr_code'] });
+      scan.timer = setInterval(async () => {
+        if (!scan || !v.videoWidth) return;
+        const codes = await det.detect(v).catch(() => []);
+        if (codes[0]) onCode(codes[0].rawValue);
+      }, 400);
+    } catch { $('#cm-scan-status').textContent = t('scan.noCamera'); }
+  }
+  if (nfc) {
+    try {
+      scan.nfc = new AbortController();
+      const reader = new NDEFReader();
+      await reader.scan({ signal: scan.nfc.signal });
+      reader.onreading = ev => { for (const rec of ev.message.records) if (rec.recordType === 'text') onCode(new TextDecoder(rec.encoding || 'utf-8').decode(rec.data)); };
+    } catch { /* NFC refused or not available: QR or demo still work */ }
+  }
+}
+function onCode(raw) {
+  if (!scan) return;
+  const m = /^MTT1:P:([\w-]+)$/.exec(String(raw).trim()), p = m && partnerById(m[1]);
+  if (!p) { $('#cm-scan-status').textContent = t('scan.unknown'); return; }
+  const { mode, reward } = scan;
+  if (mode === 'buy') {
+    stopScan();
+    const n = earn('local', p.id); cmSave(); refreshPoints();
+    $('#dlg-community').close(); toast(n ? t('buy.ok', { p: L(p.name), n }) : t('buy.none', { p: L(p.name) }));
+    rerenderCurrent(); return;
+  }
+  if (reward.partner !== 'any' && reward.partner !== p.id) { $('#cm-scan-status').textContent = t('scan.wrong'); return; }
+  if (points() < reward.cost) { $('#cm-scan-status').textContent = t('pt.short'); return; }
+  stopScan();
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', rnd = n => Array.from({ length: n }, () => abc[Math.floor(Math.random() * abc.length)]).join('');
+  const code = `MTT-${rnd(4)}-${rnd(4)}`;
+  CM.ledger.push({ t: Date.now(), kind: 'spend', ref: reward.id, partner: p.id, pts: reward.cost, code });
+  if (!cmSave()) { CM.ledger.pop(); return; }
+  refreshPoints();
+  const until = new Date(Date.now() + CMD.voucherMinutes * 6e4).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+  $('#dlg-community-body').innerHTML = `<div class="voucher"><span class="eyebrow">${t('v.title')}</span>
+    <h2>${esc(L(reward.title))}</h2><p>${esc(L(p.name))} · ${esc(p.area)}</p>
+    <div class="v-code">${code}</div><p class="muted">${t('v.valid', { m: CMD.voucherMinutes, time: until })}</p>
+    <p class="minus"><b>${t('v.spent', { n: reward.cost })}</b></p>
+    <div class="dialog-actions" style="justify-content:center"><button class="btn" type="button" data-close>${t('v.done')}</button></div></div>`;
+  rerenderCurrent();
+}
+function give(n) {
+  if (points() < n) return;
+  CM.ledger.push({ t: Date.now(), kind: 'give', pts: n });
+  if (!cmSave()) { CM.ledger.pop(); return; }
+  refreshPoints(); toast(t('give.ok', { n })); rerenderCurrent();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-cm]'); if (!el || el.disabled) return;
+  const { cm, id } = el.dataset;
+  if (cm === 'new') openComposer();
+  else if (cm === 'publish') publish();
+  else if (cm === 'use-sticker') { draft.photo = album.stops[draft.stop]?.photo || null; drawComposer(); }
+  else if (cm === 'like') { CM.likes[id] = !CM.likes[id]; cmSave(); el.classList.toggle('is-on'); el.setAttribute('aria-pressed', String(!!CM.likes[id])); }
+  else if (cm === 'share') sharePost(id);
+  else if (cm === 'redeem') openScan('redeem', id);
+  else if (cm === 'buy') openScan('buy');
+  else if (cm === 'scan-demo') onCode('MTT1:P:' + id);
+  else if (cm === 'give') give(Number(el.dataset.n));
+  else if (cm === 'reset') { if (confirm(t('pt.resetConfirm'))) { CM = { ledger: [], posts: [], likes: {} }; cmSave(); refreshPoints(); rerenderCurrent(); } }
+});
+const cmDlg = document.getElementById('dlg-community');
+cmDlg.addEventListener('close', stopScan);
+cmDlg.addEventListener('input', e => {
+  if (!draft || !e.target.name) return;
+  if (e.target.name === 'text') {
+    draft.text = e.target.value;
+    $('#cm-count').textContent = draft.kind === 'post' ? t('sc.form.hint', { n: draft.text.trim().length, min: CMD.storyMin }) : '';
+    $('#cm-earn').textContent = '+' + draftEarns();
+  }
+});
+cmDlg.addEventListener('change', async e => {
+  if (!draft) return;
+  const n = e.target.name;
+  if (n === 'kind') { draft.kind = e.target.value; drawComposer(); }
+  else if (n === 'stop') { draft.stop = e.target.value; draft.photo = album.stops[draft.stop]?.photo || null; drawComposer(); }
+  else if (n === 'file' && e.target.files[0]) { try { draft.photo = await shrink(e.target.files[0]); } catch { /* unreadable image */ } drawComposer(); }
+});
+refreshPoints();
+// The first route() ran before this file loaded: draw these views now if the page opened on them
+if (['social', 'points'].includes(hashParts()[0])) rerenderCurrent();

@@ -108,7 +108,8 @@ const complete = trail => gotCount(trail) === allStops(trail).length;
 function points() {
   let p = 0;
   for (const id of Object.keys(album.stops)) { const e = STOPS.get(id); if (e) p += TIERS[e.s.tier].pts; }
-  return p + Object.keys(album.bonus).length * BONUS;
+  // + Social Corner and community points (community.js): quiet-time visits, posts, care reports, minus spent and given
+  return p + Object.keys(album.bonus).length * BONUS + (typeof communityBalance === 'function' ? communityBalance() : 0);
 }
 function refreshPoints() { $('#points').textContent = points(); }
 
@@ -349,7 +350,7 @@ function restNotice() {
 }
 
 /* ---------- Views ---------- */
-const views = ['map', 'trails', 'trail', 'album', 'how'];
+const views = ['map', 'trails', 'trail', 'album', 'how', 'social', 'points'];
 let filter = 'recommended', query = '';
 const hashParts = () => location.hash.replace(/^#\/?/, '').split('/');
 
@@ -375,6 +376,8 @@ function route() {
     if (view === 'trail') renderTrail(arg);
     if (view === 'album') renderAlbum();
     if (view === 'how') renderHow();
+    if (view === 'social' && typeof renderSocial === 'function') renderSocial();   // community.js
+    if (view === 'points' && typeof renderPoints === 'function') renderPoints();
   }
 }
 
@@ -943,6 +946,8 @@ function rerenderCurrent() {
   if (name === 'album') renderAlbum();
   if (name === 'trails') renderTrails();
   if (name === 'how') renderHow();
+  if (name === 'social' && typeof renderSocial === 'function') renderSocial();
+  if (name === 'points' && typeof renderPoints === 'function') renderPoints();
   if (selected && !$('#trail-panel').hidden) renderPanel(trailById(selected));
 }
 

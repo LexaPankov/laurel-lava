@@ -1,0 +1,67 @@
+/* Social Corner, points and "Give back to the community" (community.js). Uses the palette in styles.css. */
+
+/* Social Corner feed */
+.feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; align-items: start; }
+.post { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.post-photo { position: relative; aspect-ratio: 4 / 3; background: var(--g2); }
+.post-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.post-tag { position: absolute; left: 12px; top: 12px; background: var(--ink); color: var(--cream); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.post-body { padding: 14px 16px 16px; }
+.post-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 6px; }
+.post-head b { font: 400 18px/1.2 var(--display); }
+.post-head small { flex-basis: 100%; font-size: 12px; font-weight: 700; opacity: .75; }
+.post-body p { margin: 0 0 8px; font-size: 14px; }
+.post .credit { display: block; font-size: 11px; opacity: .6; margin-bottom: 6px; }
+.pill-ex { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
+.post-actions { display: flex; gap: 8px; }
+.post-actions .is-on { background: var(--ink); color: var(--cream); }
+.post.is-care { outline: 2px solid var(--g1); }
+
+/* Composer */
+.cm-form { display: grid; gap: 14px; margin-top: 12px; }
+.cm-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.cm-form legend { font-weight: 800; font-size: 13px; margin-bottom: 6px; }
+.cm-form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.cm-form fieldset label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.cm-form select, .cm-form textarea { width: 100%; padding: 10px 12px; border: 1.5px solid var(--card-line); border-radius: 10px; background: var(--paper); font: inherit; }
+.cm-form textarea { resize: vertical; min-height: 110px; }
+.cm-photo { display: flex; gap: 14px; align-items: center; }
+.cm-photo > img, .cm-photo > span { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--g1); display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
+.cm-photo > div { display: grid; gap: 8px; }
+.cm-photo label.btn { display: inline-flex; cursor: pointer; }
+.cm-earn { margin: 0; font-weight: 700; }
+.cm-earn b { font-size: 20px; }
+
+/* Points page */
+.me-stats .is-main { background: var(--ink); color: var(--cream); }
+.cm-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; align-items: start; }
+@media (max-width: 860px) { .cm-grid { grid-template-columns: 1fr; } }
+.rewards li, .history li { align-items: center; }
+.rewards li > span:first-child { display: grid; gap: 2px; flex: 1; }
+.rewards small { font-weight: 600; }
+.rewards .cost { font: 400 22px/1 var(--display); min-width: 40px; text-align: right; }
+.rewards .cost::after { content: ' pts'; font: 700 11px var(--body); }
+.cm-buy { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line-strong); }
+.cm-buy > div { display: grid; gap: 2px; font-size: 14px; }
+.history b.plus { color: #2f6b3a; } .history b.minus, p.minus { color: #a33a22; }
+.history { max-height: 360px; overflow: auto; }
+
+/* Scan dialog and voucher */
+.cm-cam { position: relative; border-radius: 14px; overflow: hidden; background: #000; aspect-ratio: 1; max-width: 320px; margin: 10px auto; }
+.cm-cam video { width: 100%; height: 100%; object-fit: cover; }
+.cm-frame { position: absolute; inset: 18%; border: 3px solid var(--gold, #f3c46b); border-radius: 12px; }
+.cm-demo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cm-demo small { flex-basis: 100%; font-weight: 700; }
+.voucher { text-align: center; }
+.voucher h2 { margin: 8px 0 4px; }
+.v-code { font: 800 32px/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; background: var(--ink); color: var(--cream); padding: 18px; border-radius: 14px; margin: 14px 0 8px; }
+
+/* Mobile tab bar now has five tabs */
+@media (max-width: 760px) { .tabbar { grid-template-columns: repeat(5, 1fr); } .tabbar a span { font-size: 10.5px; text-align: center; line-height: 1.1; } }
+.cm-grid > * { min-width: 0; }
+.cm-grid .rule-table td:nth-child(2) { white-space: nowrap; }
+@media (max-width: 560px) {
+  .cm-grid .rule-table { font-size: 13px; }
+  .cm-grid .rule-table th, .cm-grid .rule-table td { padding: 9px 5px; }
+  .rewards li { flex-wrap: wrap; }
+}

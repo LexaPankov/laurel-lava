@@ -46,6 +46,18 @@ The check-in camera can apply a live filter, baked into the sticker photo, when 
 - Size: `camera/` is about 23 MB (wasm about 19 MB, models about 4 MB, plus MediaPipe Apache 2.0 notes in `camera/vendor/mediapipe/README.md`). A visitor downloads about 13 MB the first time, then it is cached. Serve `.wasm`, `.mjs`, `.task` and `.tflite` with the right types (`server.cjs` already does).
 - Face tracking has only been tested with a fake camera video so far, not on real faces or phones.
 
+## Social Corner, points and giving back (branch `community-points`)
+
+Card B23 (*Gift to the Community*) in the app. Code in `community.js` and `community.css`; rules, partners, rewards and texts (EN and PT) in `data/community.js`. Saved on the device like the album (`localStorage`, key `mtt2-community`).
+
+- **Social Corner** (`#/social`): post a photo and the story of a stop you collected, or a trail-care report. Example posts use the trail photos with their credits.
+- **Points** (`#/points`): balance, how you earn, rewards at partners, the community goal and the history. The header star now opens this page.
+- **Earn** (on top of stickers and albums): quiet-time visit +2 (weekday, or before 10:00 / after 16:00), photo +2 and story ≥ 140 characters +5 (once per stop), trail-care report +5 (once a day), buying local at a partner +5 (once a day per partner), sharing a post +1 (up to 3 a day). Social points count up to 30 a day.
+- **Spend**: choose a reward, then scan the partner's QR code or tap its NFC tag (`MTT1:P:<partner id>`); the app shows a one-time voucher valid 15 minutes. Uses `BarcodeDetector` and Web NFC where the browser has them; demo buttons otherwise.
+- **Give**: donate points to a shared goal (signposts on a quiet trail); partners add 1 point for every 10 spent with them.
+
+To validate: every value is a proposal, and the partners are examples (no business is confirmed). A real launch needs a server for posts (with moderation), rotating partner codes and one-time vouchers.
+
 ## Work in progress
 
 - Done: English interface (all texts in `i18n.js`); trail stories with chapters in `data/stories.js`: *Laurel & Lava* (PR 22) and *Between Witches and Toasts* (PR 15). To add your own trail, copy the template at the top of that file.
