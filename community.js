@@ -6,7 +6,7 @@
 
 const CM_KEY = 'mtt2-community';
 const CMD = window.COMMUNITY;
-let CM = { ledger: [], posts: [], likes: {} };
+let CM = { ledger: [], posts: [], likes: {}, comments: {}, tables: {} };
 try { CM = Object.assign(CM, JSON.parse(localStorage.getItem(CM_KEY) || '{}')); } catch { /* no storage */ }
 function cmSave() {
   try { localStorage.setItem(CM_KEY, JSON.stringify(CM)); return true; }
@@ -42,7 +42,7 @@ function communityBalance() { return quietCount() * rule('quiet-time').pts + sum
 function canEarn(id, ref) {
   const r = rule(id), d = today();
   const same = CM.ledger.filter(e => e.kind === 'earn' && e.rule === id);
-  if (r.limit === 'perStop' && same.some(e => e.ref === ref)) return 0;
+  if ((r.limit === 'perStop' || r.limit === 'perPlace') && same.some(e => e.ref === ref)) return 0;
   if (r.limit === 'perDay' && same.some(e => dayOf(e.t) === d)) return 0;
   if (r.limit === 'perPartnerDay' && same.some(e => e.ref === ref && dayOf(e.t) === d)) return 0;
   if (r.limit === 'threePerDay' && same.filter(e => dayOf(e.t) === d).length >= 3) return 0;
@@ -55,6 +55,87 @@ function earn(id, ref) {
   return n;
 }
 
+/* ---------- Places: stops, partners and the cafés near a trail (trail.biz from the app's data) ---------- */
+// Keys: s:<stop id> · p:<partner id> · b:<trail id>:<index in trail.biz>
+function placeName(key) {
+  const [k, a, b] = String(key || '').split(':');
+  if (k === 'p') { const p = partnerById(a); return p ? `${L(p.name)} · ${p.area}` : ''; }
+  if (k === 'b') return trailById(a)?.biz?.[Number(b)]?.name || '';
+  if (k === 's') { const x = STOPS.get(key.slice(2)); return x ? stopName(x.s) : ''; }
+  return '';
+}
+function placePack(key) {
+  const [k, a] = String(key || '').split(':');
+  return k === 'p' ? packOfPartner(a) : k === 'b' ? packOfTrail(a) : packOfTrail(STOPS.get(String(key).slice(2))?.trail.id);
+}
+function placesFor(stopId) {
+  const x = STOPS.get(stopId); if (!x) return [];
+  const pk = packOfTrail(x.trail.id);
+  return [...(pk ? CMD.partners.filter(p => p.pack === pk.id).map(p => 'p:' + p.id) : []), ...(x.trail.biz || []).map((_, i) => `b:${x.trail.id}:${i}`), 's:' + stopId];
+}
+const ago = ts => { const m = Math.max(1, Math.round((Date.now() - ts) / 6e4)); return m < 60 ? m + ' min' : m < 1440 ? Math.round(m / 60) + ' h' : fmtDate(ts); };
+
+/* ---------- Comments ---------- */
+const scOpen = new Set();
+function commentsOf(p) {
+  const ex = (p.comments || []).map(c => ({ name: c.name, t: Date.now() - c.hours * 36e5, text: L(c.text), example: true }));
+  return ex.concat((CM.comments[p.id] || []).map(c => ({ ...c, name: t('sc.you') }))).sort((a, b) => a.t - b.t);
+}
+function commentsBlock(p) {
+  const list = commentsOf(p);
+  return `<div class="cmt">
+    ${list.length ? `<ul>${list.map(c => `<li><b>${esc(c.name)}</b> <small class="muted">${ago(c.t)}</small>${c.example ? ` <button class="cmt-report" type="button" data-cm="report">${t('cmt.report')}</button>` : ''}<br>${esc(c.text)}</li>`).join('')}</ul>` : `<p class="muted">${t('cmt.none')}</p>`}
+    <div class="cmt-form"><input type="text" maxlength="280" data-cmt="${p.id}" placeholder="${esc(t('cmt.place'))}" aria-label="${esc(t('cmt.place'))}">
+      <button class="btn btn-sm" type="button" data-cm="comment-send" data-id="${p.id}">${t('cmt.send')}</button></div></div>`;
+}
+function sendComment(id) {
+  const inp = document.querySelector(`[data-cmt="${id}"]`), text = inp?.value.trim(); if (!text) return;
+  (CM.comments[id] = CM.comments[id] || []).push({ t: Date.now(), text });
+  const n = text.length >= CMD.commentMin ? earn('comment', id + ':' + Date.now()) : 0;
+  if (!cmSave()) { CM.comments[id].pop(); return; }
+  refreshPoints(); toast(n ? t('cmt.sent', { n }) : t('cmt.sentNone')); renderSocial();
+  document.querySelector(`[data-cmt="${id}"]`)?.focus();
+}
+
+/* ---------- Tables: talk with the walkers who are at the same place ---------- */
+function openTables() {
+  const since = Date.now() - CMD.tableHours * 36e5, keys = new Set();
+  for (const [id, e] of Object.entries(album.stops)) if (STOPS.has(id) && e.t >= since) keys.add('s:' + id);
+  for (const e of CM.ledger) if (e.t >= since && ((e.kind === 'earn' && e.rule === 'local') || e.kind === 'spend')) keys.add('p:' + (e.partner || e.ref));
+  return [...keys].filter(placeName);
+}
+function tablesBlock() {
+  const open = openTables();
+  return `<section class="info-card tb-block" aria-labelledby="tb-title">
+    <span class="eyebrow">${t('tb.eyebrow')}</span><h2 id="tb-title" style="margin:6px 0 6px">${t('tb.title')}</h2>
+    <p style="margin:0">${t('tb.lead', { h: CMD.tableHours })}</p>
+    <div class="so-row">${open.map(k => `<button class="btn btn-sm" type="button" data-cm="table" data-id="${esc(k)}">${t('tb.join')} · ${esc(placeName(k))}</button>`).join('') || `<span class="muted">${t('tb.none')}</span>`}
+      ${open.includes(CMD.tableDemo) ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-cm="table" data-id="${esc(CMD.tableDemo)}">${t('tb.demo', { p: esc(placeName(CMD.tableDemo)) })}</button>`}</div>
+  </section>`;
+}
+let tableKey = null;
+function drawTable() {
+  const pk = placePack(tableKey);
+  const msgs = CMD.tables.map(m => ({ name: m.name, t: Date.now() - m.mins * 6e4, text: L(m.text) }))
+    .concat((CM.tables[tableKey] || []).filter(m => m.t >= Date.now() - CMD.tableHours * 36e5).map(m => ({ ...m, me: true, name: t('sc.you') }))).sort((a, b) => a.t - b.t);
+  $('#dlg-community-body').innerHTML = `<span class="eyebrow">${pk ? esc(L(pk.title)) : t('tb.eyebrow')}</span>
+    <h2 id="dlg-community-title" style="margin-top:4px">${t('tb.at', { p: esc(placeName(tableKey)) })}</h2>
+    <p class="muted" style="margin:0 0 10px">${t('tb.here', { n: new Set(CMD.tables.map(m => m.name)).size + 1 })}</p>
+    <ul class="tb-msgs" id="tb-msgs">${msgs.map(m => `<li class="${m.me ? 'is-me' : ''}"><small><b>${esc(m.name)}</b> · ${ago(m.t)}</small>${esc(m.text)}</li>`).join('')}</ul>
+    <div class="cmt-form"><input type="text" maxlength="280" id="tb-input" placeholder="${esc(t('tb.place'))}" aria-label="${esc(t('tb.place'))}">
+      <button class="btn btn-sm" type="button" data-cm="table-send">${t('cmt.send')}</button></div>
+    <p class="muted" style="margin:12px 0 0"><small>${t('tb.note')}</small></p>
+    <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('v.done')}</button></div>`;
+  const ul = $('#tb-msgs'); ul.scrollTop = ul.scrollHeight;
+}
+function openTable(key) { tableKey = key; drawTable(); $('#dlg-community').showModal(); $('#tb-input').focus(); }
+function sendTable() {
+  const text = $('#tb-input')?.value.trim(); if (!text || !tableKey) return;
+  (CM.tables[tableKey] = CM.tables[tableKey] || []).push({ t: Date.now(), text });
+  if (!cmSave()) { CM.tables[tableKey].pop(); return; }
+  drawTable(); $('#tb-input').focus();
+}
+
 /* ---------- Social Corner ---------- */
 function postCard(p) {
   const s = p.stop && STOPS.get(p.stop), trail = p.trail ? trailById(p.trail) : s?.trail;
@@ -63,24 +144,30 @@ function postCard(p) {
   const ph = p.example ? photoOf(trail) : null;
   const img = p.photo || ph?.file;
   const liked = CM.likes[p.id];
-  return `<article class="post ${p.kind === 'care' ? 'is-care' : ''}">
-    ${img ? `<div class="post-photo"><img src="${img}" alt="${esc(place)}" loading="lazy">${p.kind === 'care' ? `<span class="post-tag">${t('sc.care')}</span>` : ''}</div>` : ''}
+  const n = commentsOf(p).length, tag = p.kind === 'care' ? t('sc.care') : p.kind === 'tip' ? t('tip.tag') : '';
+  return `<article class="post ${p.kind === 'care' ? 'is-care' : ''} ${p.kind === 'tip' ? 'is-tip' : ''}">
+    ${img ? `<div class="post-photo"><img src="${img}" alt="${esc(place)}" loading="lazy">${tag ? `<span class="post-tag">${tag}</span>` : ''}</div>` : tag ? `<span class="post-tag is-inline">${tag}</span>` : ''}
     <div class="post-body">
       <div class="post-head"><b>${esc(p.example ? p.name : t('sc.you'))}</b>${p.example ? `<span class="pill-ex">${t('sc.example')}</span>` : ''}<small>${place} · ${fmtDate(p.t)}</small></div>
+      ${p.kind === 'tip' && placeName(p.place) ? `<p class="tip-place">${t('tip.at')}: <b>${esc(placeName(p.place))}</b></p>` : ''}
       <p>${esc(p.text)}</p>
       ${ph ? `<small class="credit">${esc(ph.author)} · ${esc(ph.license)}</small>` : ''}
       <div class="post-actions">
         <button class="btn btn-ghost btn-sm ${liked ? 'is-on' : ''}" type="button" data-cm="like" data-id="${p.id}" aria-pressed="${!!liked}">♥ ${t('sc.like')}</button>
         <button class="btn btn-ghost btn-sm" type="button" data-cm="share" data-id="${p.id}">${t('sc.share')}</button>
+        <button class="btn btn-ghost btn-sm ${scOpen.has(p.id) ? 'is-on' : ''}" type="button" data-cm="comments" data-id="${p.id}" aria-expanded="${scOpen.has(p.id)}">${t('cmt.btn')} · ${n}</button>
       </div>
+      ${scOpen.has(p.id) ? commentsBlock(p) : ''}
     </div></article>`;
 }
 function examplePosts() {
-  return CMD.examples.filter(e => trailById(e.trail)).map((e, i) => ({ id: 'ex' + i, example: true, trail: e.trail, name: e.name, t: Date.now() - e.days * 864e5, text: L(e.text) }));
+  return CMD.examples.filter(e => trailById(e.trail)).map((e, i) => ({ id: 'ex' + i, example: true, kind: 'post', trail: e.trail, name: e.name, t: Date.now() - e.days * 864e5, text: L(e.text), comments: e.comments }))
+    .concat(CMD.tips.filter(e => trailById(e.trail)).map((e, i) => ({ id: 'tip' + i, example: true, kind: 'tip', place: e.place, trail: e.trail, name: e.name, t: Date.now() - e.days * 864e5, text: L(e.text) })))
+    .sort((a, b) => b.t - a.t);
 }
-let scPack = 'all';
+let scPack = 'all', scKind = 'all';
 function renderSocial() {
-  const show = p => scPack === 'all' || (scPack === 'other' ? !packOfPost(p) : packOfPost(p)?.id === scPack);
+  const show = p => (scKind === 'all' || (p.kind || 'post') === scKind) && (scPack === 'all' || (scPack === 'other' ? !packOfPost(p) : packOfPost(p)?.id === scPack));
   const all = [...CM.posts].sort((a, b) => b.t - a.t).concat(examplePosts());
   const chip = (id, label) => `<button type="button" data-cm="sc-filter" data-id="${id}" aria-pressed="${scPack === id}">${esc(label)} <small>${all.filter(p => id === 'all' || (id === 'other' ? !packOfPost(p) : packOfPost(p)?.id === id)).length}</small></button>`;
   const owned = Object.keys(album.stops).filter(id => STOPS.has(id)).length;
@@ -89,7 +176,9 @@ function renderSocial() {
       <p style="margin:16px 0 0"><button class="btn" type="button" data-cm="new" ${owned ? '' : 'disabled'}>${t('sc.new')}</button>
       <a class="btn btn-ghost" href="#/points">${t('nav.points')}: ${points()}</a></p>
       ${owned ? '' : `<p class="muted" style="margin-top:10px">${t('sc.empty')}</p>`}</div>
+    ${tablesBlock()}
     ${socialBlock()}
+    <div class="filters sc-chips sc-kinds" role="group" aria-label="${esc(t('sc.form.kind'))}">${['all', 'post', 'tip', 'care'].map(k => `<button type="button" data-cm="sc-kind" data-id="${k}" aria-pressed="${scKind === k}">${t('kind.' + k)} <small>${all.filter(p => k === 'all' || (p.kind || 'post') === k).length}</small></button>`).join('')}</div>
     <div class="filters sc-chips" role="group" aria-label="${esc(t('pk.eyebrow'))}">${chip('all', t('sc.all'))}${CMD.packs.map(k => chip(k.id, L(k.title))).join('')}${all.some(p => !packOfPost(p)) ? chip('other', t('sc.other')) : ''}</div>
     <div class="feed">${all.filter(show).map(postCard).join('')}</div>
     <p class="muted" style="margin:18px 0 40px">${t('sc.local')}</p></div>`;
@@ -108,8 +197,10 @@ function openComposer() {
   drawComposer();
   $('#dlg-community').showModal();
 }
+const countHint = () => draft.kind === 'post' ? t('sc.form.hint', { n: draft.text.trim().length, min: CMD.storyMin }) : draft.kind === 'tip' ? t('sc.form.tipHint', { n: draft.text.trim().length, min: CMD.tipMin }) : '';
 function draftEarns() {
   if (draft.kind === 'care') return draft.photo ? canEarn('care') : 0;
+  if (draft.kind === 'tip') return draft.text.trim().length >= CMD.tipMin ? canEarn('tip', draft.place) : 0;
   let n = draft.photo ? canEarn('photo', draft.stop) : 0;
   if (draft.text.trim().length >= CMD.storyMin) n += canEarn('story', draft.stop);
   return n;
@@ -120,13 +211,15 @@ function drawComposer() {
     <form class="cm-form" onsubmit="return false">
       <fieldset><legend>${t('sc.form.kind')}</legend>
         <label><input type="radio" name="kind" value="post" ${draft.kind === 'post' ? 'checked' : ''}> ${t('sc.form.post')}</label>
+        <label><input type="radio" name="kind" value="tip" ${draft.kind === 'tip' ? 'checked' : ''}> ${t('sc.form.tipOpt')}</label>
         <label><input type="radio" name="kind" value="care" ${draft.kind === 'care' ? 'checked' : ''}> ${t('sc.form.careOpt')}</label></fieldset>
       <label>${t('sc.form.stop')}<select name="stop">${list.map(x => `<option value="${x.id}" ${x.id === draft.stop ? 'selected' : ''}>${esc(x.trail.ref)} · ${esc(stopName(x.s))}</option>`).join('')}</select></label>
+      ${draft.kind === 'tip' ? `<label>${t('sc.form.place')}<select name="place">${placesFor(draft.stop).map(k => `<option value="${esc(k)}" ${k === draft.place ? 'selected' : ''}>${esc(placeName(k))}</option>`).join('')}</select></label>` : ''}
       <div class="cm-photo">${draft.photo ? `<img src="${draft.photo}" alt="">` : `<span>${t('sc.form.photo')}</span>`}
         <div>${album.stops[draft.stop]?.photo ? `<button class="btn btn-ghost btn-sm" type="button" data-cm="use-sticker">${t('sc.form.usePhoto')}</button>` : ''}
         <label class="btn btn-ghost btn-sm">${t('sc.form.pick')}<input type="file" accept="image/*" name="file" hidden></label></div></div>
       <label>${t('sc.form.text')}<textarea name="text" rows="5" placeholder="${esc(draft.kind === 'care' ? t('sc.form.careHint') : '')}">${esc(draft.text)}</textarea></label>
-      <small class="muted" id="cm-count">${draft.kind === 'post' ? t('sc.form.hint', { n: draft.text.trim().length, min: CMD.storyMin }) : ''}</small>
+      <small class="muted" id="cm-count">${countHint()}</small>
       <p class="cm-earn">${t('sc.form.earn')}: <b id="cm-earn">+${draftEarns()}</b></p>
       <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('sc.form.cancel')}</button>
         <button class="btn" type="button" data-cm="publish">${t('sc.form.publish')}</button></div>
@@ -146,9 +239,12 @@ function shrink(file) {
 }
 function publish() {
   if (draft.kind === 'care' && !draft.photo) { toast(t('sc.form.needPhoto')); return; }
+  if (draft.kind === 'tip' && !draft.text.trim()) { toast(t('sc.form.needTip')); return; }
   const post = { id: 'p' + Date.now().toString(36), t: Date.now(), kind: draft.kind, stop: draft.stop, photo: draft.photo, text: draft.text.trim() };
+  if (draft.kind === 'tip') post.place = draft.place;
   let n = 0;
   if (draft.kind === 'care') n += earn('care', post.id);
+  else if (draft.kind === 'tip') { if (post.text.length >= CMD.tipMin) n += earn('tip', post.place); }
   else {
     if (post.photo) n += earn('photo', post.stop);
     if (post.text.length >= CMD.storyMin) n += earn('story', post.stop);
@@ -334,6 +430,7 @@ function packCard(k) {
     <p class="muted" style="margin:0">${k.trails.map(id => trailById(id)).filter(Boolean).map(x => `<a href="#/trail/${x.id}">${esc(x.ref)} · ${esc(x.name)}</a>`).join('<br>')}</p>
     <p class="pack-meta"><small>${t('pk.yours', { n: have, m: ids.length })}</small></p>
     <p style="margin:10px 0 0"><b>${t('pk.partners')}:</b> ${CMD.partners.filter(p => p.pack === k.id).map(p => esc(L(p.name)) + ' · ' + esc(p.area)).join('; ')}</p>
+    <p style="margin:6px 0 0"><a href="#/social" data-cm="go-tips" data-id="${k.id}">${t('pk.tips', { n: CM.posts.concat(examplePosts()).filter(p => p.kind === 'tip' && packOfPost(p)?.id === k.id).length })}</a></p>
     ${rw.length ? `<p style="margin:6px 0 0"><b>${t('pk.rewards')}:</b> ${rw.map(r => `${esc(L(r.title))} (${r.cost})`).join('; ')}</p>` : ''}
     <h4 style="margin:14px 0 4px">${esc(L(k.goal.title))}</h4><p style="margin:0">${esc(L(k.goal.text))}</p>
     <div class="bar"><span style="width:${Math.min(100, (done / k.goal.target) * 100)}%"></span></div>
@@ -393,8 +490,8 @@ function onCode(raw) {
   if (mode === 'buy') {
     stopScan();
     const n = earn('local', p.id); cmSave(); refreshPoints();
-    $('#dlg-community').close(); toast(n ? t('buy.ok', { p: L(p.name), n }) : t('buy.none', { p: L(p.name) }));
-    rerenderCurrent(); return;
+    toast(n ? t('buy.ok', { p: L(p.name), n }) : t('buy.none', { p: L(p.name) }));
+    rerenderCurrent(); openTable('p:' + p.id); return;
   }
   if (reward.partner !== 'any' && reward.partner !== p.id) { $('#cm-scan-status').textContent = t('scan.wrong'); return; }
   if (points() < reward.cost) { $('#cm-scan-status').textContent = t('pt.short'); return; }
@@ -439,7 +536,19 @@ document.addEventListener('click', async e => {
   else if (cm === 'scan-demo') onCode('MTT1:P:' + id);
   else if (cm === 'give') give(Number(el.dataset.n), id);
   else if (cm === 'sc-filter') { scPack = id; renderSocial(); }
-  else if (cm === 'reset') { if (confirm(t('pt.resetConfirm'))) { CM = { ledger: [], posts: [], likes: {} }; cmSave(); refreshPoints(); rerenderCurrent(); } }
+  else if (cm === 'go-tips') { scPack = id; scKind = 'tip'; }
+  else if (cm === 'sc-kind') { scKind = id; renderSocial(); }
+  else if (cm === 'comments') { scOpen.has(id) ? scOpen.delete(id) : scOpen.add(id); renderSocial(); if (scOpen.has(id)) document.querySelector(`[data-cmt="${id}"]`)?.focus({ preventScroll: true }); }
+  else if (cm === 'comment-send') sendComment(id);
+  else if (cm === 'report') toast(t('cmt.reported'));
+  else if (cm === 'table') openTable(id);
+  else if (cm === 'table-send') sendTable();
+  else if (cm === 'reset') { if (confirm(t('pt.resetConfirm'))) { CM = { ledger: [], posts: [], likes: {}, comments: {}, tables: {} }; cmSave(); refreshPoints(); rerenderCurrent(); } }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.matches?.('[data-cmt]')) { e.preventDefault(); sendComment(e.target.dataset.cmt); }
+  else if (e.target.id === 'tb-input') { e.preventDefault(); sendTable(); }
 });
 const cmDlg = document.getElementById('dlg-community');
 cmDlg.addEventListener('close', stopScan);
@@ -447,15 +556,16 @@ cmDlg.addEventListener('input', e => {
   if (!draft || !e.target.name) return;
   if (e.target.name === 'text') {
     draft.text = e.target.value;
-    $('#cm-count').textContent = draft.kind === 'post' ? t('sc.form.hint', { n: draft.text.trim().length, min: CMD.storyMin }) : '';
+    $('#cm-count').textContent = countHint();
     $('#cm-earn').textContent = '+' + draftEarns();
   }
 });
 cmDlg.addEventListener('change', async e => {
   if (!draft) return;
   const n = e.target.name;
-  if (n === 'kind') { draft.kind = e.target.value; drawComposer(); }
-  else if (n === 'stop') { draft.stop = e.target.value; draft.photo = album.stops[draft.stop]?.photo || null; drawComposer(); }
+  if (n === 'kind') { draft.kind = e.target.value; draft.place = placesFor(draft.stop)[0]; drawComposer(); }
+  else if (n === 'stop') { draft.stop = e.target.value; draft.photo = album.stops[draft.stop]?.photo || null; draft.place = placesFor(draft.stop)[0]; drawComposer(); }
+  else if (n === 'place') { draft.place = e.target.value; $('#cm-earn').textContent = '+' + draftEarns(); }
   else if (n === 'file' && e.target.files[0]) { try { draft.photo = await shrink(e.target.files[0]); } catch { /* unreadable image */ } drawComposer(); }
 });
 refreshPoints();

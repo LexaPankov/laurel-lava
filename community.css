@@ -95,3 +95,21 @@
 .so-targets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 #dlg-community:has(.so-share) { max-width: 760px; width: calc(100vw - 24px); }
 @media (max-width: 640px) { .so-share { grid-template-columns: minmax(0, 1fr); } .so-card { max-width: 240px; } }
+
+/* Comments, recommendations and tables (place chat) */
+.post-tag.is-inline { position: static; display: inline-block; margin: 14px 0 0 16px; }
+.post.is-tip { border-left: 4px solid var(--g3); }
+.tip-place { margin: 6px 0 0; font-size: 14px; }
+.cmt { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.cmt ul, .tb-msgs { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.cmt li { font-size: 14px; background: rgba(13, 60, 53, .06); border-radius: 12px; padding: 8px 12px; }
+.cmt-report { border: 0; background: none; font-size: 11px; text-decoration: underline; opacity: .6; cursor: pointer; padding: 0; float: right; }
+.cmt-form { display: flex; gap: 8px; }
+.cmt-form input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1.5px solid var(--line-strong); border-radius: 999px; padding: 8px 14px; background: var(--paper); }
+.tb-block { margin: 0 0 18px; }
+.tb-msgs { max-height: 42vh; overflow: auto; padding: 4px 2px; }
+.tb-msgs li { max-width: 85%; background: rgba(13, 60, 53, .07); border-radius: 14px 14px 14px 4px; padding: 8px 12px; font-size: 14px; }
+.tb-msgs li small { display: block; opacity: .75; font-size: 11px; }
+.tb-msgs li.is-me { justify-self: end; background: var(--ink); color: var(--cream); border-radius: 14px 14px 4px 14px; }
+.sc-kinds { margin-bottom: 8px; }
+.tb-block .btn { white-space: normal; text-align: left; max-width: 100%; height: auto; }
