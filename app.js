@@ -161,7 +161,7 @@ function sketchSVG(trail, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g
     const r = i * Math.max(w, h) / 11;
     contours += `<path d="M${cx - r} ${cy}C${cx - r} ${cy - r * .8} ${cx + r * .7} ${cy - r * .9} ${cx + r} ${cy - r * .1}S${cx + r * .2} ${cy + r * .9} ${cx - r * .3} ${cy + r * .7}S${cx - r} ${cy + r * .3} ${cx - r} ${cy}Z" fill="none" stroke="${C.ink}" stroke-opacity=".09" stroke-width="1.2"/>`;
   }
-  const stops = allStops(trail).filter(s => s.unlock !== 'qr');
+  const stops = allStops(trail).filter(s => s.unlock !== 'qr' || trail.id === 'pr-15');
   const marks = stops.map(s => {
     const [x, y] = X([s.lon, s.lat]);
     const on = got(s.id);
@@ -222,8 +222,8 @@ function geoTrails() {
 function geoStops() {
   const f = [];
   TRAILS.forEach(trail => allStops(trail).forEach(s => {
-    if (s.unlock === 'qr') return;
-    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
+    if (s.unlock === 'qr' && trail.id !== 'pr-15') return;
+    f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
   return { type: 'FeatureCollection', features: f };
 }
@@ -473,7 +473,7 @@ function storyHTML(trail) {
     </div>
     ${p(st.pointsNote, 'class="muted" style="font-size:13px"')}
     <h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2>
-    <div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div>
+    ${trail.id !== 'pr-15' ? `<div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div>` : ''}
     <div class="story-grid">${ch.map(chapter).join('')}</div>
   </section>`;
 }
@@ -511,6 +511,7 @@ function renderTrail(id) {
   </div></div>
 
   <div class="wrap">
+    ${trail.id === 'pr-15' ? `<section class="section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
     ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
