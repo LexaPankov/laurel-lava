@@ -78,3 +78,20 @@
 .pack-meta { margin: 8px 0 0; }
 .cm-demo p { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 @media (max-width: 760px) { .pack-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Social media: block in the Social Corner and the share dialog */
+.so-block { margin: 0 0 22px; }
+.so-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.so-row > b { margin-right: 4px; font-size: 13px; }
+.so-acc { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1.5px dashed var(--line-strong); }
+.so-acc small { font-weight: 500; opacity: .75; }
+.so-tag { border: 0; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 13px; cursor: pointer; }
+.so-share { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.so-card { margin: 0; }
+.so-card img, .so-card-wait { width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; display: block; box-shadow: var(--shadow); background: var(--g1); }
+.so-card-wait { display: grid; place-items: center; font-size: 28px; }
+.so-card figcaption { font-size: 12px; margin-top: 6px; }
+.so-share textarea { width: 100%; font: inherit; font-size: 13px; }
+.so-targets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+#dlg-community:has(.so-share) { max-width: 760px; width: calc(100vw - 24px); }
+@media (max-width: 640px) { .so-share { grid-template-columns: minmax(0, 1fr); } .so-card { max-width: 240px; } }

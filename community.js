@@ -71,7 +71,7 @@ function postCard(p) {
       ${ph ? `<small class="credit">${esc(ph.author)} · ${esc(ph.license)}</small>` : ''}
       <div class="post-actions">
         <button class="btn btn-ghost btn-sm ${liked ? 'is-on' : ''}" type="button" data-cm="like" data-id="${p.id}" aria-pressed="${!!liked}">♥ ${t('sc.like')}</button>
-        ${p.example ? '' : `<button class="btn btn-ghost btn-sm" type="button" data-cm="share" data-id="${p.id}">${t('sc.share')}</button>`}
+        <button class="btn btn-ghost btn-sm" type="button" data-cm="share" data-id="${p.id}">${t('sc.share')}</button>
       </div>
     </div></article>`;
 }
@@ -89,6 +89,7 @@ function renderSocial() {
       <p style="margin:16px 0 0"><button class="btn" type="button" data-cm="new" ${owned ? '' : 'disabled'}>${t('sc.new')}</button>
       <a class="btn btn-ghost" href="#/points">${t('nav.points')}: ${points()}</a></p>
       ${owned ? '' : `<p class="muted" style="margin-top:10px">${t('sc.empty')}</p>`}</div>
+    ${socialBlock()}
     <div class="filters sc-chips" role="group" aria-label="${esc(t('pk.eyebrow'))}">${chip('all', t('sc.all'))}${CMD.packs.map(k => chip(k.id, L(k.title))).join('')}${all.some(p => !packOfPost(p)) ? chip('other', t('sc.other')) : ''}</div>
     <div class="feed">${all.filter(show).map(postCard).join('')}</div>
     <p class="muted" style="margin:18px 0 40px">${t('sc.local')}</p></div>`;
@@ -158,16 +159,123 @@ function publish() {
   toast(n ? t('sc.posted', { n }) : t('sc.postedNone'));
   rerenderCurrent();
 }
-async function sharePost(id) {
-  const p = CM.posts.find(x => x.id === id); if (!p) return;
-  const s = STOPS.get(p.stop), url = location.origin + location.pathname + (s ? '#/trail/' + s.trail.id : '#/social');
-  const data = { title: 'Madeira Trail Tales', text: p.text || (s ? stopName(s.s) : ''), url };
-  try {
-    if (navigator.share) await navigator.share(data);
-    else { await navigator.clipboard.writeText(`${data.text}\n${url}`); toast(t('sc.copied')); }
-  } catch { return; } // cancelled: no points
-  const n = earn('share', id);
+/* ---------- Social media: image card, caption with hashtags, share targets ---------- */
+const SO = CMD.social;
+const tagsFor = pk => ['#' + SO.hashtag, ...(pk?.tag ? ['#' + pk.tag] : []), ...SO.extraTags.map(x => '#' + x)];
+const findPost = id => CM.posts.find(x => x.id === id) || examplePosts().find(x => x.id === id);
+function postInfo(p) {
+  const s = p.stop && STOPS.get(p.stop), trail = s ? s.trail : trailById(p.trail), pk = trail && packOfTrail(trail.id);
+  const url = location.origin + location.pathname + (trail ? '#/trail/' + trail.id : '#/social');
+  return { s, trail, pk, url, place: s ? stopName(s.s) : trail?.name || 'Madeira',
+    photo: p.photo || (trail && photoOf(trail)?.file) || null, tags: tagsFor(pk) };
+}
+function captionOf(p, i) {
+  const head = i.pk ? `${L(i.pk.title)} · ${i.trail.ref} · ${i.place}` : `${i.trail?.ref || ''} · ${i.place}`;
+  return `${head}\n\n${p.text}\n\n${i.tags.join(' ')}`;
+}
+const loadImg = src => new Promise(ok => { if (!src) return ok(null); const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+function wrapLines(ctx, text, w, max) {
+  const words = String(text).split(/\s+/), out = []; let line = '';
+  for (const wd of words) {
+    const tryL = line ? line + ' ' + wd : wd;
+    if (ctx.measureText(tryL).width > w && line) { out.push(line); line = wd; if (out.length === max) break; } else line = tryL;
+  }
+  if (out.length < max && line) out.push(line);
+  if (out.length === max && words.join(' ').length > out.join(' ').length) out[max - 1] = out[max - 1].replace(/\s*\S*$/, '') + '…';
+  return out;
+}
+// 1080 × 1350 card (Instagram portrait). The photo is the sticker photo, so it already carries the
+// camera filter used when it was taken. Sticker art: window.STICKER_ART[stop id] (an image URL), when ready.
+async function makeCard(p, i) {
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), INK = '#0d3c35', CREAM = '#e7e0d2', G = '#9abea5';
+  try { await Promise.all(['64px "Young Serif"', '800 30px Raleway', '500 34px Raleway'].map(f => document.fonts.load(f))); } catch { /* system fonts */ }
+  x.fillStyle = CREAM; x.fillRect(0, 0, W, H);
+  const ph = await loadImg(i.photo), PH = 800;
+  if (ph) { const k = Math.max(W / ph.width, PH / ph.height), w = ph.width * k, h = ph.height * k; x.drawImage(ph, (W - w) / 2, (PH - h) / 2, w, h); }
+  else { x.fillStyle = G; x.fillRect(0, 0, W, PH); }
+  // sticker badge over the photo
+  const art = await loadImg(p.stop && (window.STICKER_ART || {})[p.stop]);
+  const bx = W - 170, by = PH - 20, r = 118;
+  x.save(); x.beginPath(); x.arc(bx, by, r + 10, 0, 7); x.fillStyle = CREAM; x.fill();
+  x.beginPath(); x.arc(bx, by, r, 0, 7); x.fillStyle = INK; x.fill(); x.clip();
+  if (art) x.drawImage(art, bx - r, by - r, r * 2, r * 2);
+  else { x.fillStyle = CREAM; x.textAlign = 'center'; x.font = '800 24px Raleway'; x.fillText('★', bx, by - 34);
+    x.font = '64px "Young Serif"'; x.fillText(i.s ? String(i.s.s.n || '').split('-').pop() || '✓' : '✓', bx, by + 26);
+    x.font = '800 20px Raleway'; x.fillText((i.trail?.ref || '').toUpperCase(), bx, by + 62); }
+  x.restore();
+  // text
+  x.textAlign = 'left'; x.fillStyle = INK;
+  x.font = '800 28px Raleway'; x.fillText((i.pk ? L(i.pk.title) : 'Madeira Trail Tales').toUpperCase().split('').join(String.fromCharCode(8202)), 64, PH + 80);
+  x.font = '64px "Young Serif"'; wrapLines(x, i.place, W - 330, 1).forEach((l, n) => x.fillText(l, 64, PH + 158 + n * 70));
+  x.font = '500 34px Raleway'; wrapLines(x, p.text, W - 128, 4).forEach((l, n) => x.fillText(l, 64, PH + 226 + n * 46));
+  x.fillStyle = INK; x.fillRect(0, H - 96, W, 96); x.fillStyle = CREAM;
+  x.font = '30px "Young Serif"'; x.fillText('Madeira Trail Tales', 64, H - 36);
+  x.textAlign = 'right'; x.font = '800 26px Raleway'; x.fillText(i.tags.slice(0, 2).join('  '), W - 64, H - 38);
+  return c;
+}
+let shareCtx = null; // { post, info, blob, caption }
+async function openShare(id) {
+  const p = findPost(id); if (!p) return;
+  const i = postInfo(p), cap = captionOf(p, i);
+  shareCtx = { post: p, info: i, caption: cap, blob: null };
+  const tgt = SO.targets.map(g => {
+    const href = g.url.replace('{u}', encodeURIComponent(i.url)).replace('{t}', encodeURIComponent(`${p.text.slice(0, 180)} ${i.tags.slice(0, 2).join(' ')}`));
+    return `<a class="btn btn-ghost btn-sm" href="${esc(href)}" target="_blank" rel="noopener" data-cm="share-link" data-net="${g.net}">${esc(g.label)}</a>`;
+  }).join('');
+  $('#dlg-community-body').innerHTML = `<h2 id="dlg-community-title">${t('so.share')}</h2>
+    <div class="so-share">
+      <figure class="so-card"><div id="so-card-img" class="so-card-wait">…</div><figcaption class="muted">${t('so.card')}</figcaption></figure>
+      <div>
+        <p style="margin-top:0"><button class="btn" type="button" data-cm="share-img">${t('so.shareImg')}</button>
+          <button class="btn btn-ghost" type="button" data-cm="share-dl">${t('so.download')}</button></p>
+        <label>${t('so.caption')}<textarea id="so-caption" rows="6" readonly>${esc(cap)}</textarea></label>
+        <p><button class="btn btn-ghost btn-sm" type="button" data-cm="share-copy">${t('so.copy')}</button></p>
+        <p class="muted"><small>${t('so.igTip')}</small></p>
+        <p style="margin-bottom:4px"><b>${t('so.links')}</b></p><p class="so-targets">${tgt}</p>
+        ${p.example ? '' : `<p class="muted"><small>${t('so.points', { n: rule('share').pts })}</small></p>`}
+      </div>
+    </div>
+    <div class="dialog-actions"><button class="btn btn-ghost" type="button" data-close>${t('v.done')}</button></div>`;
+  $('#dlg-community').showModal();
+  const c = await makeCard(p, i);
+  if (shareCtx?.post !== p) return;
+  const url = c.toDataURL('image/jpeg', 0.9);
+  $('#so-card-img').outerHTML = `<img id="so-card-img" src="${url}" alt="${esc(i.place)}">`;
+  shareCtx.blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.9));
+}
+function shareDone() {
+  const p = shareCtx?.post; if (!p || p.example) return;
+  const n = earn('share', p.id);
   if (n) { cmSave(); refreshPoints(); toast(t('sc.shared', { n })); }
+}
+async function shareImage() {
+  const ctx = shareCtx; if (!ctx?.blob) return;
+  const file = new File([ctx.blob], `madeira-trail-tales-${ctx.info.trail?.id || 'story'}.jpg`, { type: 'image/jpeg' });
+  try { await navigator.clipboard.writeText(ctx.caption); } catch { /* clipboard blocked */ }
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: ctx.caption, title: 'Madeira Trail Tales' }); shareDone(); } catch { /* cancelled */ }
+  } else { downloadCard(); }
+}
+function downloadCard() {
+  const ctx = shareCtx; if (!ctx?.blob) return;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(ctx.blob);
+  a.download = `madeira-trail-tales-${ctx.info.trail?.id || 'story'}.jpg`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  navigator.clipboard?.writeText(ctx.caption).then(() => toast(t('so.copied')), () => {});
+  shareDone();
+}
+function socialBlock() {
+  const H = '#' + SO.hashtag;
+  return `<section class="info-card so-block" aria-labelledby="so-title">
+    <span class="eyebrow">${t('so.eyebrow')}</span><h2 id="so-title" style="margin:6px 0 6px">${t('so.title')}</h2>
+    <p style="margin:0">${t('so.lead', { h: `<b>${H}</b>` })}</p>
+    <div class="so-row"><b>${t('so.follow')}</b>${SO.accounts.map(a => a.url
+      ? `<a class="btn btn-ghost btn-sm" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.label)} · ${esc(a.handle)}</a>`
+      : `<span class="so-acc">${esc(a.label)} · ${esc(a.handle)} <small>(${t('so.soon')})</small></span>`).join('')}</div>
+    <div class="so-row"><b>${t('so.tags')}</b>${[H, ...CMD.packs.map(k => '#' + k.tag)].map(h => `<button class="so-tag" type="button" data-cm="tag" data-id="${esc(h)}">${esc(h)}</button>`).join('')}</div>
+    <p class="muted" style="margin:10px 0 0"><small>${t('so.wall', { h: H })} · ${t('so.sticker')}</small></p>
+  </section>`;
 }
 
 /* ---------- Points page ---------- */
@@ -320,7 +428,12 @@ document.addEventListener('click', async e => {
   else if (cm === 'publish') publish();
   else if (cm === 'use-sticker') { draft.photo = album.stops[draft.stop]?.photo || null; drawComposer(); }
   else if (cm === 'like') { CM.likes[id] = !CM.likes[id]; cmSave(); el.classList.toggle('is-on'); el.setAttribute('aria-pressed', String(!!CM.likes[id])); }
-  else if (cm === 'share') sharePost(id);
+  else if (cm === 'share') openShare(id);
+  else if (cm === 'share-img') shareImage();
+  else if (cm === 'share-dl') downloadCard();
+  else if (cm === 'share-copy') { try { await navigator.clipboard.writeText(shareCtx.caption); toast(t('so.copied')); } catch { $('#so-caption').select(); } }
+  else if (cm === 'share-link') shareDone();
+  else if (cm === 'tag') { try { await navigator.clipboard.writeText(id); } catch { /* blocked */ } toast(t('so.tagCopied', { h: id })); }
   else if (cm === 'redeem') openScan('redeem', id);
   else if (cm === 'buy') openScan('buy');
   else if (cm === 'scan-demo') onCode('MTT1:P:' + id);
