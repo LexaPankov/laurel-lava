@@ -469,16 +469,35 @@ function storyHTML(trail) {
       ${st.facts?.length ? card(t('sv.facts'), list(st.facts, f => `<li><b>${esc(EN(f.value))}</b><span>${esc(EN(f.label))}</span></li>`)) : ''}
       ${st.whyAlternative ? card(t('sv.why'), p(st.whyAlternative)) : ''}
       ${st.safety?.length ? card(t('sv.safety'), list(st.safety, x => `<li><span>${esc(EN(x))}</span></li>`)) : ''}
-      ${st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
+      ${trail.id !== 'pr-15' && st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
     </div>
     ${p(st.pointsNote, 'class="muted" style="font-size:13px"')}
-    <h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2>
-    ${trail.id !== 'pr-15' ? `<div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div>` : ''}
-    <div class="story-grid">${ch.map(chapter).join('')}</div>
+    ${trail.id !== 'pr-15' ? `<h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2><div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div><div class="story-grid">${ch.map(chapter).join('')}</div>` : ''}
   </section>`;
 }
 
+let trailSatellite;
+function initTrailSatellite(trail) {
+  if (!window.maplibregl) return;
+  try {
+    const satellite = new maplibregl.Map({ container: 'trail-satellite', interactive: false, attributionControl: true, style: { version: 8, sources: { imagery: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community' } }, layers: [{ id: 'imagery', type: 'raster', source: 'imagery' }] } });
+    trailSatellite = satellite;
+    satellite.on('error', () => {
+      if (trailSatellite === satellite) { satellite.remove(); trailSatellite = null; const el = document.getElementById('trail-satellite'); if (el) el.remove(); }
+    });
+    satellite.on('load', () => {
+      satellite.addSource('route', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: trail.lines } } });
+      satellite.addLayer({ id: 'route-outline', type: 'line', source: 'route', paint: { 'line-color': '#fff', 'line-width': 7 } });
+      satellite.addLayer({ id: 'route-line', type: 'line', source: 'route', paint: { 'line-color': '#164e3e', 'line-width': 4 } });
+      satellite.addSource('sticker-points', { type: 'geojson', data: { type: 'FeatureCollection', features: allStops(trail).map(s => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } })) } });
+      satellite.addLayer({ id: 'sticker-points', type: 'circle', source: 'sticker-points', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#164e3e', 'circle-stroke-width': 3 } });
+      satellite.fitBounds(trailBounds(trail), { padding: 45, maxZoom: 15, duration: 0 });
+    });
+  } catch { /* Keep the route sketch as a fallback. */ }
+}
+
 function renderTrail(id) {
+  if (trailSatellite) { trailSatellite.remove(); trailSatellite = null; }
   const trail = trailById(id);
   const el = $('#view-trail');
   if (!trail) { el.innerHTML = `<div class="wrap page-head"><h1>${t('trail.notFound')}</h1><p><a href="#/trails">${t('trail.back')}</a></p></div>`; return; }
@@ -504,7 +523,7 @@ function renderTrail(id) {
           <a class="btn btn-ghost" href="#/map/${trail.id}">${t('onMap')}</a>
         </div>
       </div>
-      ${trail.id === 'pr-15' ? `<a class="sketch route-sketch" href="#/map/${trail.id}" aria-label="${esc(t('onMap'))}">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')} - ${t('onMap')}</span></a>` : photoOf(trail)
+      ${trail.id === 'pr-15' ? `<div class="sketch route-sketch">${sketchSVG(trail, { w: 520, h: 360 })}<div id="trail-satellite" class="trail-satellite" aria-label="${esc(t('map.section'))}"></div><a class="sketch-caption" href="#/map/${trail.id}">${t('onMap')}</a></div>` : photoOf(trail)
         ? `<div class="sketch has-photo">${sketchSVG(trail, { w: 520, h: 360 })}${photoImg(trail, photoOf(trail))}<span class="sketch-mini" aria-hidden="true">${sketchSVG(trail, { w: 150, h: 104, pad: 12, numbers: false })}</span>${photoCredit(photoOf(trail))}</div>`
         : `<div class="sketch">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')}</span></div>`}
     </div>
@@ -518,7 +537,7 @@ function renderTrail(id) {
       <div class="cromo-grid">${regular.map(s => cromoHTML(s, trail)).join('')}</div>
     </section>` : ''}
 
-    ${trail.id === 'pr-15' ? '' : story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
+    ${story.length && trail.storyInfo ? storyHTML(trail) : story.length ? `<section class="section"><div class="story">
       <div class="story-copy"><span class="eyebrow">${t('story.eyebrow')}</span><h2>${t('story.title')}</h2>
         <p>${t('story.text')}</p>
         <p class="muted" style="font-size:13px">${t('story.note')}</p></div>
@@ -548,6 +567,7 @@ function renderTrail(id) {
       </ul></div>
     </div></section>
   </div>`;
+  if (trail.id === 'pr-15') initTrailSatellite(trail);
 }
 
 function renderAlbum() {
