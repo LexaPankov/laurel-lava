@@ -22,3 +22,5 @@ models or textures.
 - `lamp.png`: terracotta oil lamp; the flame is still drawn live in code at the wick (0.974, 0.136 of the image).
 - `firecrest.png`: stylised Madeira firecrest (bis-bis) for the Bis-bis filter, facing right, feet on the bottom edge.
 - `beef.png`: grilled beef cube for the espetada in the Laurel skewer filter.
+- `valley.jpg`: stylised misty laurel-forest valley running down to the Atlantic, used as the backdrop
+  behind the person in the Laurel mist filter (chapter 3 viewpoint). Not a model of the real São Vicente valley.

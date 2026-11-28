@@ -27,10 +27,10 @@
    * the tracked face. List the ids in MTT.filterAssets (js/registry.js). */
   const assets = {};
   MTT.loadFilterAssets = function () {
-    for (const id of MTT.filterAssets || []) {
-      const im = new Image();
+    for (const file of MTT.filterAssets || []) {
+      const id = file.replace(/\.(png|jpe?g|webp)$/, ''), im = new Image();
       im.onload = () => { assets[id] = im; };
-      im.src = `assets/${id}.png`;
+      im.src = `assets/${file.includes('.') ? file : file + '.png'}`;
     }
   };
   function drawAsset(ctx, id, face, spec) {
@@ -300,30 +300,41 @@
   }
   F['valley'] = {
     id: 'valley', name: 'Laurel mist', chapter: 'ch3', needsMask: true,
-    hint: 'The forest fog rolls in behind you, like on the PR 22.',
+    hint: 'You are at the viewpoint: the misty laurel valley down to the Atlantic appears behind you.',
     draw(ctx, W, H, t, s) {
       mistLayer.width = W; mistLayer.height = H;
       const L = mistLayer.getContext('2d');
-      L.fillStyle = 'rgba(200,214,200,.35)'; L.fillRect(0, 0, W, H);       // general haze
-      laurelTree(L, W * 0.08, H * 0.95, H * 0.75, 1);
-      laurelTree(L, W * 0.95, H * 0.98, H * 0.85, -1);
-      mist(L, W, H, t);
+      const bg = assets.valley;
+      if (bg) { // Blender render of a misty laurel valley, slowly drifting (Ken Burns)
+        const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight) * 1.08;
+        const w = bg.naturalWidth * k, h = bg.naturalHeight * k;
+        const dx = (W - w) / 2 + Math.sin(t / 7000) * (w - W) * 0.45, dy = (H - h) / 2 + Math.cos(t / 9000) * (h - H) * 0.3;
+        L.drawImage(bg, dx, dy, w, h);
+        L.globalAlpha = 0.45; mist(L, W, H, t); L.globalAlpha = 1;
+      } else {
+        L.fillStyle = 'rgba(200,214,200,.35)'; L.fillRect(0, 0, W, H);       // general haze
+        laurelTree(L, W * 0.08, H * 0.95, H * 0.75, 1);
+        laurelTree(L, W * 0.95, H * 0.98, H * 0.85, -1);
+        mist(L, W, H, t);
+      }
       if (s.mask) { L.globalCompositeOperation = 'destination-out'; L.drawImage(s.mask, 0, 0, W, H); }
-      else { // no segmentation: keep the centre clear
+      else { // no segmentation yet: keep the centre clear
         L.globalCompositeOperation = 'destination-out';
         const g = L.createRadialGradient(W / 2, H * 0.45, W * 0.15, W / 2, H * 0.45, W * 0.55);
         g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)'); L.fillStyle = g; L.fillRect(0, 0, W, H);
       }
       ctx.drawImage(mistLayer, 0, 0);
       // soft cool grade
-      ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(150,190,170,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-      // a thin line of the valley down to the sea, low in the frame
+      if (!bg) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(150,190,170,.35)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      // a thin line of the valley down to the sea, low in the frame (only without the valley backdrop)
+      if (!bg) {
       ctx.save(); ctx.setLineDash([W * 0.02, W * 0.015]); ctx.lineDashOffset = -t / 40;
       ctx.strokeStyle = 'rgba(240,164,58,.9)'; ctx.lineWidth = Math.max(3, W * 0.006);
       ctx.beginPath(); ctx.moveTo(W * 0.05, H * 0.8); ctx.bezierCurveTo(W * 0.35, H * 0.78, W * 0.6, H * 0.86, W * 0.95, H * 0.84); ctx.stroke(); ctx.restore();
       ctx.fillStyle = '#fff6e0'; ctx.font = `600 ${Math.round(W * 0.026)}px Inter, sans-serif`;
       ctx.textAlign = 'left'; ctx.fillText('Chão dos Louros', W * 0.05, H * 0.785);
       ctx.textAlign = 'right'; ctx.fillText('São Vicente · Atlantic', W * 0.95, H * 0.825);
+      }
       caption(ctx, W, H, 'Where the Pilgrims Rest', 'Laurel & Lava · Chapter 3 · São Vicente valley');
     }
   };
