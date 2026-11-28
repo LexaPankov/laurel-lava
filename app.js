@@ -132,7 +132,7 @@ const EMBLEMS = {
 };
 const emblem = k => `<svg class="emblem" viewBox="0 0 64 64" fill="none" stroke="${C.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EMBLEMS[k] || EMBLEMS.viewpoint}</svg>`;
 const tierDots = tier => `<span class="tier" title="${esc(t('tierDesc.' + tier))}"><i>${[1, 2, 3, 4].map(i => `<b class="${i <= TIERS[tier].dots ? 'on' : ''}"></b>`).join('')}</i>${tierLabel(tier)}</span>`;
-const badge = trail => `<span class="badge ${trail.island === 'Porto Santo' ? 'ps' : ''}"><small>${trail.island === 'Porto Santo' ? 'PS · PR' : 'PR'}</small><b>${esc(trail.ref.replace('PR', '').trim())}</b></span>`;
+const badge = trail => `<span class="badge ${trail.island === 'Porto Santo' ? 'ps' : ''}"><small>${trail.unclassified ? 'VL' : trail.island === 'Porto Santo' ? 'PS · PR' : 'PR'}</small><b>${trail.unclassified ? '' : esc(trail.ref.replace('PR', '').trim())}</b></span>`;
 
 function bordadoSVG() {
   // Pattern inspired by Madeira embroidery: eyelets and blanket stitch
@@ -385,18 +385,16 @@ function renderMapStats() {
 
 function renderTrails() {
   const order = x => (x.icon ? 2 : x.island === 'Porto Santo' ? 1 : 0);
-  const recommended = new Set(['pr-22', 'ps-pr-1', 'ps-pr-2', 'ps-pr-3', 'pr-15']);
+  const recommended = new Set(['larano', 'pr-22', 'ps-pr-1', 'ps-pr-2', 'ps-pr-3', 'pr-15']);
   const q = query.trim().toLowerCase();
   const list = TRAILS.filter(x => {
     if (filter === 'recommended' && !recommended.has(x.id)) return false;
     if (filter === 'ps' && x.island !== 'Porto Santo') return false;
     if (filter === 'mine' && !gotCount(x)) return false;
-    if (q && !(x.ref + ' ' + x.name + ' ' + allStops(x).map(stopName).join(' ')).toLowerCase().includes(q)) return false;
+    if (q && !(x.ref + ' ' + x.name + ' ' + (x.id === 'larano' ? 'Porto da Cruz Machico ' : '') + allStops(x).map(stopName).join(' ')).toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => order(a) - order(b));
-  // Larano has no PR classification; its route and story are still being prepared.
-  const showLarano = (filter === 'all' || filter === 'recommended') && (!q || 'vereda do larano porto da cruz madeira'.includes(q));
-  const cards = list.map(trailCard).join('') + (showLarano ? `<div class="trail-card"><span class="trail-card-body"><h3>Vereda do Larano</h3><span class="meta">Madeira · ${t('trails.unclassified')}</span><p>${t('trails.laranoPending')}</p></span></div>` : '');
+  const cards = list.map(trailCard).join('');
   const f = id => `<button type="button" data-filter="${id}" aria-pressed="${filter === id}">${t('filter.' + id)}</button>`;
   $('#view-trails').innerHTML = `<div class="wrap">
     <div class="page-head"><span class="eyebrow">${t('trails.eyebrow')}</span><h1>${t('trails.title')}</h1>
@@ -423,7 +421,8 @@ function trailCard(trail) {
     <span class="trail-card-art">${sketchSVG(trail, { w: 320, h: 128, pad: 20, numbers: false, bg: trail.island === 'Porto Santo' ? C.g3 : trail.icon ? C.paper : C.g2 })}${photoOf(trail) ? photoImg(trail, photoOf(trail)) : ''}${badge(trail)}</span>
     <span class="trail-card-body">
       <h3>${esc(trail.name)}</h3>
-      <span class="meta">${esc(trail.island)} · ${fmtKm(trail.km)} · ${t('stickers', { n: stops.length })}</span>
+      <span class="meta">${esc(trail.island)} · ${fmtKm(trail.km)}${trail.unclassified ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</span>
+      ${trail.unclassified ? `<span class="meta">${t('trails.unclassified')} · ${t('larano.section')}</span><span class="meta">${t('larano.warningShort')}</span>` : ''}
       ${tierDots(bestTier(trail))}
       <span class="trail-card-foot"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${n}/${stops.length}${complete(trail) ? ' · ' + t('embroideredShort') : ''}</span>
     </span></a>`;
@@ -494,6 +493,7 @@ function renderTrail(id) {
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
+        ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
         ${trail.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(trail))}<span>${esc(t('tierDesc.' + bestTier(trail)))}</span></div>`}
         ${trail.accessNo ? `<div class="notice">${t('trail.closed')}</div>` : ''}
@@ -530,7 +530,7 @@ function renderTrail(id) {
     <section class="section"><div class="info-grid">
       <div class="info-card"><h3>${t('info.before')}</h3><ul>
         ${trail.fee ? `<li><span>${t('info.fee')}</span>${trail.tickets ? `<a href="${esc(trail.tickets)}" target="_blank" rel="noopener">${t('info.pay')}</a>` : ''}</li>` : ''}
-        <li><span>${t('info.check')}</span></li>
+        <li><span>${t(trail.unclassified ? 'larano.check' : 'info.check')}</span></li>
         ${trail.web ? `<li><a href="${esc(trail.web)}" target="_blank" rel="noopener">${t('info.sheet')}</a></li>` : ''}
         <li><a href="${mapsLink(head)}" target="_blank" rel="noopener">${t('directionsStart')}</a><small>${esc(stopName(head))}</small></li>
         ${trail.wheelchair ? `<li><span>${t('info.wheelchair')}</span></li>` : ''}

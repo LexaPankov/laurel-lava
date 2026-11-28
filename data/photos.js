@@ -1,5 +1,6 @@
 // Photos from Wikimedia Commons (free licences only). Written by tools/fetch_photos.py.
 window.PHOTOS = {
+  "larano": {"file":"img/trails/larano.jpg", "author":"Gerda Arendt", "license":"CC BY-SA 4.0", "licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0", "source":"https://commons.wikimedia.org/wiki/File:Vereda_da_Boca_do_Risco,_Madeira,_looking_west.jpg", "area":false},
   "pr-1": {"file": "img/trails/pr-1.jpg", "author": "Ximonic (Simo Räsänen)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Vereda_do_Areeiro_through_rock,_Santana_or_C%C3%A2mara_de_Lobos,_Madeira,_2023_May.jpg", "area": false},
   "pr-1-1": {"file": "img/trails/pr-1-1.jpg", "author": "Asurnipal", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Madeira-Santana-Pico_Ruivo-hiking_trail_PR_1-2_(middle_-_view_from_to_Santana)-08ASD.jpg", "area": false},
   "pr-1-2": {"file": "img/trails/pr-1-2.jpg", "author": "anagh", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Achada_do_Teixeira,_trail_to_Pico_Ruivo,_Madeira,_Portugal,_June-July_2011_-_panoramio_(1).jpg", "area": false},
