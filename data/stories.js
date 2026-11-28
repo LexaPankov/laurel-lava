@@ -128,7 +128,11 @@ window.STORIES = {
           type: 'gps', radiusM: 150,
           points: [{ lat: 32.76032, lon: -17.01742, label: { en: 'Park entrance (PR 22 start)', pt: 'Entrada do parque (início do PR 22)' }, status: 'estimate' }]
         },
-        tier: 'hidden', km: null, offTrail: false
+        tier: 'hidden', km: null, offTrail: false,
+        image: {
+          src: 'img/laurel-lamp.jpg', concept: true,
+          alt: { en: 'Concept illustration: a laurel crown and a floating oil lamp in the laurel forest', pt: 'Ilustração conceptual: uma coroa de louro e uma lamparina a flutuar na floresta de louro' }
+        }
       },
       {
         id: 'pr-22-h2', n: 2,
@@ -152,7 +156,11 @@ window.STORIES = {
           type: 'gps', radiusM: 150,
           points: [{ lat: 32.75864, lon: -17.01549, label: { en: 'Laurel loop', pt: 'Percurso dos louros' }, status: 'estimate' }]
         },
-        tier: 'hidden', km: null, offTrail: false
+        tier: 'hidden', km: null, offTrail: false,
+        image: {
+          src: 'img/firecrest.jpg', concept: true,
+          alt: { en: 'Concept illustration: a Madeira firecrest on a hiker’s head in a carved wooden frame', pt: 'Ilustração conceptual: um bis-bis na cabeça de uma caminhante, numa moldura de madeira entalhada' }
+        }
       },
       {
         id: 'pr-22-h3', n: 3,
@@ -176,7 +184,11 @@ window.STORIES = {
           type: 'gps', radiusM: 150,
           points: [{ lat: 32.75776, lon: -17.01788, label: { en: 'Provisional point on the trail (viewpoint not verified)', pt: 'Ponto provisório no percurso (miradouro não verificado)' }, status: 'estimate' }]
         },
-        tier: 'hidden', km: null, offTrail: false
+        tier: 'hidden', km: null, offTrail: false,
+        image: {
+          src: 'img/valley.jpg', concept: true,
+          alt: { en: 'Concept illustration: the misty laurel valley down to the Atlantic behind a hiker', pt: 'Ilustração conceptual: o vale de louro com neblina até ao Atlântico atrás de um caminhante' }
+        }
       },
       {
         id: 'pr-22-h4', n: 4,
@@ -207,7 +219,11 @@ window.STORIES = {
             { lat: 32.8037, lon: -17.0436, label: { en: 'Capela de São Vicente (chapel on the rock)', pt: 'Capela de São Vicente (capela sobre a rocha)' }, status: 'estimate' }
           ]
         },
-        tier: 'hidden', km: null, offTrail: true
+        tier: 'hidden', km: null, offTrail: true,
+        image: {
+          src: 'img/lava-glow.jpg', concept: true,
+          alt: { en: 'Concept illustration: glowing lava in a basalt cave behind a hiker', pt: 'Ilustração conceptual: lava incandescente numa gruta de basalto atrás de uma caminhante' }
+        }
       },
       {
         id: 'pr-22-h5', n: 5,
@@ -231,7 +247,11 @@ window.STORIES = {
           type: 'gps', radiusM: 150,
           points: [{ lat: 32.8030, lon: -17.0430, label: { en: 'São Vicente village', pt: 'Vila de São Vicente' }, status: 'estimate' }]
         },
-        tier: 'hidden', km: null, offTrail: true
+        tier: 'hidden', km: null, offTrail: true,
+        image: {
+          src: 'img/espetada.jpg', concept: true,
+          alt: { en: 'Concept illustration: a hiker biting espetada from a laurel skewer in a tasca', pt: 'Ilustração conceptual: um caminhante a morder espetada num espeto de louro numa tasca' }
+        }
       }
     ]
   },
