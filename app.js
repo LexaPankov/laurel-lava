@@ -236,6 +236,24 @@ function geoStops() {
   return { type: 'FeatureCollection', features: f };
 }
 
+const PIN = { trail: '#39ff14', place: '#1e78ff' };
+// Draws a teardrop pin (point down) on a canvas: 28x38 CSS px, drawn at 2x
+function pinImage(fill, dot) {
+  const W = 56, H = 76, r = 24, cx = W / 2, cy = r + 4;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const a = Math.acos(r / (H - 3 - cy));   // angle of the tangent points on the head circle, measured from straight down
+  g.beginPath();
+  g.moveTo(cx, H - 3);
+  g.arc(cx, cy, r, Math.PI / 2 + a, Math.PI / 2 - a + 2 * Math.PI, false);
+  g.closePath();
+  g.fillStyle = fill; g.fill();
+  g.lineWidth = 4; g.strokeStyle = C.ink; g.lineJoin = 'round'; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 8, 0, 2 * Math.PI); g.fillStyle = dot; g.fill();
+  g.lineWidth = 2.5; g.strokeStyle = C.ink; g.stroke();
+  return g.getImageData(0, 0, W, H);
+}
+
 async function initMap() {
   if (map) return;
   const fail = () => { $('#map-fallback').hidden = false; };
@@ -276,11 +294,16 @@ async function initMap() {
       'circle-color': C.ink, 'circle-opacity': 0.08, 'circle-stroke-color': C.ink, 'circle-stroke-opacity': 0.25, 'circle-stroke-width': 1,
       // radius of RADIUS metres at Madeira's latitude
       'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 10, RADIUS * 1024 / 65826, 20, RADIUS * 1048576 / 65826] } });
-    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', minzoom: 9.5, paint: {
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 9.5, 2.5, 12, 5, 15, 8],
-      'circle-color': ['case', ['get', 'got'], C.ink, C.cream],
-      'circle-stroke-color': ['case', ['get', 'got'], C.cream, C.ink],
-      'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9.5, 1.2, 13, 2.2] } });
+    // Inverted teardrop pins: fluorescent green = trail stickers, blue = village/place stickers.
+    // The centre dot is cream until the sticker is collected, then dark.
+    for (const [kind, fill] of [['trail', PIN.trail], ['place', PIN.place]]) {
+      for (const done of [false, true]) map.addImage(`pin-${kind}-${done ? 'got' : 'new'}`, pinImage(fill, done ? C.ink : C.cream), { pixelRatio: 2 });
+    }
+    map.addLayer({ id: 'stops', type: 'symbol', source: 'stops', minzoom: 9.5, layout: {
+      'icon-image': ['concat', 'pin-', ['case', ['get', 'place'], 'place', 'trail'], '-', ['case', ['get', 'got'], 'got', 'new']],
+      'icon-anchor': 'bottom',
+      'icon-size': ['interpolate', ['linear'], ['zoom'], 9.5, 0.5, 12, 0.75, 15, 1],
+      'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     map.addLayer({ id: 'trail-labels', type: 'symbol', source: 'trails', minzoom: 11, layout: {
       'symbol-placement': 'line', 'text-field': ['get', 'ref'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'symbol-spacing': 320 },
       paint: { 'text-color': C.ink, 'text-halo-color': C.cream, 'text-halo-width': 2.2 } });
@@ -523,9 +546,9 @@ function renderTrail(id) {
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
-        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div>${trail.id === 'larano' ? '' : `<div><span>${t('quick.duration')}</span><strong>${trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div>`}</div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
+        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>${trail.id === 'larano' ? '—' : trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${trail.id === 'larano' ? '—' : t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
-        ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
+        ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warningShort')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
         ${trail.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(trail))}<span>${esc(t('tierDesc.' + bestTier(trail)))}</span></div>`}
         ${trail.accessNo ? `<div class="notice">${t('trail.closed')}</div>` : ''}
@@ -563,6 +586,7 @@ function renderTrail(id) {
 
     <section class="section"><div class="info-grid">
       <div class="info-card"><h3>${t('info.before')}</h3><ul>
+        ${trail.unclassified ? `<li><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></li><li><span>${t('larano.routeInfo')}</span></li>` : ''}
         ${trail.fee ? `<li><span>${t('info.fee')}</span>${trail.tickets ? `<a href="${esc(trail.tickets)}" target="_blank" rel="noopener">${t('info.pay')}</a>` : ''}</li>` : ''}
         <li><span>${t(trail.unclassified ? 'larano.check' : 'info.check')}</span></li>
         ${trail.web ? `<li><a href="${esc(trail.web)}" target="_blank" rel="noopener">${t('info.sheet')}</a></li>` : ''}
