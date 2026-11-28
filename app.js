@@ -772,8 +772,8 @@ function startFilterCamera(F) {
   if (!v || !shot) return;
   shot.width = FX_W; shot.height = FX_H; shot.hidden = false;
   const frame = document.createElement('canvas'); frame.width = FX_W; frame.height = FX_H;
-  fx = { F, v, shot, ctx: shot.getContext('2d'), frame, fctx: frame.getContext('2d'), raf: 0, msg: '', trackMs: 0, tick: 0, last: { face: null, mask: null },
-    st: { anchor: { x: 0.5, y: 0.3 }, scale: 1, option: F.options ? F.options[0] : null, particles: null, face: null, mask: null }, drag: false, tracker: F.tracked ? 'loading' : 'off' };
+  fx = { F, v, shot, ctx: shot.getContext('2d'), frame, fctx: frame.getContext('2d'), raf: 0, msg: '', trackMs: 0, tick: 0, last: { face: null, faces: [], mask: null },
+    st: { anchor: { x: 0.5, y: 0.3 }, lamp: { x: 0.16, y: 0.8 }, scale: 1, option: F.options ? F.options[0] : null, particles: null, face: null, faces: [], mask: null }, drag: false, tracker: F.tracked ? 'loading' : 'off' };
   shot.style.touchAction = F.draggable ? 'none' : '';
   shot.addEventListener('pointerdown', fxPointer); shot.addEventListener('pointermove', fxPointer);
   shot.addEventListener('pointerup', fxPointerEnd); shot.addEventListener('pointercancel', fxPointerEnd);
@@ -822,19 +822,23 @@ function fxTrack() {
   if (fx.tracker !== 'on' || !T?.ready) return;
   const { st } = fx;
   fx.tick++;
-  if (fx.trackMs > 45 && fx.tick % 2) { st.face = fx.last.face; st.mask = fx.last.mask; return; }   // slow phone: track every other frame
+  if (fx.trackMs > 45 && fx.tick % 2) { st.face = fx.last.face; st.faces = fx.last.faces || []; st.mask = fx.last.mask; return; }   // slow phone: track every other frame
   const t0 = performance.now();
   fx.last = T.process(fx.frame, !!fx.F.needsMask);
   fx.trackMs = fx.trackMs * 0.8 + (performance.now() - t0) * 0.2;
-  st.face = fx.last.face; st.mask = fx.last.mask;
+  st.face = fx.last.face; st.faces = fx.last.faces || []; st.mask = fx.last.mask;
   fxStatus(st.face ? 'cam.ready' : 'fx.showFace');
 }
 function fxPointer(e) {
-  if (!fx || !fx.F.draggable || fx.st.face) return;       // dragging only places the item when no face is tracked
-  if (e.type === 'pointerdown') { fx.drag = true; fx.shot.setPointerCapture(e.pointerId); }
-  if (!fx.drag) return;
-  const r = fx.shot.getBoundingClientRect();
-  fx.st.anchor = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  if (!fx || !fx.F.draggable) return;
+  const r = fx.shot.getBoundingClientRect(), p = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }, st = fx.st;
+  if (e.type === 'pointerdown') {
+    // the oil lamp can always be dragged; the crown only when no face is tracked
+    const dl = st.lamp ? Math.hypot(p.x - st.lamp.x, p.y - st.lamp.y) : Infinity, dc = Math.hypot(p.x - st.anchor.x, p.y - st.anchor.y);
+    fx.drag = fx.F.lamp && (st.face || dl < dc) ? 'lamp' : st.face ? null : 'anchor';
+    if (fx.drag) fx.shot.setPointerCapture(e.pointerId);
+  }
+  if (fx.drag === 'lamp') st.lamp = p; else if (fx.drag === 'anchor') st.anchor = p;
 }
 function fxPointerEnd() { if (fx) fx.drag = false; }
 function stopFilterCamera() {
