@@ -26,7 +26,7 @@
    * transparent background) replaces the procedural headpiece and is placed on
    * the tracked face. Files live in camera/assets/ (Blender renders). */
   const assets = {};
-  MTT.filterAssets = MTT.filterAssets || ['laurel-lamp', 'lamp', 'firecrest', 'beef', 'valley.jpg'];
+  MTT.filterAssets = MTT.filterAssets || ['laurel-lamp', 'lamp', 'firecrest', 'beef', 'valley.jpg', 'witches-forest.jpg', 'vine-crown', 'wine-glass', 'gold-cloth.jpg'];
   MTT.loadFilterAssets = function () {
     for (const file of MTT.filterAssets || []) {
       const id = file.replace(/\.(png|jpe?g|webp)$/, ''), im = new Image();
@@ -555,12 +555,29 @@
   }
   F['witches'] = {
     id: 'witches', tracked: true, name: 'Witches’ crossroads', chapter: 'pr-15-h1', needsMask: true,
-    hint: 'Look behind you: a witch has joined your walk and a werewolf’s shadow follows on the path.',
+    hint: 'Look behind you: a witch has joined your walk, and something with red eyes is watching from the trees.',
     draw(ctx, W, H, t, s) {
       // midnight grade over the whole frame (a visual effect: the walk itself is in daylight)
-      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(70,50,130,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(90,70,150,.5)'; ctx.fillRect(0, 0, W, H); ctx.restore(); // moonlit grade on the person too
       witchLayer.width = W; witchLayer.height = H;
       const L = witchLayer.getContext('2d');
+      const f = s.face, bg = assets['witches-forest'];
+      if (bg) { // Blender render: foggy crossroads under the moon, a witch between the trees, werewolf eyes in the dark
+        const k = Math.max(W / bg.naturalWidth, H / bg.naturalHeight) * 1.06;
+        const w = bg.naturalWidth * k, h = bg.naturalHeight * k;
+        const dx = (W - w) / 2 + Math.sin(t / 8000) * (w - W) * 0.45, dy = (H - h) / 2 + Math.cos(t / 11000) * (h - H) * 0.35;
+        L.drawImage(bg, dx, dy, w, h);
+        const at = (u, v) => [dx + u * w, dy + v * h];
+        // the witch's eyes flicker, the werewolf's eyes blink now and then
+        L.save(); L.globalCompositeOperation = 'lighter';
+        const glowEye = (u, v, col, a, r) => { const [x, y] = at(u, v); const g = L.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); L.fillStyle = g; L.fillRect(x - r, y - r, 2 * r, 2 * r); };
+        const wa = 0.55 + 0.3 * Math.sin(t / 140) * Math.sin(t / 370);
+        glowEye(0.7065, 0.5294, '255,210,80', wa, W * 0.02);
+        const blink = (t % 4200) < 160 ? 0 : 0.75 + 0.25 * Math.sin(t / 500);
+        glowEye(0.2803, 0.572, '255,40,30', blink, W * 0.014); glowEye(0.2889, 0.572, '255,40,30', blink, W * 0.014);
+        L.restore();
+        L.save(); L.globalAlpha = 0.5; violetMist(L, W, H, t); L.restore();
+      } else {
       // sky: moon and a darker violet top
       const sky = L.createLinearGradient(0, 0, 0, H * 0.6);
       sky.addColorStop(0, 'rgba(20,6,40,.75)'); sky.addColorStop(1, 'rgba(20,6,40,0)');
@@ -582,7 +599,7 @@
       bareTree(L, W * 0.1, H * 1.02, H * 0.95, 1, t);
       bareTree(L, W * 0.92, H * 1.02, H * 0.85, -1, t);
       // the witch peeks out from behind the right-hand tree, beside the visitor's head
-      const f = s.face, wx = f ? Math.min(W * 0.86, f.cx + f.w * 1.25) : W * 0.8, wy = f ? Math.max(H * 0.3, f.cy + f.h * 0.15) : H * 0.42;
+      const wx = f ? Math.min(W * 0.86, f.cx + f.w * 1.25) : W * 0.8, wy = f ? Math.max(H * 0.3, f.cy + f.h * 0.15) : H * 0.42;
       witch(L, wx, wy, f ? f.w * 0.7 : W * 0.15, t);
       // path and werewolf shadow along it
       const pg = L.createLinearGradient(0, H * 0.82, 0, H);
@@ -591,6 +608,7 @@
       const wolfX = W * (0.13 + 0.03 * Math.sin(t / 4000));
       violetMist(L, W, H, t);
       werewolfShadow(L, wolfX, H * 0.7, W * 0.1, t);
+      }
       // keep the visitor in front: cut the person out of the background layer
       if (s.mask) { L.globalCompositeOperation = 'destination-out'; L.drawImage(s.mask, 0, 0, W, H); }
       else if (f) { // no segmentation yet: clear an oval around the face
@@ -601,12 +619,14 @@
       ctx.drawImage(witchLayer, 0, 0);
       // a little mist in front of everything, and violet sparks
       ctx.save(); ctx.globalAlpha = 0.35; violetMist(ctx, W, H * 1.25, t * 1.3); ctx.restore();
+      if (!bg) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 18; i++) {
         const px = ((i * 0.137 + t / 9000) % 1) * W, py = H * (0.95 - ((i * 0.071 + t / 6000) % 0.7)), a = 0.4 + 0.4 * Math.sin(t / 200 + i);
         ctx.fillStyle = `rgba(200,140,255,${a})`; ctx.beginPath(); ctx.arc(px, py, W * 0.004, 0, TAU); ctx.fill();
       }
       ctx.restore();
+      }
       vignette(ctx, W, H, 'rgba(15,0,30,.75)', 0.5);
       caption(ctx, W, H, 'The Witches’ Crossroads', 'Between Witches and Toasts · Chapter 1 · Ribeira da Janela');
     }
@@ -673,18 +693,22 @@
     // a gold cloth over one shoulder, from below the chin to the bottom of the frame
     const sw = f.w * 1.6, top = f.chin.y + f.h * 0.35, cx = f.chin.x;
     if (top > H) return;
-    const g = ctx.createLinearGradient(cx - sw, 0, cx + sw, 0);
+    const cloth = assets['gold-cloth'];
+    const g = cloth ? ctx.createPattern(cloth, 'repeat') : ctx.createLinearGradient(cx - sw, 0, cx + sw, 0);
+    if (cloth) { const k = f.w * 1.4 / cloth.naturalWidth; g.setTransform(new DOMMatrix().translate(cx, top).rotate(-8).scale(k)); }
+    else {
     g.addColorStop(0, 'rgba(150,100,20,.9)'); g.addColorStop(0.3, 'rgba(240,195,80,.92)'); g.addColorStop(0.5, 'rgba(255,230,140,.95)');
     g.addColorStop(0.7, 'rgba(220,170,60,.92)'); g.addColorStop(1, 'rgba(130,85,15,.9)');
+    }
     ctx.save(); ctx.fillStyle = g;
     ctx.beginPath(); ctx.moveTo(cx - sw, H);
     ctx.quadraticCurveTo(cx - sw * 0.9, top + f.h * 0.15, cx - sw * 0.35, top);
     ctx.quadraticCurveTo(cx, top + f.h * 0.5, cx + sw * 0.55, top - f.h * 0.05); // diagonal over the chest
     ctx.quadraticCurveTo(cx + sw * 0.95, top + f.h * 0.2, cx + sw * 0.9, H);
     ctx.closePath(); ctx.fill();
-    // folds
-    ctx.strokeStyle = 'rgba(120,70,10,.45)'; ctx.lineWidth = Math.max(2, f.w * 0.03);
-    for (let i = 0; i < 5; i++) {
+    // folds (the Blender cloth texture already has them)
+    if (!cloth) ctx.strokeStyle = 'rgba(120,70,10,.45)'; ctx.lineWidth = Math.max(2, f.w * 0.03);
+    for (let i = 0; i < (cloth ? 0 : 5); i++) {
       const x0 = cx - sw * 0.6 + i * sw * 0.3, wv = Math.sin(t / 900 + i) * f.w * 0.03;
       ctx.beginPath(); ctx.moveTo(x0, top + f.h * (0.25 + i * 0.05)); ctx.quadraticCurveTo(x0 + wv + sw * 0.1, (top + H) / 2, x0 + sw * 0.05, H); ctx.stroke();
     }
@@ -693,7 +717,7 @@
     const bg = ctx.createRadialGradient(bx, by, 0, bx, by, f.w * 0.09);
     bg.addColorStop(0, '#fff4c0'); bg.addColorStop(0.6, '#d9a336'); bg.addColorStop(1, '#7a4f10');
     ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, by, f.w * 0.09, 0, TAU); ctx.fill();
-    grapes(ctx, bx, by - f.w * 0.02, f.w * 0.12, t, 3);
+    if (!cloth) grapes(ctx, bx, by - f.w * 0.02, f.w * 0.12, t, 3);
     ctx.restore();
   }
   function wineGlass(ctx, x, y, size, t, tilt) {
@@ -724,7 +748,7 @@
       vignette(ctx, W, H, 'rgba(45,10,25,.65)');
       const faces = s.faces && s.faces.length ? s.faces : [];
       for (const f of faces) goldenDrape(ctx, f, W, H, t);
-      if (faces.length) for (const f of faces) vineCrown(ctx, f, s.scale, t);
+      if (faces.length) for (const f of faces) { if (!drawAsset(ctx, 'vine-crown', f, { width: 1.72 * s.scale, anchorY: 0.62, dy: -0.01 })) vineCrown(ctx, f, s.scale, t); }
       else { const h = headAnchor(s, W, H, null); vineCrown(ctx, { cx: h.x, cy: h.y, w: h.rx / 0.62, angle: 0 }, 1, t); }
       // the glass lives in s.lamp (the draggable object slot shared with the Laurel lamp)
       const gp = s.lamp || (s.lamp = { x: 0.78, y: 0.78 }), gx = gp.x * W, gy = gp.y * H, gs = W * 0.11;
@@ -737,7 +761,12 @@
       }
       g.near = near;
       const since = t - g.at, toasting = since < 2200;
-      wineGlass(ctx, gx, gy, gs, t, toasting ? -0.5 * Math.sin(Math.min(1, since / 400) * Math.PI / 2) : Math.sin(t / 900) * 0.05);
+      const tilt = toasting ? -0.5 * Math.sin(Math.min(1, since / 400) * Math.PI / 2) : Math.sin(t / 900) * 0.05;
+      if (assets['wine-glass']) { // Blender render; the bottom of the bowl sits at 51 % of the image height
+        const im = assets['wine-glass'], h = gs * 1.6, w = h * im.naturalWidth / im.naturalHeight;
+        ctx.save(); ctx.translate(gx, gy); ctx.rotate(tilt); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = gs * 0.15;
+        ctx.drawImage(im, -w / 2, -h * 0.51, w, h); ctx.restore();
+      } else wineGlass(ctx, gx, gy, gs, t, tilt);
       // golden sparks and flying grapes after the toast
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       g.sparks = g.sparks.filter((p) => p.life > 0);

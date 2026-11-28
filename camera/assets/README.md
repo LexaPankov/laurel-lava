@@ -24,3 +24,7 @@ models or textures.
 - `beef.png`: grilled beef cube for the espetada in the Laurel skewer filter.
 - `valley.jpg`: stylised misty laurel-forest valley running down to the Atlantic, used as the backdrop
   behind the person in the Laurel mist filter (chapter 3 viewpoint). Not a model of the real São Vicente valley.
+- `witches-forest.jpg`: foggy crossroads under a full moon with bare trees, a signpost, a witch standing between the trees and a werewolf's red eyes in the dark; backdrop for the Witches' crossroads filter (PR 15, chapter 1). The glowing eyes are animated in code at their positions in this image.
+- `vine-crown.png`: crown of grape-vine leaves with bunches of grapes for the Toast of Bacchus filter (PR 15, chapter 2); the centre of the ring sits at 62 % of the image height.
+- `wine-glass.png`: glass of red wine (glass and wine rendered in two passes and composited); the bottom of the bowl sits at 51 % of the image height.
+- `gold-cloth.jpg`: gold satin texture used as a pattern for the Bacchus drape.
