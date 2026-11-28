@@ -172,7 +172,7 @@
           g.addColorStop(0, 'rgba(255,190,90,.7)'); g.addColorStop(1, 'rgba(255,150,50,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.cx, f.cy + f.h * 0.5, f.h * 0.8, 0, TAU); ctx.fill(); ctx.restore();
         }
-        if (!drawAsset(ctx, 'laurel-lamp', f, { width: 1.5 * s.scale, anchorY: 0.75, dy: 0 })) {
+        if (!drawAsset(ctx, 'laurel-lamp', f, { width: 1.45 * s.scale, anchorY: 0.62, dy: 0.03 })) {
           const h = headAnchor(s, W, H, f);
           wreath(ctx, h.x, h.y, h.rx, h.angle, t);
         }
