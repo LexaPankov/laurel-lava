@@ -72,11 +72,14 @@ const EN = o => (o && typeof o === 'object' ? (o[LANG] || o.en) : o) || '';   //
 
 // Display name of a stop. Stops without a real name (auto = [key, arg]) follow the language.
 const stopName = s => (s.name || t('auto.' + s.auto?.[0], { arg: s.auto?.[1] }));
-const allStops = trail => trail.id === 'pr-15' ? (trail.story || []) : trail.stops.concat(trail.story || []);
+const storyLayout = trail => ['pr-15', 'pr-22'].includes(trail.id);
+const allStops = trail => storyLayout(trail) ? (trail.story || []) : trail.stops.concat(trail.story || []);
 const bestTier = trail => allStops(trail).reduce((a, s) => (TIERS[s.tier].dots > TIERS[a].dots ? s.tier : a), allStops(trail)[0].tier);
 const STOPS = new Map();
 TRAILS.forEach(trail => allStops(trail).forEach(s => STOPS.set(s.id, { s, trail })));
-const TOTAL = STOPS.size;
+// Keep previously collected PR 22 stop stickers and their points accessible in the album.
+TRAILS.filter(trail => trail.id === 'pr-22').forEach(trail => trail.stops.forEach(s => STOPS.set(s.id, { s, trail })));
+const TOTAL = [...STOPS.keys()].filter(id => id !== 'pr-22-01').length;
 const trailById = id => TRAILS.find(x => x.id === id);
 
 /* ---------- Album (saved on this device) ---------- */
@@ -162,7 +165,7 @@ function sketchSVG(trail, { w = 400, h = 300, pad = 34, numbers = true, bg = C.g
     const r = i * Math.max(w, h) / 11;
     contours += `<path d="M${cx - r} ${cy}C${cx - r} ${cy - r * .8} ${cx + r * .7} ${cy - r * .9} ${cx + r} ${cy - r * .1}S${cx + r * .2} ${cy + r * .9} ${cx - r * .3} ${cy + r * .7}S${cx - r} ${cy + r * .3} ${cx - r} ${cy}Z" fill="none" stroke="${C.ink}" stroke-opacity=".09" stroke-width="1.2"/>`;
   }
-  const stops = allStops(trail).filter(s => s.unlock !== 'qr' || trail.id === 'pr-15');
+  const stops = allStops(trail).filter(s => !s.info?.offTrail && (s.unlock !== 'qr' || storyLayout(trail)));
   const marks = stops.map(s => {
     const [x, y] = X([s.lon, s.lat]);
     const on = got(s.id);
@@ -223,7 +226,7 @@ function geoTrails() {
 function geoStops() {
   const f = [];
   TRAILS.forEach(trail => allStops(trail).forEach(s => {
-    if (s.unlock === 'qr' && trail.id !== 'pr-15') return;
+    if (s.unlock === 'qr' && !storyLayout(trail)) return;
     f.push({ type: 'Feature', properties: { id: s.id, name: stopName(s) + (s.unlock === 'qr' ? ' (' + t('sv.estimate') + ')' : ''), got: got(s.id), trail: trail.id }, geometry: { type: 'Point', coordinates: [s.lon, s.lat] } });
   }));
   return { type: 'FeatureCollection', features: f };
@@ -470,12 +473,13 @@ function storyHTML(trail) {
       <h2>${esc(EN(st.title))}</h2>${p(st.summary)}${p(st.intro)}${p(st.connection)}${p(st.evidence, 'class="muted" style="font-size:13px"')}</div>
     <div class="story-grid">
       ${st.facts?.length ? card(t('sv.facts'), list(trail.id === 'pr-15' ? [...st.facts, { value: { en: 'Accessibility', pt: 'Acessibilidade' }, label: { en: 'Not wheelchair accessible; the trail descends about 400 m.', pt: 'N\u00e3o acess\u00edvel a cadeiras de rodas; o percurso desce cerca de 400 m.' } }] : st.facts, f => `<li><b>${esc(EN(f.value))}</b><span>${esc(EN(f.label))}</span></li>`)) : ''}
-      ${trail.id !== 'pr-15' && st.whyAlternative ? card(t('sv.why'), p(st.whyAlternative)) : ''}
+      ${!storyLayout(trail) && st.whyAlternative ? card(t('sv.why'), p(st.whyAlternative)) : ''}
       ${st.safety?.length ? card(t('sv.safety'), list(st.safety, x => `<li><span>${esc(EN(x))}</span></li>`)) : ''}
-      ${trail.id !== 'pr-15' && st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
+      ${!storyLayout(trail) && st.sources?.length ? card(t('sv.sources'), list(st.sources, x => `<li><span>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(EN(x.label))}</a>` : esc(EN(x.label))}</span></li>`)) : ''}
     </div>
     ${trail.id !== 'pr-15' ? p(st.pointsNote, 'class="muted" style="font-size:13px"') : ''}
-    ${trail.id !== 'pr-15' ? `<h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2><div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div><div class="story-grid">${ch.map(chapter).join('')}</div>` : ''}
+    ${trail.id === 'pr-22' ? p(st.durationText) : ''}
+    ${!storyLayout(trail) ? `<h2 style="margin:26px 0 14px">${t('sv.chapters')}</h2><div class="story-cromos story-stickers">${ch.map(s => cromoHTML(s, trail)).join('')}</div><div class="story-grid">${ch.map(chapter).join('')}</div>` : ''}
   </section>`;
 }
 
@@ -508,33 +512,33 @@ function renderTrail(id) {
   const stops = allStops(trail), n = gotCount(trail), done = complete(trail);
   const head = trail.stops[0], last = trail.stops[trail.stops.length - 1];
   const fromTo = trail.stops.length > 1 ? t('trail.fromTo', { a: esc(stopName(head)), b: esc(stopName(last)) }) : t('trail.loop', { a: esc(stopName(head)) });
-  const regular = trail.id === 'pr-15' ? [] : trail.stops, story = trail.story || [];
+  const regular = storyLayout(trail) ? [] : trail.stops, story = trail.story || [];
   el.innerHTML = `
   <div class="album-hero"><div class="wrap">
     <div class="crumbs"><a href="#/trails">${t('trail.crumbs')}</a> / ${esc(trail.island)} / ${esc(trail.ref)}</div>
     <div class="album-hero-grid">
       <div class="album-cover">
         <div class="album-cover-head">${badge(trail)}<div><span class="eyebrow">${t(trail.island === 'Porto Santo' ? 'trail.eyebrowPS' : 'trail.eyebrow')}</span><h1>${esc(trail.name)}</h1></div></div>
-        ${trail.id === 'pr-15' ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>1 h 30 min</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t('quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
+        ${storyLayout(trail) ? `<div class="trail-quick-facts"><div><span>${t('quick.distance')}</span><strong>${fmtKm(trail.km)}</strong></div><div><span>${t('quick.duration')}</span><strong>${trail.id === 'pr-22' ? '45 min' : '1 h 30 min'}</strong></div><div><span>${t('quick.difficulty')}</span><strong>${t(trail.id === 'pr-22' ? 'quick.easy' : 'quick.moderate')}</strong></div></div><a class="quick-source" href="${esc(trail.web)}" target="_blank" rel="noopener">${t('quick.source')}</a>` : ''}
         <p class="meta">${fromTo} · ${fmtKm(trail.km)}${trail.kmSource === 'computed' ? t('trail.approx') : ''} · ${t('stickers', { n: stops.length })}</p>
         ${trail.unclassified ? `<p class="meta">${t('trails.unclassified')} · ${t('larano.section')}</p><div class="notice"><span>${t('larano.warning')} <a href="https://cm-machico.pt/municipal/machico-informa/noticias/detalhe/11889-vereda-do-larano-atualmente-condicionada-devido-a-ocorrencia-de-varias-derrocadas-ao-longo-do-percurso" target="_blank" rel="noopener">${t('larano.warningLink')}</a></span></div><p>${t('larano.routeInfo')}</p>` : ''}
         <div class="progress-row"><span class="bar"><span style="width:${(n / stops.length) * 100}%"></span></span>${t('trail.progress', { n, m: stops.length })}</div>
         ${trail.icon ? restNotice() : `<div class="notice">${tierDots(bestTier(trail))}<span>${esc(t('tierDesc.' + bestTier(trail)))}</span></div>`}
         ${trail.accessNo ? `<div class="notice">${t('trail.closed')}</div>` : ''}
         <div class="album-actions">
-          ${trail.id === 'pr-15' ? `<a class="btn" href="${mapsLink(head)}" target="_blank" rel="noopener">${t('directionsStart')}</a>` : ''}
-          <button class="btn ${trail.id === 'pr-15' ? 'btn-ghost' : ''}" type="button" data-action="collect">${t('collect')}</button>
+          ${storyLayout(trail) ? `<a class="btn" href="${mapsLink(head)}" target="_blank" rel="noopener">${t('directionsStart')}</a>` : ''}
+          <button class="btn ${storyLayout(trail) ? 'btn-ghost' : ''}" type="button" data-action="collect">${t('collect')}</button>
           <a class="btn btn-ghost" href="#/map/${trail.id}">${t('onMap')}</a>
         </div>
       </div>
-      ${trail.id === 'pr-15' ? `<div class="sketch route-sketch">${sketchSVG(trail, { w: 520, h: 360 })}<div id="trail-detail-map" class="trail-detail-map" aria-label="${esc(t('map.section'))}"></div><a class="sketch-caption" href="#/map/${trail.id}">${t('onMap')}</a></div>` : photoOf(trail)
+      ${storyLayout(trail) ? `<div class="sketch route-sketch">${sketchSVG(trail, { w: 520, h: 360 })}<div id="trail-detail-map" class="trail-detail-map" aria-label="${esc(t('map.section'))}"></div><a class="sketch-caption" href="#/map/${trail.id}">${t('onMap')}</a></div>` : photoOf(trail)
         ? `<div class="sketch has-photo">${sketchSVG(trail, { w: 520, h: 360 })}${photoImg(trail, photoOf(trail))}<span class="sketch-mini" aria-hidden="true">${sketchSVG(trail, { w: 150, h: 104, pad: 12, numbers: false })}</span>${photoCredit(photoOf(trail))}</div>`
         : `<div class="sketch">${sketchSVG(trail, { w: 520, h: 360 })}<span class="sketch-caption">${t('trail.sketch')}</span></div>`}
     </div>
   </div></div>
 
   <div class="wrap">
-    ${trail.id === 'pr-15' ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
+    ${storyLayout(trail) ? `<section class="section pr15-sticker-section"><div class="section-title"><h2>${t('sv.chapters')}</h2></div><div class="story-cromos pr15-stickers">${story.map(s => cromoHTML(s, trail)).join('')}</div></section>` : ''}
     ${regular.length ? `<section class="section">
       <div class="section-title"><div><span class="eyebrow">${t('trail.stickersEyebrow')}</span><h2>${t('trail.stickersTitle', { n: regular.length })}</h2></div>
         <p class="muted" style="margin:0;max-width:44ch">${t('trail.rule', { r: RADIUS })}</p></div>
@@ -547,7 +551,7 @@ function renderTrail(id) {
         <p class="muted" style="font-size:13px">${t('story.note')}</p></div>
       <div class="story-cromos">${story.map(s => cromoHTML(s, trail)).join('')}</div></div></section>` : ''}
 
-    ${trail.id !== 'pr-15' ? `<section class="section"><div class="reward">
+    ${!storyLayout(trail) ? `<section class="section"><div class="reward">
       <div class="reward-card ${done ? 'unlocked' : 'locked'}">${bordadoSVG()}</div>
       <div><span class="eyebrow">${t('reward.eyebrow')}</span><h3>${t(done ? 'reward.done' : 'reward.todo')}</h3>
         <p>${done ? t('reward.doneText', { date: esc(fmtDate(album.bonus[trail.id] || Date.now())), b: BONUS }) : t('reward.todoText', { n: stops.length, b: BONUS })}</p></div>
@@ -571,13 +575,13 @@ function renderTrail(id) {
       </ul></div>
     </div></section>
   </div>`;
-  if (trail.id === 'pr-15') initTrailDetailMap(trail);
+  if (storyLayout(trail)) initTrailDetailMap(trail);
 }
 
 function renderAlbum() {
   const ids = Object.keys(album.stops).filter(id => STOPS.has(id));
   const secret = ids.filter(id => STOPS.get(id).s.tier === 'secret').length;
-  const groups = TRAILS.filter(x => gotCount(x));
+  const groups = TRAILS.filter(x => gotCount(x) || (x.id === 'pr-22' && x.stops.some(s => got(s.id))));
   const recs = TRAILS.filter(x => !x.icon && x.island === 'Madeira').slice(0, 3);
   const goal = 500, pts = points();
   $('#view-album').innerHTML = `<div class="wrap">
@@ -595,7 +599,7 @@ function renderAlbum() {
       <div class="bar"><span style="width:${Math.min(100, (pts / goal) * 100)}%"></span></div>
       <small>${t('goal.small', { score: `<b>${pts} / ${goal}</b>` })}</small></div>
     ${groups.length ? groups.map(trail => `<div class="me-group"><h3>${badge(trail)} ${esc(trail.name)} <a href="#/trail/${trail.id}">${t('album.see', { n: gotCount(trail), m: allStops(trail).length })}</a></h3>
-      <div class="cromo-grid">${allStops(trail).filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
+      <div class="cromo-grid">${[...allStops(trail), ...(trail.id === 'pr-22' ? trail.stops : [])].filter(s => got(s.id)).map(s => cromoHTML(s, trail)).join('')}</div></div>`).join('')
       : `<div class="empty-state"><h2 style="font-size:26px;margin-bottom:8px">${t('album.empty')}</h2>
         <p>${t('album.start', { links: recs.map(x => `<a href="#/trail/${x.id}">${esc(x.ref)} ${esc(x.name)}</a>`).join(' · ') })}</p>
         <p class="muted">${t('album.try')}</p></div>`}
