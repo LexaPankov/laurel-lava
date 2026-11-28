@@ -109,7 +109,7 @@ function points() {
   let p = 0;
   for (const id of Object.keys(album.stops)) { const e = STOPS.get(id); if (e) p += TIERS[e.s.tier].pts; }
   // + Social Corner and community points (community.js): quiet-time visits, posts, care reports, minus spent and given
-  return p + Object.keys(album.bonus).length * BONUS + (typeof communityBalance === 'function' ? communityBalance() : 0);
+  return p + Object.keys(album.bonus).length * BONUS + (album.carry || 0) + (typeof communityBalance === 'function' ? communityBalance() : 0);
 }
 function refreshPoints() { $('#points').textContent = points(); }
 
@@ -1012,7 +1012,14 @@ document.addEventListener('click', e => {
   if (d.close !== undefined) { const dlg = el.closest('dialog'); if (dlg) dlg.close(); if (el.tagName === 'BUTTON') return; }
   if (d.action === 'collect') startCollect();
   else if (d.action === 'reset') {
-    if (confirm(t('reset.confirm'))) { album = { v: 2, stops: {}, bonus: {} }; persist(); refreshPoints(); refreshMapData(); renderAlbum(); }
+    if (confirm(t('reset.confirm'))) {
+      const previous = album;
+      const carry = points() - (typeof communityBalance === 'function' ? communityBalance() : 0)
+        + (typeof quietCount === 'function' ? quietCount() * rule('quiet-time').pts : 0);
+      album = { v: 2, stops: {}, bonus: {}, carry };
+      if (!persist()) { album = previous; return; }
+      refreshPoints(); refreshMapData(); renderAlbum();
+    }
   }
   else if (d.lang) { if (setLang(d.lang)) relocalize(); }
   else if (d.cromo) openCromo(d.cromo);

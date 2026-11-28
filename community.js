@@ -90,9 +90,10 @@ function commentsBlock(p) {
 }
 function sendComment(id) {
   const inp = document.querySelector(`[data-cmt="${id}"]`), text = inp?.value.trim(); if (!text) return;
+  const ledgerLength = CM.ledger.length;
   (CM.comments[id] = CM.comments[id] || []).push({ t: Date.now(), text });
   const n = text.length >= CMD.commentMin ? earn('comment', id + ':' + Date.now()) : 0;
-  if (!cmSave()) { CM.comments[id].pop(); return; }
+  if (!cmSave()) { CM.comments[id].pop(); CM.ledger.length = ledgerLength; return; }
   refreshPoints(); toast(n ? t('cmt.sent', { n }) : t('cmt.sentNone')); renderSocial();
   document.querySelector(`[data-cmt="${id}"]`)?.focus();
 }
@@ -243,6 +244,7 @@ function publish() {
   const post = { id: 'p' + Date.now().toString(36), t: Date.now(), kind: draft.kind, stop: draft.stop, photo: draft.photo, text: draft.text.trim() };
   if (draft.kind === 'tip') post.place = draft.place;
   let n = 0;
+  const ledgerLength = CM.ledger.length;
   if (draft.kind === 'care') n += earn('care', post.id);
   else if (draft.kind === 'tip') { if (post.text.length >= CMD.tipMin) n += earn('tip', post.place); }
   else {
@@ -250,7 +252,7 @@ function publish() {
     if (post.text.length >= CMD.storyMin) n += earn('story', post.stop);
   }
   CM.posts.push(post);
-  if (!cmSave()) { CM.posts.pop(); return; }
+  if (!cmSave()) { CM.posts.pop(); CM.ledger.length = ledgerLength; return; }
   $('#dlg-community').close(); refreshPoints();
   toast(n ? t('sc.posted', { n }) : t('sc.postedNone'));
   rerenderCurrent();
@@ -343,7 +345,7 @@ async function openShare(id) {
 function shareDone() {
   const p = shareCtx?.post; if (!p || p.example) return;
   const n = earn('share', p.id);
-  if (n) { cmSave(); refreshPoints(); toast(t('sc.shared', { n })); }
+  if (n) { if (!cmSave()) { CM.ledger.pop(); return; } refreshPoints(); toast(t('sc.shared', { n })); }
 }
 async function shareImage() {
   const ctx = shareCtx; if (!ctx?.blob) return;
@@ -449,6 +451,7 @@ function stopScan() {
 async function openScan(mode, rewardId) {
   stopScan();
   scan = { mode, reward: rewardId ? CMD.rewards.find(r => r.id === rewardId) : null };
+  const session = scan;
   const qr = 'BarcodeDetector' in window, nfc = 'NDEFReader' in window;
   $('#dlg-community-body').innerHTML = `<h2 id="dlg-community-title">${t('scan.title')}</h2>
     ${scan.reward ? `<p><b>${esc(L(scan.reward.title))}</b> · ${scan.reward.cost}</p>` : ''}
@@ -463,22 +466,25 @@ async function openScan(mode, rewardId) {
   $('#dlg-community').showModal();
   if (qr) {
     try {
-      scan.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-      const v = $('#cm-cam'); v.srcObject = scan.stream;
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      if (scan !== session) { stream.getTracks().forEach(tr => tr.stop()); return; }
+      session.stream = stream;
+      const v = $('#cm-cam'); v.srcObject = stream;
       const det = new BarcodeDetector({ formats: ['qr_code'] });
       scan.timer = setInterval(async () => {
-        if (!scan || !v.videoWidth) return;
+        if (scan !== session || !v.videoWidth) return;
         const codes = await det.detect(v).catch(() => []);
-        if (codes[0]) onCode(codes[0].rawValue);
+        if (scan === session && codes[0]) onCode(codes[0].rawValue);
       }, 400);
-    } catch { $('#cm-scan-status').textContent = t('scan.noCamera'); }
+    } catch { if (scan === session) $('#cm-scan-status').textContent = t('scan.noCamera'); }
   }
+  if (scan !== session) return;
   if (nfc) {
     try {
       scan.nfc = new AbortController();
       const reader = new NDEFReader();
       await reader.scan({ signal: scan.nfc.signal });
-      reader.onreading = ev => { for (const rec of ev.message.records) if (rec.recordType === 'text') onCode(new TextDecoder(rec.encoding || 'utf-8').decode(rec.data)); };
+      reader.onreading = ev => { if (scan === session) for (const rec of ev.message.records) if (rec.recordType === 'text') onCode(new TextDecoder(rec.encoding || 'utf-8').decode(rec.data)); };
     } catch { /* NFC refused or not available: QR or demo still work */ }
   }
 }
@@ -489,7 +495,9 @@ function onCode(raw) {
   const { mode, reward } = scan;
   if (mode === 'buy') {
     stopScan();
-    const n = earn('local', p.id); cmSave(); refreshPoints();
+    const n = earn('local', p.id);
+    if (n && !cmSave()) { CM.ledger.pop(); return; }
+    refreshPoints();
     toast(n ? t('buy.ok', { p: L(p.name), n }) : t('buy.none', { p: L(p.name) }));
     rerenderCurrent(); openTable('p:' + p.id); return;
   }
