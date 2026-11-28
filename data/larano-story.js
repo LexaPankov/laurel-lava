@@ -7,9 +7,9 @@ window.STORIES.larano = {
   connection: { en: 'The vine disease and cholera epidemic frame a fictional journey through the history of Madeira’s wine and sugar cane.', pt: 'A doença das vinhas e a epidemia de cólera enquadram uma viagem fictícia pela história do vinho e da cana-de-açúcar da Madeira.' },
   evidence: { en: 'Cândido, the winegrower, their dialogue and the objects are fictional. A mill in Porto da Cruz in 1856 is plausible but not documented. The last three locations are provisional and lie beyond the mapped section.', pt: 'Cândido, o viticultor, os diálogos e os objetos são fictícios. Um engenho no Porto da Cruz em 1856 é plausível, mas não está documentado. Os três últimos locais são provisórios e ficam além do troço cartografado.' },
   facts: [
-    { value: { en: '4.6 km', pt: '4,6 km' }, label: { en: 'mapped coastal section, Boca do Risco to Larano', pt: 'troço costeiro cartografado, da Boca do Risco ao Larano' } },
-    { value: { en: '5', pt: '5' }, label: { en: 'story stickers, including three beyond the mapped section', pt: 'cromos da história, incluindo três além do troço cartografado' } },
-    { value: { en: '1856', pt: '1856' }, label: { en: 'the year of the story', pt: 'ano em que decorre a história' } }
+    { value: { en: 'Route', pt: 'Percurso' }, label: { en: '4.6 km mapped between Boca do Risco and Larano', pt: '4,6 km cartografados entre a Boca do Risco e o Larano' } },
+    { value: { en: 'Longer walk', pt: 'Percurso completo' }, label: { en: 'About 9.3 km and 4 hours from Machico to Porto da Cruz', pt: 'Cerca de 9,3 km e 4 horas de Machico ao Porto da Cruz' } },
+    { value: { en: 'Terrain', pt: 'Terreno' }, label: { en: 'Exposed, narrow path that can be slippery', pt: 'Caminho exposto e estreito que pode ser escorregadio' } }
   ],
   safety: [
     { en: 'Check the latest local advice and weather before visiting. The exposed path is narrow and can be slippery; do not enter a closed or unsafe trail.', pt: 'Consulte os avisos locais e a meteorologia antes da visita. O caminho é exposto, estreito e pode ser escorregadio; não entre num percurso fechado ou inseguro.' },
