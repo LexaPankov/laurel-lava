@@ -389,7 +389,6 @@ function renderTrails() {
   const list = TRAILS.filter(x => {
     if (filter === 'recommended' && (x.icon || x.island !== 'Madeira')) return false;
     if (filter === 'ps' && x.island !== 'Porto Santo') return false;
-    if (filter === 'icons' && !x.icon) return false;
     if (filter === 'mine' && !gotCount(x)) return false;
     if (q && !(x.ref + ' ' + x.name + ' ' + allStops(x).map(stopName).join(' ')).toLowerCase().includes(q)) return false;
     return true;
@@ -399,7 +398,7 @@ function renderTrails() {
     <div class="page-head"><span class="eyebrow">${t('trails.eyebrow')}</span><h1>${t('trails.title')}</h1>
       <p class="lead">${t('trails.lead')}</p></div>
     <div class="filters" role="group" aria-label="${esc(t('filter.group'))}">
-      ${f('all')}${f('recommended')}${f('ps')}${f('icons')}${f('mine')}
+      ${f('all')}${f('recommended')}${f('ps')}${f('mine')}
       <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 11 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">${t('search')}</span><input id="q" type="search" placeholder="${esc(t('search.placeholder'))}" value="${esc(query)}"></label>
     </div>
     <div class="trail-grid">${list.map(trailCard).join('') || `<p class="empty-state">${t('trails.empty')}</p>`}</div></div>`;
