@@ -42,27 +42,50 @@ window.COMMUNITY = {
   // THE FOUR TRAILS OF THE TEAM (the "Recommended" filter in the app). Each trail has its own
   // partners, its own reward and its own community goal: points spent or given there stay there.
   packs: [
-    { id: 'larano', trails: ['larano'], area: 'Machico · Porto da Cruz',
+    { id: 'larano', tag: 'CliffToGlass', trails: ['larano'], area: 'Machico · Porto da Cruz',
       title: { en: 'From Cliff to Glass', pt: 'Da Falésia ao Copo' },
       goal: { target: 500,
         title: { en: 'Safer cliff path to Boca do Risco', pt: 'Caminho da falésia mais seguro até à Boca do Risco' },
         text: { en: 'Pays for warning signs and rope handrails where the Vereda do Larano has had rockfalls, agreed with Machico council.', pt: 'Paga sinais de aviso e corrimãos de corda onde a Vereda do Larano teve derrocadas, a acordar com a Câmara de Machico.' } } },
-    { id: 'laurel', trails: ['pr-22'], area: 'Chão dos Louros · São Vicente',
+    { id: 'laurel', tag: 'LaurelAndLava', trails: ['pr-22'], area: 'Chão dos Louros · São Vicente',
       title: { en: 'Laurel & Lava', pt: 'Louro e Lava' },
       goal: { target: 500,
         title: { en: '500 native laurel seedlings', pt: '500 plantas de louro indígena' },
         text: { en: 'One point plants one laurel or til seedling with IFCN volunteers in the Laurisilva near Chão dos Louros.', pt: 'Um ponto planta uma muda de louro ou til com os voluntários do IFCN na Laurissilva junto ao Chão dos Louros.' } } },
-    { id: 'ps', trails: ['ps-pr-1', 'ps-pr-2', 'ps-pr-3'], area: 'Porto Santo',
+    { id: 'ps', tag: 'TheOtherIsland', trails: ['ps-pr-1', 'ps-pr-2', 'ps-pr-3'], area: 'Porto Santo',
       title: { en: 'The Other Island', pt: 'A Outra Ilha' },
       goal: { target: 500,
         title: { en: 'Native plants for Pico do Castelo', pt: 'Plantas nativas para o Pico do Castelo' },
         text: { en: 'Helps replace invasive species on the Pico do Castelo and Pico Branco slopes with native island plants.', pt: 'Ajuda a trocar espécies invasoras nas encostas do Pico do Castelo e do Pico Branco por plantas nativas da ilha.' } } },
-    { id: 'janela', trails: ['pr-15'], area: 'Ribeira da Janela · Porto Moniz',
+    { id: 'janela', tag: 'ThroughTheWindow', trails: ['pr-15'], area: 'Ribeira da Janela · Porto Moniz',
       title: { en: 'Through the Window', pt: 'Pela Janela' },
       goal: { target: 500,
         title: { en: 'Clean levada and a safe tunnel', pt: 'Levada limpa e túnel seguro' },
         text: { en: 'Pays for a levada clean-up day and lighting checks in the Ribeira da Lage tunnel with the levadeiros of Ribeira da Janela.', pt: 'Paga um dia de limpeza da levada e a verificação da iluminação no túnel da Ribeira da Lage com os levadeiros da Ribeira da Janela.' } } },
   ],
+
+  // SOCIAL MEDIA (proposal): the Social Corner links out to the networks. Accounts are still to be created,
+  // so they have no url yet; add the url and the link appears. Posts get the main hashtag, the trail's
+  // hashtag and the destination hashtags.
+  social: {
+    hashtag: 'MadeiraTrailTales',
+    extraTags: ['VisitMadeira', 'Madeira'],
+    accounts: [
+      { net: 'instagram', label: 'Instagram', handle: '@madeiratrailtales', url: '' },
+      { net: 'tiktok', label: 'TikTok', handle: '@madeiratrailtales', url: '' },
+      { net: 'facebook', label: 'Facebook', handle: 'Madeira Trail Tales', url: '' },
+    ],
+    // Where a post can go. {u} = link, {t} = text with hashtags. Instagram and TikTok have no web share
+    // link: the image card goes through the phone's share sheet, or is downloaded with the caption copied.
+    targets: [
+      { net: 'whatsapp', label: 'WhatsApp', url: 'https://wa.me/?text={t}%20{u}' },
+      { net: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/sharer/sharer.php?u={u}' },
+      { net: 'x', label: 'X', url: 'https://twitter.com/intent/tweet?text={t}&url={u}' },
+      { net: 'telegram', label: 'Telegram', url: 'https://t.me/share/url?url={u}&text={t}' },
+      { net: 'linkedin', label: 'LinkedIn', url: 'https://www.linkedin.com/sharing/share-offsite/?url={u}' },
+      { net: 'email', label: 'Email', url: 'mailto:?subject=Madeira%20Trail%20Tales&body={t}%20{u}' },
+    ],
+  },
 
   // EXAMPLE partners, two per trail (not confirmed). Code at the counter: MTT1:P:<id>
   partners: [
@@ -130,6 +153,14 @@ window.COMMUNITY_I18N = {
     'scan.demo': 'Demo: simulate the scan at', 'scan.wrong': 'This reward is not offered by that partner.', 'scan.unknown': 'Not a Trail Tales partner code.',
     'v.title': 'Show this voucher', 'v.valid': 'Valid for {m} minutes · {time}', 'v.spent': '−{n} points', 'v.done': 'Done',
     'buy.ok': 'Thanks for buying local at {p}. +{n} points', 'buy.none': 'Already counted today at {p}.',
+    'so.eyebrow': 'Social media', 'so.title': 'Take your story to your networks',
+    'so.lead': 'Every post becomes an image card for Instagram, TikTok, WhatsApp or Facebook, with the trail’s hashtag. Tag {h} and the best stories can be featured here.',
+    'so.follow': 'Follow', 'so.soon': 'account to create', 'so.tags': 'Hashtags (tap to copy)', 'so.tagCopied': 'Copied {h}',
+    'so.share': 'Share your story', 'so.card': 'Image card for stories and posts', 'so.caption': 'Caption with hashtags',
+    'so.shareImg': 'Share image (Instagram, TikTok…)', 'so.download': 'Download image', 'so.copy': 'Copy caption', 'so.copied': 'Caption copied. Paste it in your post.',
+    'so.links': 'Or send the link', 'so.igTip': 'Instagram and TikTok: share or download the image, then paste the caption.',
+    'so.points': 'Sharing your own post earns +{n} (up to 3 a day).', 'so.wall': 'Planned: a moderated wall of public posts tagged {h} (needs the Instagram and TikTok APIs and the owners’ consent).',
+    'so.sticker': 'Sticker art and filters by Alexis',
     'pk.eyebrow': 'Our four trails', 'pk.title': 'Points stay on the trail you walked',
     'pk.lead': 'Each trail has its own local partners and its own goal. Spend or give your points where you walked.',
     'pk.partners': 'Partners', 'pk.rewards': 'Rewards here', 'pk.open': 'See the trail', 'pk.yours': 'Your stickers: {n}/{m}',
@@ -172,6 +203,14 @@ window.COMMUNITY_I18N = {
     'scan.demo': 'Demo: simular a leitura em', 'scan.wrong': 'Este parceiro não oferece esta recompensa.', 'scan.unknown': 'Não é um código de parceiro Trail Tales.',
     'v.title': 'Mostra este vale', 'v.valid': 'Válido durante {m} minutos · {time}', 'v.spent': '−{n} pontos', 'v.done': 'Feito',
     'buy.ok': 'Obrigado por comprares local em {p}. +{n} pontos', 'buy.none': 'Já contou hoje em {p}.',
+    'so.eyebrow': 'Redes sociais', 'so.title': 'Leva a tua história para as tuas redes',
+    'so.lead': 'Cada publicação vira um cartão de imagem para o Instagram, TikTok, WhatsApp ou Facebook, com o hashtag do percurso. Usa {h} e as melhores histórias podem aparecer aqui.',
+    'so.follow': 'Segue', 'so.soon': 'conta a criar', 'so.tags': 'Hashtags (toca para copiar)', 'so.tagCopied': 'Copiado {h}',
+    'so.share': 'Partilha a tua história', 'so.card': 'Cartão de imagem para stories e posts', 'so.caption': 'Legenda com hashtags',
+    'so.shareImg': 'Partilhar imagem (Instagram, TikTok…)', 'so.download': 'Descarregar imagem', 'so.copy': 'Copiar legenda', 'so.copied': 'Legenda copiada. Cola-a na tua publicação.',
+    'so.links': 'Ou envia a ligação', 'so.igTip': 'Instagram e TikTok: partilha ou descarrega a imagem e depois cola a legenda.',
+    'so.points': 'Partilhar uma publicação tua dá +{n} (até 3 por dia).', 'so.wall': 'Previsto: um mural moderado de publicações públicas com {h} (precisa das APIs do Instagram e do TikTok e do consentimento dos autores).',
+    'so.sticker': 'Arte dos stickers e filtros pelo Alexis',
     'pk.eyebrow': 'Os nossos quatro percursos', 'pk.title': 'Os pontos ficam no percurso que fizeste',
     'pk.lead': 'Cada percurso tem os seus parceiros locais e o seu objetivo. Troca ou dá os teus pontos onde caminhaste.',
     'pk.partners': 'Parceiros', 'pk.rewards': 'Recompensas aqui', 'pk.open': 'Ver o percurso', 'pk.yours': 'Os teus cromos: {n}/{m}',
