@@ -236,7 +236,7 @@ function geoStops() {
   return { type: 'FeatureCollection', features: f };
 }
 
-const PIN = { trail: '#39ff14', place: '#1e78ff' };
+const PIN = { trail: '#a8e6a1', place: '#1e78ff' };
 // Draws a teardrop pin (point down) on a canvas: 28x38 CSS px, drawn at 2x
 function pinImage(fill, dot) {
   const W = 56, H = 76, r = 24, cx = W / 2, cy = r + 4;
